@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4Real-Estate Smart Investing — Proven strategies, market intelligence and investment guides for Zimbabwe property investors.">
+  <title>Smart Investing | 4Real-Estate (Pvt) Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/templatemo-topic-listing.css" rel="stylesheet">
+  <link rel="stylesheet" href="4re-animations.css">
+  <link rel="stylesheet" href="4re-mobile.css">
+
+  <style>
+    :root{
+      --midnight:#0a0e1a;--navy:#111827;--gold:#c9a84c;--gold-lt:#e8c97a;
+      --gold-dim:rgba(201,168,76,0.12);--cream:#f8f5ef;--mist:#e5e0d8;
+      --slate:#4b5563;--light:#f3f4f6;--white:#ffffff;
+      --font-h:'Playfair Display',Georgia,serif;
+      --font-b:'DM Sans',system-ui,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{font-family:var(--font-b);background:var(--white);margin:0;color:var(--slate);}
+    h1,h2,h3,h4,h5{font-family:var(--font-h);color:var(--midnight);line-height:1.2;}
+    p{font-family:var(--font-b);font-weight:300;line-height:1.8;color:var(--slate);}
+
+    /* NAV */
+    .navbar{background:var(--midnight)!important;padding:16px 0;border-bottom:1px solid rgba(201,168,76,.15);}
+    .navbar-brand{display:flex!important;align-items:center;gap:8px;text-decoration:none;}
+    .navbar-brand i{color:var(--gold)!important;font-size:1.5rem;}
+    .navbar-brand span{font-family:var(--font-h)!important;font-size:1.75rem!important;font-weight:700!important;color:var(--white)!important;letter-spacing:.03em;}
+    .nav-link{font-family:var(--font-b);font-size:.82rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)!important;padding:6px 14px!important;transition:color .2s;}
+    .nav-link:hover,.nav-link.active{color:var(--gold)!important;}
+    .dropdown-menu{background:var(--midnight);border:1px solid rgba(201,168,76,.2);border-radius:0;}
+    .dropdown-item{font-family:var(--font-b);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)!important;padding:10px 20px;}
+    .dropdown-item:hover{background:rgba(201,168,76,.1);color:var(--gold)!important;}
+    .navbar-toggler{border-color:rgba(201,168,76,.4);}.navbar-toggler-icon{filter:invert(1);}
+
+    /* BACK TO TOP */
+    #back-to-top{position:fixed;bottom:24px;right:24px;z-index:997;width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--midnight);display:flex;align-items:center;justify-content:center;font-size:1.1rem;text-decoration:none;box-shadow:0 4px 16px rgba(201,168,76,.4);opacity:0;pointer-events:none;transition:opacity .4s,transform .3s;}
+    #back-to-top.show{opacity:1;pointer-events:auto;}
+    #back-to-top:hover{transform:translateY(-3px);}
+
+    /* HELPERS */
+    .eyebrow{display:block;font-family:var(--font-b);font-size:.7rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+    .gold-rule{width:40px;height:1px;background:var(--gold);margin:16px 0 24px;}
+    .gold-rule-c{width:40px;height:1px;background:var(--gold);margin:16px auto 24px;}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+    .btn-gold{font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:13px 30px;background:var(--gold);color:var(--midnight);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .25s;border:none;}
+    .btn-gold:hover{background:var(--gold-lt);color:var(--midnight);}
+    .btn-outline-w{font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:13px 30px;background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;}
+    .btn-outline-w:hover{border-color:var(--gold);color:var(--gold);}
+    .btn-outline-d{font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:13px 30px;background:transparent;color:var(--midnight);border:1px solid var(--mist);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;}
+    .btn-outline-d:hover{border-color:var(--midnight);background:var(--midnight);color:var(--white);}
+
+    /* ═══ HERO ═══ */
+    .si-hero{background:var(--midnight);padding:96px 0 80px;position:relative;overflow:hidden;}
+    .si-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:60px 60px;animation:gridDrift 22s linear infinite;}
+    .si-hero::after{content:'';position:absolute;top:-20%;right:-8%;width:60%;height:140%;background:radial-gradient(ellipse,rgba(201,168,76,.05) 0%,transparent 65%);pointer-events:none;}
+    @keyframes gridDrift{to{transform:translateY(60px)}}
+    .si-hero .container{position:relative;z-index:2;}
+
+    /* ═══ MARQUEE ═══ */
+    .si-marquee{background:var(--gold);padding:11px 0;overflow:hidden;white-space:nowrap;}
+    .marquee-track{display:inline-flex;animation:marquee 32s linear infinite;}
+    .marquee-track span{font-family:var(--font-b);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--midnight);padding:0 28px;}
+    .marquee-track span::before{content:'✦';margin-right:16px;}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ═══ PRINCIPLES SECTION ═══ */
+    .principles-section{padding:88px 0;background:var(--white);}
+    .principle-card{padding:32px 28px;border:1px solid var(--mist);height:100%;border-top:3px solid transparent;transition:border-top-color .3s,box-shadow .3s,transform .3s;}
+    .principle-card:hover{border-top-color:var(--gold);box-shadow:0 12px 40px rgba(10,14,26,.08);transform:translateY(-4px);}
+    .principle-icon{width:48px;height:48px;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:background .3s;}
+    .principle-card:hover .principle-icon{background:var(--gold);}
+    .principle-icon i{font-size:1.2rem;color:var(--gold);transition:color .3s;}
+    .principle-card:hover .principle-icon i{color:var(--midnight);}
+    .principle-card h5{font-family:var(--font-h);font-size:1rem;font-weight:600;color:var(--midnight);margin-bottom:8px;}
+    .principle-card p{font-size:.9rem;font-weight:300;line-height:1.7;margin:0;}
+
+    /* ═══ FEATURED GATEWAY ═══ */
+    .gateway-section{padding:80px 0;background:var(--cream);}
+    .gateway-block{background:linear-gradient(135deg,var(--midnight) 0%,#111827 60%,#1a2035 100%);border:1px solid rgba(201,168,76,.2);overflow:hidden;position:relative;}
+    .gateway-block::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+    .gateway-img{width:100%;height:100%;min-height:340px;object-fit:cover;opacity:.45;transition:transform .6s;}
+    .gateway-img:hover{transform:scale(1.03);}
+    .gateway-img-wrap{position:relative;overflow:hidden;}
+    .gateway-img-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,14,26,0),rgba(10,14,26,.6));}
+    .gateway-badge{position:absolute;top:24px;left:24px;font-family:var(--font-b);font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;background:var(--gold);color:var(--midnight);padding:5px 14px;}
+    .gateway-chips{position:absolute;bottom:24px;left:24px;display:flex;flex-direction:column;gap:6px;}
+    .gateway-chip{font-family:var(--font-b);font-size:.7rem;font-weight:500;color:rgba(255,255,255,.5);background:rgba(10,14,26,.6);border:1px solid rgba(255,255,255,.12);padding:4px 14px;}
+    .gateway-content{padding:48px 44px;position:relative;z-index:2;}
+    .gateway-row{display:flex;align-items:center;gap:12px;padding:13px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);margin-bottom:10px;}
+    .gateway-row i{color:var(--gold);font-size:1rem;flex-shrink:0;}
+    .gateway-row span{font-family:var(--font-b);font-size:.88rem;font-weight:400;color:rgba(255,255,255,.7);}
+
+    /* ═══ STRATEGY GRID ═══ */
+    .strategy-section{padding:88px 0;background:var(--white);}
+    .strategy-card{background:var(--cream);border:1px solid var(--mist);display:flex;flex-direction:column;height:100%;transition:box-shadow .3s,transform .3s;}
+    .strategy-card:hover{box-shadow:0 12px 40px rgba(10,14,26,.09);transform:translateY(-3px);}
+    .strategy-card-img{height:200px;overflow:hidden;}
+    .strategy-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+    .strategy-card:hover .strategy-card-img img{transform:scale(1.05);}
+    .strategy-card-body{padding:24px 26px 28px;flex:1;display:flex;flex-direction:column;}
+    .strategy-tag{font-family:var(--font-b);font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+    .strategy-title{font-family:var(--font-h);font-size:1rem;font-weight:600;color:var(--midnight);line-height:1.3;margin-bottom:10px;}
+    .strategy-excerpt{font-family:var(--font-b);font-size:.88rem;font-weight:300;color:var(--slate);line-height:1.65;flex:1;margin-bottom:16px;}
+    .strategy-link{font-family:var(--font-b);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--midnight);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .2s;}
+    .strategy-link:hover{color:var(--gold);}
+
+    /* ═══ STAT STRIP ═══ */
+    .stat-strip{background:var(--midnight);padding:60px 0;border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15);}
+    .stat-num{font-family:var(--font-h);font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--gold);display:block;line-height:1;}
+    .stat-label{font-family:var(--font-b);font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:7px;display:block;}
+
+    /* ═══ PITFALLS SECTION ═══ */
+    .pitfalls-section{padding:88px 0;background:var(--cream);}
+    .pitfall-item{display:flex;gap:20px;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--mist);}
+    .pitfall-item:last-child{border-bottom:none;}
+    .pitfall-num{font-family:var(--font-h);font-size:2.4rem;font-weight:700;color:rgba(201,168,76,.2);line-height:1;width:52px;flex-shrink:0;text-align:center;}
+    .pitfall-body h5{font-family:var(--font-h);font-size:1rem;font-weight:600;color:var(--midnight);margin-bottom:5px;}
+    .pitfall-body p{font-size:.9rem;font-weight:300;line-height:1.7;margin:0;}
+    .pitfall-label{font-family:var(--font-b);font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 12px;color:#ef4444;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);display:inline-block;margin-bottom:6px;}
+
+    /* ═══ CLUSTER HOMES FEATURE ═══ */
+    .cluster-section{padding:88px 0;background:var(--white);}
+    .cluster-img{width:100%;height:420px;object-fit:cover;display:block;}
+    .cluster-content{padding-left:52px;}
+    .pull-quote{font-family:var(--font-h);font-size:1.1rem;font-weight:400;font-style:italic;color:var(--midnight);border-left:3px solid var(--gold);padding-left:20px;line-height:1.6;margin:24px 0;}
+    .cost-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--mist);}
+    .cost-row:last-child{border-bottom:none;}
+    .cost-label{font-family:var(--font-b);font-size:.88rem;font-weight:400;color:var(--slate);}
+    .cost-value{font-family:var(--font-h);font-size:.98rem;font-weight:600;color:var(--midnight);}
+    .cost-value.total{color:var(--gold);}
+
+    /* ═══ TIPS ACCORDION ═══ */
+    .tips-section{padding:88px 0;background:var(--midnight);}
+    .tip-item{border-bottom:1px solid rgba(255,255,255,.07);}
+    .tip-question{font-family:var(--font-h);font-size:1rem;font-weight:600;color:var(--white);padding:20px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;user-select:none;}
+    .tip-question i{font-size:.9rem;color:var(--gold);flex-shrink:0;transition:transform .3s;}
+    .tip-question.open i{transform:rotate(45deg);}
+    .tip-answer{font-family:var(--font-b);font-size:.92rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.78;padding:0 0 20px;display:none;}
+    .tip-answer.open{display:block;}
+    .tip-num{font-family:var(--font-b);font-size:.62rem;font-weight:700;letter-spacing:.2em;color:var(--gold);margin-right:12px;}
+
+    /* ═══ QUIZ CTA ═══ */
+    .quiz-cta-section{padding:80px 0;background:var(--cream);}
+    .quiz-cta-panel{background:var(--white);border:1px solid var(--mist);padding:52px 48px;display:flex;align-items:center;gap:40px;flex-wrap:wrap;}
+    .quiz-cta-icon{width:80px;height:80px;background:var(--gold-dim);border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .quiz-cta-icon i{font-size:2rem;color:var(--gold);}
+
+    /* ═══ CTA ═══ */
+    .si-cta{background:var(--midnight);padding:80px 0;border-top:1px solid rgba(201,168,76,.15);}
+
+    /* ═══ FOOTER ═══ */
+    .site-footer-si{background:var(--midnight);padding:60px 0 28px;border-top:1px solid rgba(201,168,76,.15);}
+    .f-brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-h);font-size:1.5rem;font-weight:700;color:var(--white);text-decoration:none;margin-bottom:10px;}
+    .f-brand i{color:var(--gold);}
+    .f-col-title{font-family:var(--font-b);font-size:.68rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+    .f-tag{font-family:var(--font-b);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+    .f-links{list-style:none;padding:0;margin:0;}.f-links li{margin-bottom:8px;}
+    .f-links a{font-family:var(--font-b);font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;}
+    .f-links a:hover{color:var(--gold);}
+    .f-rule{border:none;border-top:1px solid rgba(255,255,255,.07);margin:36px 0 20px;}
+    .f-copy{font-family:var(--font-b);font-size:.72rem;color:rgba(255,255,255,.28);}
+    .f-copy a{color:var(--gold);text-decoration:none;}
+
+    @media(max-width:991px){.cluster-content{padding-left:0;margin-top:40px;}.quiz-cta-panel{flex-direction:column;gap:24px;padding:36px 28px;}}
+    @media(max-width:576px){.si-hero{padding:72px 0 56px;}.gateway-content{padding:32px 24px;}}
+  </style>
+</head>
+<body id="top">
+
+  <a id="back-to-top" href="#top" aria-label="Back to top"><i class="bi-arrow-up"></i></a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi-house-door-fill"></i><span>4Real-Estate</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navSI">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navSI">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#section_2">Real Estate Riches</a></li>
+          <li class="nav-item"><a class="nav-link active" href="smart-investing.html">Smart Investing</a></li>
+          <li class="nav-item"><a class="nav-link" href="real-estate-articles.html">Articles</a></li>
+          <li class="nav-item"><a class="nav-link" href="diaspora-investment-guide.html">Diaspora</a></li>
+          <li class="nav-item"><a class="nav-link" href="about-us.html">About Us</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Property</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="letting-sales.html">Letting &amp; Sales</a></li>
+              <li><a class="dropdown-item" href="topics-listing.html">All Listings</a></li>
+              <li><a class="dropdown-item" href="index.html#section_5">Enquire</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="si-hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-12">
+          <div style="font-family:var(--font-b);font-size:.72rem;color:rgba(255,255,255,.32);margin-bottom:26px;">
+            <a href="index.html" style="color:rgba(255,255,255,.32);text-decoration:none;">Home</a>
+            <span style="margin:0 8px;">/</span>
+            Smart Investing
+          </div>
+          <span class="eyebrow">Real Estate Riches · Investment Intelligence</span>
+          <h1 style="font-family:var(--font-h);color:var(--white);font-size:clamp(2rem,5vw,3.5rem);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:20px;">💼 Smart Investing<br>Starts With<br><em style="font-style:italic;color:var(--gold-lt);">Smart Knowledge.</em></h1>
+          <div style="width:48px;height:1px;background:var(--gold);margin:0 0 26px;"></div>
+          <p style="font-family:var(--font-b);font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.58);max-width:520px;line-height:1.8;">From back-to-back cluster homes to your first property purchase and every pitfall in between — this is your complete guide to investing in Zimbabwe's growing real estate market with confidence and clarity.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;">
+            <a href="#gateway" class="btn-gold"><i class="bi-graph-up-arrow"></i>Explore Strategies</a>
+            <a href="real-estate-quizzes.html" class="btn-outline-w"><i class="bi-patch-question"></i>Test Your Knowledge</a>
+          </div>
+        </div>
+
+        <!-- Right stat panel -->
+        <div class="col-lg-4 col-12 ms-lg-auto mt-5 mt-lg-0">
+          <div style="border-left:1px solid rgba(201,168,76,.2);padding-left:32px;display:flex;flex-direction:column;gap:28px;">
+            <div>
+              <span style="font-family:var(--font-h);font-size:2.6rem;font-weight:700;color:var(--gold);display:block;line-height:1;">6–12%</span>
+              <span style="font-family:var(--font-b);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);">USD Gross Yields Available</span>
+            </div>
+            <div>
+              <span style="font-family:var(--font-h);font-size:2.6rem;font-weight:700;color:var(--gold);display:block;line-height:1;">$30K</span>
+              <span style="font-family:var(--font-b);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);">Minimum Entry Investment</span>
+            </div>
+            <div>
+              <span style="font-family:var(--font-h);font-size:2.6rem;font-weight:700;color:var(--gold);display:block;line-height:1;">+28%</span>
+              <span style="font-family:var(--font-b);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);">Capital Appreciation · Borrowdale 3yr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="si-marquee">
+    <div class="marquee-track">
+      <span>Cluster Homes</span><span>Rental Yield</span><span>Due Diligence</span>
+      <span>Market Timing</span><span>Title Deeds</span><span>Capital Growth</span>
+      <span>Student Accommodation</span><span>Commercial Property</span><span>Passive Income</span>
+      <span>Cluster Homes</span><span>Rental Yield</span><span>Due Diligence</span>
+      <span>Market Timing</span><span>Title Deeds</span><span>Capital Growth</span>
+      <span>Student Accommodation</span><span>Commercial Property</span><span>Passive Income</span>
+    </div>
+  </div>
+
+  <!-- CORE PRINCIPLES -->
+  <section class="principles-section">
+    <div class="container">
+      <div class="row mb-5 reveal">
+        <div class="col-lg-6 col-12">
+          <span class="eyebrow">The Foundation</span>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;color:var(--midnight);">Six Principles of Smart Investing</h2>
+          <div class="gold-rule"></div>
+          <p style="font-size:.95rem;">Every great property portfolio is built on the same foundation. Master these six principles before you spend a single dollar — and your investment will work for you for generations.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="principle-card">
+            <div class="principle-icon"><i class="bi-clock-history"></i></div>
+            <h5>Time In Market &gt; Timing the Market</h5>
+            <p>📈 Why Time in the Market Beats Timing the Market: Market Predictability is the real estate market's most misunderstood concept. Economic shifts and interest rates can change rapidly — but long-term holders always win.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="principle-card">
+            <div class="principle-icon"><i class="bi-shield-check"></i></div>
+            <h5>Due Diligence Is Non-Negotiable</h5>
+            <p>Verify the title deed. Commission an independent valuation. Check for encumbrances. Walk the property. Every step you skip in due diligence is a risk you are choosing to absorb alone.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="principle-card">
+            <div class="principle-icon"><i class="bi-geo-alt"></i></div>
+            <h5>Location Determines Everything</h5>
+            <p>Borrowdale Brook, Emerald Hill, Msasa — each area has its own yield profile, tenant base, and capital growth trajectory. The right location multiplies every dollar you invest.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="principle-card">
+            <div class="principle-icon"><i class="bi-currency-dollar"></i></div>
+            <h5>USD Transactions Only</h5>
+            <p>Zimbabwe's dollarised property market removes currency risk entirely. All 4Real-Estate transactions are conducted in USD — your investment is measured, protected, and returned in real money.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="principle-card">
+            <div class="principle-icon"><i class="bi-people"></i></div>
+            <h5>Work With Trusted Partners</h5>
+            <p>🧾 Trusted Partners And Due Diligence Tips: A registered agent, verified conveyancer, and qualified valuer working together save you from the most common and costly mistakes in property investment.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="principle-card">
+            <div class="principle-icon"><i class="bi-graph-up-arrow"></i></div>
+            <h5>Think in Decades, Not Months</h5>
+            <p>Don't Fall in Love with the Paint — look deeper at structure, location, and long-term potential. The decisions that build generational wealth are never made on emotion or short-term noise.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED GATEWAY BLOCK -->
+  <section class="gateway-section" id="gateway">
+    <div class="container">
+      <div class="row mb-4 reveal">
+        <div class="col-12 text-center">
+          <span class="eyebrow">Featured Strategy</span>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;color:var(--midnight);">🔑 Why Back-to-Back Cluster Homes?</h2>
+          <div class="gold-rule-c"></div>
+          <p style="font-size:.95rem;max-width:520px;margin:0 auto;">The most efficient land-use strategy available to the first-time Zimbabwean property investor right now.</p>
+        </div>
+      </div>
+      <div class="row reveal">
+        <div class="col-12">
+          <div class="gateway-block">
+            <div class="row g-0">
+              <div class="col-lg-4 col-12">
+                <div class="gateway-img-wrap" style="height:100%;min-height:340px;">
+                  <img src="images/topics/whybackcluster.png" alt="Back to Back Cluster Homes" class="gateway-img" style="position:absolute;inset:0;width:100%;height:100%;" onerror="this.style.display='none'">
+                  <div class="gateway-img-overlay"></div>
+                  <div class="gateway-badge">💼 Smart Investing</div>
+                  <div class="gateway-chips">
+                    <span class="gateway-chip">2 Units on 1 Stand</span>
+                    <span class="gateway-chip">Dual Rental Income</span>
+                    <span class="gateway-chip">$35K–$40K Build Cost</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-8 col-12">
+                <div class="gateway-content">
+                  <div style="font-family:var(--font-b);font-size:.68rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">4Real-Estate · Strategy Deep Dive</div>
+                  <h3 style="font-family:var(--font-h);font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:600;color:var(--white);line-height:1.25;margin-bottom:16px;">Efficient Land Use: Maximize<br><em style="font-style:italic;color:var(--gold-lt);">Limited Space, Double Your Income</em></h3>
+                  <div style="width:36px;height:1px;background:var(--gold);margin-bottom:22px;"></div>
+                  <p style="font-family:var(--font-b);font-size:.95rem;font-weight:300;color:rgba(255,255,255,.58);line-height:1.78;margin-bottom:28px;">You maximize limited land space by constructing two compact yet functional units on a single stand. Let's say your total development cost is $35,000–$40,000 for both units. Each unit rents at $400–$600/month — generating $800–$1,200/month combined, with an 8–10 year payback period on a USD basis.</p>
+                  <div style="margin-bottom:28px;">
+                    <div class="gateway-row"><i class="bi-arrow-right-circle"></i><span>🔑 Why Back-to-Back Cluster Homes? — Efficient Land Use explained</span></div>
+                    <div class="gateway-row"><i class="bi-arrow-right-circle"></i><span>🏗️ Construction Costs, Timeline, and What to Include in Each Unit</span></div>
+                    <div class="gateway-row"><i class="bi-arrow-right-circle"></i><span>💰 Projected Returns — Rental Yield, Capital Growth, and Exit Strategy</span></div>
+                  </div>
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <a href="topics-detail.html" class="btn-gold"><i class="bi-journal-richtext"></i>Read the Full Guide</a>
+                    <a href="real-estate-articles.html" class="btn-outline-w"><i class="bi-newspaper"></i>More Articles</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRATEGY CARDS -->
+  <section class="strategy-section">
+    <div class="container">
+      <div class="row mb-5 reveal">
+        <div class="col-12">
+          <span class="eyebrow">Investment Strategies</span>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;color:var(--midnight);">Choose Your Investment Path</h2>
+          <div class="gold-rule"></div>
+          <p style="font-size:.95rem;max-width:540px;">Whether you are entering with $30,000 or $300,000 — there is a Zimbabwe property strategy built for your capital level and goals.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="strategy-card">
+            <div class="strategy-card-img">
+              <img src="images/topics/zim1.png" alt="First Property" onerror="this.style.display='none'">
+            </div>
+            <div class="strategy-card-body">
+              <div class="strategy-tag">🛤️ Beginner · From $30K</div>
+              <div class="strategy-title">How To Buy Your First Property In Zimbabwe</div>
+              <p class="strategy-excerpt">To attract quality tenants and command competitive rent, each unit should include the right features. A step-by-step guide for first-time buyers covering location selection, due diligence, and closing your first deal.</p>
+              <a href="topics-detail.html" class="strategy-link">Read the Guide <i class="bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="strategy-card">
+            <div class="strategy-card-img">
+              <img src="images/topics/whybackcluster.png" alt="Cluster Homes" onerror="this.style.display='none'">
+            </div>
+            <div class="strategy-card-body">
+              <div class="strategy-tag">🔑 Intermediate · $35K–$40K</div>
+              <div class="strategy-title">Back-to-Back Cluster Homes — Dual Income Strategy</div>
+              <p class="strategy-excerpt">Efficient Land Use: You maximize limited land space by constructing two compact yet functional units. Double your rental income on a single stand — the most capital-efficient strategy in Zimbabwe's current market.</p>
+              <a href="topics-detail.html" class="strategy-link">Read the Guide <i class="bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="strategy-card">
+            <div class="strategy-card-img">
+              <img src="images/topics/invest.png" alt="Investment Portfolio" onerror="this.style.display='none'">
+            </div>
+            <div class="strategy-card-body">
+              <div class="strategy-tag">📊 Advanced · $100K+</div>
+              <div class="strategy-title">Building a Mixed Portfolio — Residential &amp; Commercial</div>
+              <p class="strategy-excerpt">Common Pitfalls And How To Avoid Them: Let's say your total development cost is $35,000–$40,000 for both units. At scale, combining residential lettings with commercial warehouse or office space diversifies income and smooths returns across market cycles.</p>
+              <a href="topics-detail.html" class="strategy-link">Read the Guide <i class="bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT STRIP -->
+  <div class="stat-strip">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-3 reveal text-center">
+          <span class="stat-num">6–8%</span><span class="stat-label">Residential Yield · Borrowdale</span>
+        </div>
+        <div class="col-6 col-md-3 reveal text-center">
+          <span class="stat-num">10–12%</span><span class="stat-label">Student Accommodation Yield</span>
+        </div>
+        <div class="col-6 col-md-3 reveal text-center">
+          <span class="stat-num">$14M+</span><span class="stat-label">Transactions Facilitated</span>
+        </div>
+        <div class="col-6 col-md-3 reveal text-center">
+          <span class="stat-num">8+</span><span class="stat-label">Years of Market Experience</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMON PITFALLS -->
+  <section class="pitfalls-section">
+    <div class="container">
+      <div class="row mb-5 reveal">
+        <div class="col-lg-6 col-12">
+          <span class="eyebrow">Risk Management</span>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;color:var(--midnight);">🔍 Common Pitfalls And How To Avoid Them</h2>
+          <div class="gold-rule"></div>
+          <p style="font-size:.95rem;">Knowing where new investors go wrong is the fastest shortcut to getting things right. These are the five mistakes we see most often — and exactly how to avoid each one.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-8 col-12">
+          <div class="pitfall-item reveal">
+            <div class="pitfall-num">01</div>
+            <div class="pitfall-body">
+              <div class="pitfall-label">Costly Mistake</div>
+              <h5>Skipping Title Deed Verification</h5>
+              <p>The single most expensive mistake in Zimbabwean property. Always verify ownership through the Deeds Registry Office before any money changes hands. A title deed copy from the seller is not sufficient — verify directly with the registry.</p>
+            </div>
+          </div>
+          <div class="pitfall-item reveal">
+            <div class="pitfall-num">02</div>
+            <div class="pitfall-body">
+              <div class="pitfall-label">Common Error</div>
+              <h5>Falling in Love with the Paint</h5>
+              <p>🧠 Don't Fall in Love with the Paint — look deeper at structure, location, and potential. Cosmetic appeal is the cheapest thing to change. Structural issues, poor location, and encumbrances are not. Always inspect what you cannot see.</p>
+            </div>
+          </div>
+          <div class="pitfall-item reveal">
+            <div class="pitfall-num">03</div>
+            <div class="pitfall-body">
+              <div class="pitfall-label">Financial Mistake</div>
+              <h5>Underestimating Total Development Cost</h5>
+              <p>Let's say your total development cost is $35,000–$40,000 for both units — but many investors budget only for construction, forgetting council approvals, professional fees, connection costs, and a 15% contingency buffer. Always add 20% to your estimate.</p>
+            </div>
+          </div>
+          <div class="pitfall-item reveal">
+            <div class="pitfall-num">04</div>
+            <div class="pitfall-body">
+              <div class="pitfall-label">Strategic Error</div>
+              <h5>Trying to Time the Market</h5>
+              <p>📈 Why Time in the Market Beats Timing the Market: Market Predictability is a myth. The investors who win in Zimbabwe are those who entered the market and stayed — not those who waited for the perfect moment that never came.</p>
+            </div>
+          </div>
+          <div class="pitfall-item reveal">
+            <div class="pitfall-num">05</div>
+            <div class="pitfall-body">
+              <div class="pitfall-label">Trust Mistake</div>
+              <h5>Working Without Registered Professionals</h5>
+              <p>🧾 Trusted Partners And Due Diligence Tips: Never transact without a registered estate agent, a qualified conveyancer, and an independent valuer. The cost of these professionals is always less than the cost of a deal gone wrong.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4 col-12 mt-4 mt-lg-0 reveal">
+          <div style="background:var(--midnight);padding:36px 28px;position:sticky;top:100px;">
+            <div style="font-family:var(--font-b);font-size:.68rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Quick Reference</div>
+            <h4 style="font-family:var(--font-h);font-size:1.05rem;font-weight:600;color:var(--white);margin-bottom:16px;">Due Diligence Checklist</h4>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:28px;">
+              <div style="display:flex;align-items:center;gap:10px;"><i class="bi-check-circle-fill" style="color:var(--gold);font-size:.9rem;flex-shrink:0;"></i><span style="font-family:var(--font-b);font-size:.85rem;font-weight:300;color:rgba(255,255,255,.65);">Title deed verified at Deeds Registry</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><i class="bi-check-circle-fill" style="color:var(--gold);font-size:.9rem;flex-shrink:0;"></i><span style="font-family:var(--font-b);font-size:.85rem;font-weight:300;color:rgba(255,255,255,.65);">Independent valuation commissioned</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><i class="bi-check-circle-fill" style="color:var(--gold);font-size:.9rem;flex-shrink:0;"></i><span style="font-family:var(--font-b);font-size:.85rem;font-weight:300;color:rgba(255,255,255,.65);">No encumbrances or disputes on title</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><i class="bi-check-circle-fill" style="color:var(--gold);font-size:.9rem;flex-shrink:0;"></i><span style="font-family:var(--font-b);font-size:.85rem;font-weight:300;color:rgba(255,255,255,.65);">Physical inspection completed</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><i class="bi-check-circle-fill" style="color:var(--gold);font-size:.9rem;flex-shrink:0;"></i><span style="font-family:var(--font-b);font-size:.85rem;font-weight:300;color:rgba(255,255,255,.65);">Council rates clearance confirmed</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><i class="bi-check-circle-fill" style="color:var(--gold);font-size:.9rem;flex-shrink:0;"></i><span style="font-family:var(--font-b);font-size:.85rem;font-weight:300;color:rgba(255,255,255,.65);">Registered conveyancer appointed</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><i class="bi-check-circle-fill" style="color:var(--gold);font-size:.9rem;flex-shrink:0;"></i><span style="font-family:var(--font-b);font-size:.85rem;font-weight:300;color:rgba(255,255,255,.65);">Full cost breakdown reviewed</span></div>
+            </div>
+            <a href="real-estate-quizzes.html" style="font-family:var(--font-b);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;background:var(--gold);color:var(--midnight);text-decoration:none;display:block;text-align:center;">Test Your Knowledge →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLUSTER HOMES DEEP DIVE -->
+  <section class="cluster-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-5 col-12 reveal">
+          <img src="images/bbb111.jpg" alt="Cluster Home" class="cluster-img" onerror="this.closest('.col-lg-5').style.minHeight='400px';this.closest('.col-lg-5').style.background='#1a2550';this.style.display='none'">
+        </div>
+        <div class="col-lg-6 col-12 ms-lg-auto cluster-content reveal">
+          <span class="eyebrow">Cost Breakdown</span>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:600;color:var(--midnight);">What Does a Back-to-Back Cluster Home Actually Cost?</h2>
+          <div class="gold-rule"></div>
+          <p style="font-size:.95rem;">Let's say your total development cost is $35,000–$40,000 for both units. Here is how that breaks down in practice — and why this remains one of the most capital-efficient strategies available to a Zimbabwean investor today.</p>
+
+          <div style="background:var(--cream);border:1px solid var(--mist);padding:28px;margin:24px 0;">
+            <div class="cost-row">
+              <span class="cost-label">Land / Stand Purchase</span>
+              <span class="cost-value">$12,000 – $18,000</span>
+            </div>
+            <div class="cost-row">
+              <span class="cost-label">Construction (2 units)</span>
+              <span class="cost-value">$18,000 – $22,000</span>
+            </div>
+            <div class="cost-row">
+              <span class="cost-label">Council Plans &amp; Approvals</span>
+              <span class="cost-value">$1,500 – $2,500</span>
+            </div>
+            <div class="cost-row">
+              <span class="cost-label">Professional Fees</span>
+              <span class="cost-value">$1,000 – $1,500</span>
+            </div>
+            <div class="cost-row">
+              <span class="cost-label">Contingency (15%)</span>
+              <span class="cost-value">$4,500 – $6,000</span>
+            </div>
+            <div class="cost-row">
+              <span class="cost-label" style="font-weight:600;color:var(--midnight);">Total Development Cost</span>
+              <span class="cost-value total">$37,000 – $50,000</span>
+            </div>
+          </div>
+
+          <div class="pull-quote">"To attract quality tenants and command competitive rent, each unit should include the right features — fitted kitchen, borehole water, secure boundary wall, and fibre connectivity."</div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+            <a href="topics-detail.html" class="btn-gold"><i class="bi-journal-richtext"></i>Full Strategy Guide</a>
+            <a href="letting-sales.html" class="btn-outline-d"><i class="bi-house-door"></i>View Properties</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTING TIPS ACCORDION -->
+  <section class="tips-section">
+    <div class="container">
+      <div class="row mb-5 reveal">
+        <div class="col-lg-6 col-12">
+          <span class="eyebrow" style="color:var(--gold);">Buyer &amp; Seller Tips</span>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;color:var(--white);">🧠 Quick Tips for Buyers &amp; Sellers: Real Estate Moves That Build Legacy</h2>
+          <div style="width:40px;height:1px;background:var(--gold);margin:16px 0 0;"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-8 col-12">
+          <div class="tip-item reveal">
+            <div class="tip-question" onclick="toggleTip(this)"><span><span class="tip-num">01</span>Don't fall in love with the paint — look at structure and location.</span><i class="bi-plus-lg"></i></div>
+            <div class="tip-answer">Cosmetic improvements are the cheapest thing to change in any property. What you cannot easily change is the structural integrity of the building, the quality of the neighbourhood, proximity to schools and amenities, and the land's long-term appreciation potential. These are the factors that determine your return.</div>
+          </div>
+          <div class="tip-item reveal">
+            <div class="tip-question" onclick="toggleTip(this)"><span><span class="tip-num">02</span>Always negotiate — every price is a starting point.</span><i class="bi-plus-lg"></i></div>
+            <div class="tip-answer">In Zimbabwe's property market, listed prices are rarely final prices. Come armed with comparable sales data, an independent valuation, and a clear sense of your walk-away number. A good agent negotiates on your behalf — make sure yours does.</div>
+          </div>
+          <div class="tip-item reveal">
+            <div class="tip-question" onclick="toggleTip(this)"><span><span class="tip-num">03</span>Understand your yield before you buy, not after.</span><i class="bi-plus-lg"></i></div>
+            <div class="tip-answer">Calculate your gross yield (annual rent ÷ purchase price × 100) and your net yield (after rates, maintenance, agent fees, and vacancies). A property yielding 6% gross may only yield 4% net. Both numbers matter — the net is the one that reaches your bank account.</div>
+          </div>
+          <div class="tip-item reveal">
+            <div class="tip-question" onclick="toggleTip(this)"><span><span class="tip-num">04</span>Have a clear exit strategy before you enter.</span><i class="bi-plus-lg"></i></div>
+            <div class="tip-answer">Are you buying to hold and rent long-term? To develop and sell? To occupy and build equity? Each strategy requires a different approach to location, property type, and financing. Define your exit before you sign — it shapes every decision that follows.</div>
+          </div>
+          <div class="tip-item reveal">
+            <div class="tip-question" onclick="toggleTip(this)"><span><span class="tip-num">05</span>Invest in borehole, generator, and security before tenanting.</span><i class="bi-plus-lg"></i></div>
+            <div class="tip-answer">To attract quality tenants and command competitive rent, each unit should include borehole water, a generator or solar backup, a secure boundary wall, and CCTV. These features are the difference between a property that tenants fight for and one that sits vacant for three months every year.</div>
+          </div>
+          <div class="tip-item reveal">
+            <div class="tip-question" onclick="toggleTip(this)"><span><span class="tip-num">06</span>Build a relationship with your agent, not just a transaction.</span><i class="bi-plus-lg"></i></div>
+            <div class="tip-answer">The best deals in Zimbabwe's property market never reach the open market. They go to investors who have built genuine relationships with agents who know their criteria. Be known, be clear about what you want, and be ready to move when the right property surfaces.</div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-12 mt-4 mt-lg-0 reveal">
+          <div style="background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.15);padding:32px 24px;">
+            <div style="font-family:var(--font-b);font-size:.68rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">Related Resources</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <a href="real-estate-quizzes.html" style="display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);text-decoration:none;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(201,168,76,.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
+                <i class="bi-patch-question" style="color:var(--gold);font-size:1.1rem;flex-shrink:0;"></i>
+                <div><div style="font-family:var(--font-h);font-size:.88rem;font-weight:600;color:var(--white);">Real Estate Literacy Quizzes</div><div style="font-family:var(--font-b);font-size:.75rem;font-weight:300;color:rgba(255,255,255,.4);margin-top:2px;">Test your knowledge in 3 levels</div></div>
+              </a>
+              <a href="youth-empowerment.html" style="display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);text-decoration:none;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(201,168,76,.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
+                <i class="bi-mortarboard" style="color:var(--gold);font-size:1.1rem;flex-shrink:0;"></i>
+                <div><div style="font-family:var(--font-h);font-size:.88rem;font-weight:600;color:var(--white);">Youth Empowerment Hub</div><div style="font-family:var(--font-b);font-size:.75rem;font-weight:300;color:rgba(255,255,255,.4);margin-top:2px;">Investing for the next generation</div></div>
+              </a>
+              <a href="diaspora-investment-guide.html" style="display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);text-decoration:none;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(201,168,76,.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
+                <i class="bi-globe2" style="color:var(--gold);font-size:1.1rem;flex-shrink:0;"></i>
+                <div><div style="font-family:var(--font-h);font-size:.88rem;font-weight:600;color:var(--white);">Diaspora Investment Guide</div><div style="font-family:var(--font-b);font-size:.75rem;font-weight:300;color:rgba(255,255,255,.4);margin-top:2px;">Investing from abroad</div></div>
+              </a>
+              <a href="offshore-opportunities.html" style="display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);text-decoration:none;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(201,168,76,.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
+                <i class="bi-bank" style="color:var(--gold);font-size:1.1rem;flex-shrink:0;"></i>
+                <div><div style="font-family:var(--font-h);font-size:.88rem;font-weight:600;color:var(--white);">Offshore Opportunities</div><div style="font-family:var(--font-b);font-size:.75rem;font-weight:300;color:rgba(255,255,255,.4);margin-top:2px;">VFEX, Mauritius &amp; global ETFs</div></div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ CTA -->
+  <section class="quiz-cta-section">
+    <div class="container reveal">
+      <div class="quiz-cta-panel">
+        <div class="quiz-cta-icon"><i class="bi-patch-question"></i></div>
+        <div style="flex:1;min-width:220px;">
+          <h3 style="font-family:var(--font-h);font-size:clamp(1.2rem,2.5vw,1.7rem);font-weight:600;color:var(--midnight);margin-bottom:8px;">Test What You Know — Before You Invest</h3>
+          <p style="font-size:.92rem;font-weight:300;color:var(--slate);line-height:1.75;margin:0;">Purpose: Test basic understanding of what real estate is and why it matters. Purpose: Teach the importance of legal ownership and documentation. Purpose: Reinforce safe investing practices.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;flex-shrink:0;">
+          <a href="real-estate-quizzes.html" class="btn-gold"><i class="bi-play-circle"></i>Start the Quiz</a>
+          <a href="real-estate-articles.html" class="btn-outline-d"><i class="bi-newspaper"></i>Read Articles</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="si-cta">
+    <div class="container">
+      <div style="display:flex;align-items:center;gap:40px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:260px;">
+          <div style="width:36px;height:1px;background:var(--gold);margin-bottom:20px;"></div>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:600;color:var(--white);margin-bottom:12px;">Ready to Put Your Knowledge to Work?</h2>
+          <p style="font-family:var(--font-b);font-size:.95rem;font-weight:300;color:rgba(255,255,255,.52);max-width:500px;line-height:1.75;margin:0;">27 Downie Avenue, Belgravia, Harare &nbsp;·&nbsp; Mon–Sat 8am–6pm</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;flex-shrink:0;">
+          <a href="letting-sales.html" class="btn-gold"><i class="bi-house-door"></i>Browse Properties</a>
+          <a href="index.html#section_5" class="btn-outline-w"><i class="bi-envelope"></i>Speak to an Agent</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer-si">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-12">
+          <a class="f-brand" href="index.html"><i class="bi-house-door-fill"></i>4Real-Estate</a>
+          <p class="f-tag">Unlocking Generational Potential</p>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <p class="f-col-title">Navigate</p>
+          <ul class="f-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="index.html#section_5">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <p class="f-col-title">Learn</p>
+          <ul class="f-links">
+            <li><a href="smart-investing.html">Smart Investing</a></li>
+            <li><a href="real-estate-articles.html">Articles</a></li>
+            <li><a href="real-estate-quizzes.html">Quizzes</a></li>
+            <li><a href="youth-empowerment.html">Youth Hub</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+          <p class="f-col-title">Contact</p>
+          <ul class="f-links">
+            <li><a href="tel:+263772818396">+263 772 818 396</a></li>
+            <li><a href="mailto:info@4real-estate.co.zw">info@4real-estate.co.zw</a></li>
+            <li style="font-family:var(--font-b);font-size:.82rem;font-weight:300;color:rgba(255,255,255,.3);margin-top:4px;line-height:1.7;">27 Downie Avenue, Belgravia<br>Harare, Zimbabwe</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="f-rule">
+      <p class="f-copy mb-0">Copyright &copy; 2026 4Real-Estate (Pvt) Ltd &nbsp;|&nbsp; Design: <a href="https://4sightbranding.co.zw" target="_blank">4Sight Branding</a></p>
+    </div>
+  </footer>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script>
+    function toggleTip(el){
+      var ans=el.nextElementSibling;
+      var isOpen=ans.classList.contains('open');
+      document.querySelectorAll('.tip-answer').forEach(function(a){a.classList.remove('open');});
+      document.querySelectorAll('.tip-question').forEach(function(q){q.classList.remove('open');});
+      if(!isOpen){ans.classList.add('open');el.classList.add('open');}
+    }
+    var btn=document.getElementById('back-to-top');
+    window.addEventListener('scroll',function(){btn.classList.toggle('show',window.scrollY>400);});
+    btn.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
+    var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  </script>
+  <script src="4re-animations.js"></script>
+</body>
+</html>

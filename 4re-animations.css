@@ -1,0 +1,512 @@
+/*
+ * ╔══════════════════════════════════════════════════════════════╗
+ * ║   4REAL-ESTATE — ANIMATION SYSTEM CSS v1.0                 ║
+ * ║   Link in <head> on every page:                            ║
+ * ║   <link rel="stylesheet" href="4re-animations.css">        ║
+ * ╚══════════════════════════════════════════════════════════════╝
+ *
+ * TABLE OF CONTENTS
+ * 1.  GPU acceleration layer
+ * 2.  Scroll reveal classes
+ * 3.  Stagger system
+ * 4.  Keyframe library
+ * 5.  Skeleton shimmer
+ * 6.  Idle pulse
+ * 7.  Chatbot bounce
+ * 8.  Scan loader
+ * 9.  Keyboard focus ring
+ * 10. Reduced-motion overrides  ← MUST be last
+ * 11. Mobile simplifications
+ */
+
+/* ═══════════════════════════════════════════════
+   1. GPU ACCELERATION LAYER
+   Applied to anything that will animate —
+   forces browser to composite on GPU thread,
+   preventing layout / paint jank.
+═══════════════════════════════════════════════ */
+.re-reveal,
+.re-reveal-left,
+.re-reveal-right,
+.re-reveal-scale,
+.re-reveal-slow,
+.reveal,
+.prop-card,
+.strategy-card,
+.opp-card,
+.art-card,
+.market-card,
+.testi-card,
+.value-card,
+.principle-card,
+.re-parallax,
+.navbar,
+#re-chat-launcher,
+#re-page-overlay {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ═══════════════════════════════════════════════
+   2. SCROLL REVEAL CLASSES
+   Base state: invisible and offset.
+   .visible / .re-visible: fully shown.
+   JS adds these classes via IntersectionObserver.
+═══════════════════════════════════════════════ */
+
+/* Fade up (default) */
+.re-reveal,
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fade from left */
+.re-reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fade from right */
+.re-reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scale up */
+.re-reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Slower version for hero sub-elements */
+.re-reveal-slow {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Visible state — added by JS */
+.re-reveal.visible,
+.re-reveal.re-visible,
+.re-reveal-left.visible,
+.re-reveal-left.re-visible,
+.re-reveal-right.visible,
+.re-reveal-right.re-visible,
+.re-reveal-scale.visible,
+.re-reveal-scale.re-visible,
+.re-reveal-slow.visible,
+.re-reveal-slow.re-visible,
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Delay utilities — add to any reveal element */
+.re-delay-1 { transition-delay: 0.1s !important; }
+.re-delay-2 { transition-delay: 0.2s !important; }
+.re-delay-3 { transition-delay: 0.3s !important; }
+.re-delay-4 { transition-delay: 0.4s !important; }
+.re-delay-5 { transition-delay: 0.5s !important; }
+.re-delay-6 { transition-delay: 0.6s !important; }
+
+/* ═══════════════════════════════════════════════
+   3. STAGGER SYSTEM
+   .re-stagger > * start invisible.
+   JS adds .re-stagger-child-visible with delay.
+═══════════════════════════════════════════════ */
+.re-stagger > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.re-stagger > *.re-stagger-child-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ═══════════════════════════════════════════════
+   4. KEYFRAME LIBRARY
+═══════════════════════════════════════════════ */
+
+/* Hero fade-up entrance */
+@keyframes reFadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* Ripple expand */
+@keyframes reRipple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* Idle CTA bounce */
+@keyframes reIdlePulse {
+  0%, 100% { transform: translateY(0)   scale(1);    }
+  30%       { transform: translateY(-5px) scale(1.02); }
+  60%       { transform: translateY(-2px) scale(1.01); }
+}
+
+/* Chatbot idle bounce */
+@keyframes reIdleBounce {
+  0%, 100% { transform: translateY(0)    scale(1);    }
+  25%       { transform: translateY(-8px) scale(1.04); }
+  50%       { transform: translateY(-3px) scale(1.02); }
+  75%       { transform: translateY(-6px) scale(1.03); }
+}
+
+/* Skeleton shimmer */
+@keyframes reShimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+/* Scan line drop */
+@keyframes reScan {
+  0%   { top: -2px;   opacity: 0;   }
+  10%  { opacity: 1;               }
+  90%  { opacity: 1;               }
+  100% { top: 100%;  opacity: 0;   }
+}
+
+/* Gold pulse ring (e.g. compass glow) */
+@keyframes reGoldPulse {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(201,168,76,0);    }
+  50%       { box-shadow: 0 0 20px 6px rgba(201,168,76,0.3); }
+}
+
+/* Float — gentle up/down for decorative elements */
+@keyframes reFloat {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(-8px); }
+}
+
+/* Spin — used by compass */
+@keyframes compassSpin {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+
+/* Compass pulse ring */
+@keyframes compassPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1);    }
+  50%       { opacity: 0.9; transform: scale(1.04); }
+}
+
+/* ═══════════════════════════════════════════════
+   5. SKELETON SHIMMER
+   Apply .re-skeleton to any loading placeholder.
+   Width/height should be set on the element.
+═══════════════════════════════════════════════ */
+.re-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.06) 0%,
+    rgba(255,255,255,0.12) 40%,
+    rgba(201,168,76,0.08) 50%,
+    rgba(255,255,255,0.12) 60%,
+    rgba(255,255,255,0.06) 100%
+  );
+  background-size: 600px 100%;
+  animation: reShimmer 1.5s ease-in-out infinite;
+  border-radius: 2px;
+  min-height: 18px;
+}
+
+/* Light-theme skeleton */
+.re-skeleton-light {
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,0.06) 0%,
+    rgba(0,0,0,0.10) 40%,
+    rgba(201,168,76,0.1) 50%,
+    rgba(0,0,0,0.10) 60%,
+    rgba(0,0,0,0.06) 100%
+  );
+  background-size: 600px 100%;
+  animation: reShimmer 1.5s ease-in-out infinite;
+}
+
+/* Skeleton blocks for property cards */
+.re-skeleton-card {
+  height: 300px;
+  border-radius: 0;
+}
+.re-skeleton-line {
+  height: 14px;
+  margin-bottom: 10px;
+  border-radius: 2px;
+}
+.re-skeleton-line.short { width: 60%; }
+.re-skeleton-line.mid   { width: 80%; }
+
+/* ═══════════════════════════════════════════════
+   6. IDLE PULSE — Primary CTA Buttons
+   Class added/removed by JS.
+═══════════════════════════════════════════════ */
+.re-idle-pulse {
+  animation: reIdlePulse 2s ease-in-out infinite;
+}
+.re-idle-pulse:hover {
+  animation: none;
+}
+
+/* ═══════════════════════════════════════════════
+   7. CHATBOT LAUNCHER IDLE BOUNCE
+═══════════════════════════════════════════════ */
+.re-idle-bounce {
+  animation: reIdleBounce 2.2s ease-in-out infinite;
+}
+.re-idle-bounce:hover {
+  animation: none;
+}
+
+/* ═══════════════════════════════════════════════
+   8. SCAN LOADER
+   Injected by JS into any .re-scan-wrap element.
+═══════════════════════════════════════════════ */
+.re-scan-line {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #c9a84c, transparent);
+  box-shadow: 0 0 8px rgba(201,168,76,0.6);
+  animation: reScan 1.4s ease-in-out infinite;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════
+   9. KEYBOARD FOCUS RING
+   Shows only when navigating with Tab key.
+   body.re-keyboard-nav enables it.
+═══════════════════════════════════════════════ */
+.re-keyboard-nav *:focus {
+  outline: 2px solid #c9a84c !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 4px rgba(201,168,76,0.25) !important;
+}
+
+/* Remove outline for mouse users */
+*:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ═══════════════════════════════════════════════
+   10. CARD OVERLAY (injected by JS)
+═══════════════════════════════════════════════ */
+.re-card-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 10;
+}
+
+/* ═══════════════════════════════════════════════
+   11. UTILITY ANIMATION CLASSES
+   Can be added directly to any element in HTML.
+═══════════════════════════════════════════════ */
+
+/* Float gently — use on decorative icons/badges */
+.re-float {
+  animation: reFloat 4s ease-in-out infinite;
+}
+
+/* Gold pulse ring — use on buttons / launcher */
+.re-gold-pulse {
+  animation: reGoldPulse 2.5s ease-in-out infinite;
+}
+
+/* Spin — use on compass or loading icon */
+.re-spin {
+  animation: compassSpin 30s linear infinite;
+}
+.re-spin-fast {
+  animation: compassSpin 4s linear infinite;
+}
+
+/* Fade-in once on load (no scroll trigger needed) */
+.re-fade-in {
+  animation: reFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.re-fade-in-1 { animation-delay: 0.1s; }
+.re-fade-in-2 { animation-delay: 0.2s; }
+.re-fade-in-3 { animation-delay: 0.3s; }
+.re-fade-in-4 { animation-delay: 0.4s; }
+.re-fade-in-5 { animation-delay: 0.5s; }
+
+/* ═══════════════════════════════════════════════
+   12. TRANSITION HELPERS
+   For elements that need smooth property changes.
+═══════════════════════════════════════════════ */
+.re-transition {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.re-transition-slow {
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ═══════════════════════════════════════════════
+   13. SCROLL PROGRESS BAR STYLE
+   Element is injected by JS.
+═══════════════════════════════════════════════ */
+#re-progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(to right, #c9a84c, #e8c97a);
+  box-shadow: 0 0 8px rgba(201,168,76,0.6);
+  z-index: 9999;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════
+   14. PAGE TRANSITION OVERLAY
+   Injected by JS.
+═══════════════════════════════════════════════ */
+#re-page-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: #0a0e1a;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════
+   ⚠️  REDUCED MOTION OVERRIDES
+   MUST be at the bottom — overrides everything.
+   Respects prefers-reduced-motion OS setting.
+═══════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+
+  /* Kill all animations */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Show all reveal elements immediately */
+  .re-reveal,
+  .re-reveal-left,
+  .re-reveal-right,
+  .re-reveal-scale,
+  .re-reveal-slow,
+  .reveal,
+  .re-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Hide progress bar and overlay */
+  #re-progress-bar,
+  #re-page-overlay,
+  .re-scan-line {
+    display: none !important;
+  }
+
+  /* Compass — freeze */
+  svg[style*="compassSpin"],
+  .re-spin,
+  .re-spin-fast {
+    animation: none !important;
+  }
+
+  /* Focus ring always visible for reduced-motion users */
+  *:focus {
+    outline: 2px solid #c9a84c !important;
+    outline-offset: 3px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   MOBILE SIMPLIFICATIONS (< 768px)
+   Reduced complexity, faster transitions,
+   no parallax or card overlays.
+═══════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Faster reveals on mobile — feels snappier */
+  .re-reveal,
+  .re-reveal-left,
+  .re-reveal-right,
+  .re-reveal-scale,
+  .reveal {
+    transition-duration: 0.4s !important;
+    transition-delay: 0s !important;
+  }
+
+  /* No stagger delay on mobile — all appear together */
+  .re-stagger > * {
+    transition-delay: 0s !important;
+  }
+
+  /* Simplify reveals to fade-only (no translate) on mobile */
+  .re-reveal-left,
+  .re-reveal-right {
+    transform: translateY(16px) !important;
+  }
+
+  /* Card overlays hidden on mobile (tap to navigate instead) */
+  .re-card-overlay {
+    display: none !important;
+  }
+
+  /* Idle animations off on mobile (battery saving) */
+  .re-idle-pulse,
+  .re-idle-bounce,
+  .re-float,
+  .re-gold-pulse {
+    animation: none !important;
+  }
+
+  /* Progress bar thinner on mobile */
+  #re-progress-bar {
+    height: 1.5px;
+  }
+
+  /* No page transition overlay on mobile */
+  #re-page-overlay {
+    display: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   TABLET (768px – 991px)
+   Medium complexity — animations present
+   but shorter/simpler than desktop.
+═══════════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 991px) {
+
+  .re-reveal,
+  .re-reveal-left,
+  .re-reveal-right,
+  .reveal {
+    transition-duration: 0.55s !important;
+  }
+
+  /* Modest stagger on tablet */
+  .re-stagger > *:nth-child(n+4) {
+    transition-delay: 0s !important;
+  }
+}

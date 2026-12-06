@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4Real-Estate — Zimbabwe's premier property insights, market analysis, and real estate guides.">
+  <meta name="author" content="4Real-Estate">
+  <title>Article Title | 4Real-Estate (Pvt) Ltd</title>
+
+  <!-- SOTHEBY'S-INSPIRED FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS FILES -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/templatemo-topic-listing.css" rel="stylesheet">
+  <link rel="stylesheet" href="4re-animations.css">
+  <link rel="stylesheet" href="4re-mobile.css">
+
+  <style>
+    /* ══════════════════════════════════════════
+       DESIGN TOKENS
+    ══════════════════════════════════════════ */
+    :root {
+      --midnight:   #0a0e1a;
+      --navy:       #111827;
+      --gold:       #c9a84c;
+      --gold-lt:    #e8c97a;
+      --cream:      #f8f5ef;
+      --mist:       #e5e0d8;
+      --slate:      #4b5563;
+      --light-grey: #f3f4f6;
+      --white:      #ffffff;
+      --font-h:     'Playfair Display', Georgia, serif;
+      --font-b:     'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-b);
+      font-size: 1rem;
+      color: var(--slate);
+      background: var(--white);
+      margin: 0;
+    }
+
+    /* ══════════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════════ */
+    .navbar {
+      background: var(--midnight) !important;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .navbar-brand span {
+      font-family: var(--font-h);
+      font-size: 1.75rem !important;
+      font-weight: 700 !important;
+      color: var(--white) !important;
+      letter-spacing: 0.03em;
+    }
+    .navbar-brand i { color: var(--gold) !important; margin-right: 6px; }
+    .nav-link {
+      font-family: var(--font-b);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8) !important;
+      padding: 6px 14px !important;
+      transition: color 0.2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+    .dropdown-menu { background: var(--midnight); border: 1px solid rgba(201,168,76,0.2); border-radius: 0; }
+    .dropdown-item { font-family: var(--font-b); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.75) !important; padding: 10px 20px; }
+    .dropdown-item:hover { background: rgba(201,168,76,0.1); color: var(--gold) !important; }
+    .navbar-toggler { border-color: rgba(201,168,76,0.4); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    /* ══════════════════════════════════════════
+       ARTICLE HERO
+    ══════════════════════════════════════════ */
+    .article-hero {
+      position: relative;
+      height: 480px;
+      overflow: hidden;
+      background: var(--midnight);
+    }
+    .article-hero-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+      transition: transform 8s ease;
+    }
+    .article-hero:hover .article-hero-img { transform: scale(1.04); }
+
+    .article-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,14,26,0.92) 0%, rgba(10,14,26,0.3) 60%, transparent 100%);
+    }
+
+    .article-hero-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 40px 0 36px;
+    }
+
+    .article-category-tag {
+      font-family: var(--font-b);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 4px 12px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .article-hero h1 {
+      font-family: var(--font-h);
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      max-width: 780px;
+    }
+
+    .article-hero h1 em { font-style: italic; color: var(--gold-lt); }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .article-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .article-author-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700;
+      color: var(--midnight);
+      font-family: var(--font-h);
+      flex-shrink: 0;
+    }
+    .article-author-name {
+      font-family: var(--font-b);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+    .article-author-role {
+      font-family: var(--font-b);
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.05em;
+    }
+    .article-meta-divider {
+      width: 1px; height: 28px;
+      background: rgba(255,255,255,0.15);
+    }
+    .article-meta-item {
+      font-family: var(--font-b);
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .article-meta-item i { color: var(--gold); font-size: 0.8rem; }
+
+    /* ══════════════════════════════════════════
+       BREADCRUMB
+    ══════════════════════════════════════════ */
+    .article-breadcrumb {
+      background: var(--cream);
+      border-bottom: 1px solid var(--mist);
+      padding: 10px 0;
+    }
+    .article-breadcrumb nav {
+      font-family: var(--font-b);
+      font-size: 0.75rem;
+      color: var(--slate);
+    }
+    .article-breadcrumb a { color: var(--slate); text-decoration: none; }
+    .article-breadcrumb a:hover { color: var(--gold); }
+    .article-breadcrumb .sep { margin: 0 8px; color: var(--mist); }
+    .article-breadcrumb .current { color: var(--midnight); font-weight: 500; }
+
+    /* ══════════════════════════════════════════
+       LAYOUT — TWO COLUMN
+    ══════════════════════════════════════════ */
+    .article-layout {
+      padding: 56px 0 80px;
+      background: var(--white);
+    }
+
+    /* ══════════════════════════════════════════
+       MAIN CONTENT COLUMN
+    ══════════════════════════════════════════ */
+    .article-body {
+      font-family: var(--font-b);
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--slate);
+      line-height: 1.85;
+      max-width: 680px;
+    }
+
+    .article-body h2 {
+      font-family: var(--font-h);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 600;
+      color: var(--midnight);
+      letter-spacing: -0.01em;
+      margin-top: 48px;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .article-body h3 {
+      font-family: var(--font-h);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--midnight);
+      margin-top: 36px;
+      margin-bottom: 12px;
+    }
+
+    .article-body h4 {
+      font-family: var(--font-b);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 32px;
+      margin-bottom: 10px;
+    }
+
+    .article-body p { margin-bottom: 1.4rem; }
+
+    .article-body a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(201,168,76,0.3); transition: border-color 0.2s; }
+    .article-body a:hover { border-bottom-color: var(--gold); }
+
+    .article-body ul, .article-body ol {
+      padding-left: 1.4rem;
+      margin-bottom: 1.4rem;
+    }
+    .article-body li {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--slate);
+      line-height: 1.7;
+    }
+
+    /* Article lead / intro paragraph */
+    .article-lead {
+      font-family: var(--font-b);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--midnight);
+      line-height: 1.75;
+      border-left: 3px solid var(--gold);
+      padding-left: 20px;
+      margin-bottom: 2rem;
+    }
+
+    /* Pull quote */
+    .article-pullquote {
+      font-family: var(--font-h);
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--midnight);
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding: 28px 0;
+      margin: 40px 0;
+      line-height: 1.45;
+    }
+    .article-pullquote cite {
+      display: block;
+      font-family: var(--font-b);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-style: normal;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 12px;
+    }
+
+    /* Inline image */
+    .article-img {
+      width: 100%;
+      border-radius: 0;
+      margin: 32px 0;
+      display: block;
+    }
+    .article-img-caption {
+      font-family: var(--font-b);
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: #9ca3af;
+      font-style: italic;
+      margin-top: -20px;
+      margin-bottom: 32px;
+    }
+
+    /* Key facts box */
+    .article-facts-box {
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      padding: 24px 28px;
+      margin: 36px 0;
+    }
+    .article-facts-box h5 {
+      font-family: var(--font-b);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .article-facts-box ul { padding-left: 1.2rem; margin: 0; }
+    .article-facts-box li {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--midnight);
+      margin-bottom: 6px;
+    }
+
+    /* Article footer / share -->  */
+    .article-share {
+      border-top: 1px solid var(--mist);
+      padding-top: 28px;
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .article-share-label {
+      font-family: var(--font-b);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+    .article-share-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--light-grey);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      color: var(--slate);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      border: none;
+    }
+    .article-share-btn:hover { background: var(--midnight); color: var(--white); }
+
+    /* Author bio box */
+    .article-author-bio {
+      background: var(--cream);
+      border: 1px solid var(--mist);
+      padding: 28px;
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .article-author-bio-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--midnight), #1a2550);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-h);
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .article-author-bio h5 {
+      font-family: var(--font-h);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--midnight);
+      margin-bottom: 4px;
+    }
+    .article-author-bio-role {
+      font-family: var(--font-b);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .article-author-bio p {
+      font-family: var(--font-b);
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--slate);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* ══════════════════════════════════════════
+       SIDEBAR
+    ══════════════════════════════════════════ */
+    .article-sidebar { padding-left: 32px; }
+
+    .sidebar-widget {
+      border: 1px solid var(--mist);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .sidebar-widget-title {
+      background: var(--midnight);
+      padding: 14px 20px;
+      font-family: var(--font-b);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0;
+    }
+
+    .sidebar-widget-body { padding: 20px; }
+
+    /* Related posts */
+    .sidebar-post {
+      display: flex;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--mist);
+      text-decoration: none;
+    }
+    .sidebar-post:last-child { border-bottom: none; padding-bottom: 0; }
+    .sidebar-post:first-child { padding-top: 0; }
+    .sidebar-post-img {
+      width: 64px; height: 64px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--mist);
+    }
+    .sidebar-post-meta {
+      font-family: var(--font-b);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .sidebar-post-title {
+      font-family: var(--font-h);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--midnight);
+      line-height: 1.3;
+      transition: color 0.2s;
+    }
+    .sidebar-post:hover .sidebar-post-title { color: var(--gold); }
+    .sidebar-post-date {
+      font-family: var(--font-b);
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    /* Property CTA widget */
+    .sidebar-cta {
+      background: var(--midnight);
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .sidebar-cta h5 {
+      font-family: var(--font-h);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .sidebar-cta p {
+      font-family: var(--font-b);
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .sidebar-cta-btn {
+      font-family: var(--font-b);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 11px 24px;
+      background: var(--gold);
+      color: var(--midnight);
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+      width: 100%;
+      text-align: center;
+    }
+    .sidebar-cta-btn:hover { background: var(--gold-lt); color: var(--midnight); }
+
+    /* Contact widget */
+    .sidebar-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .sidebar-contact-item:last-child { margin-bottom: 0; }
+    .sidebar-contact-icon {
+      width: 32px; height: 32px;
+      background: rgba(201,168,76,0.1);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sidebar-contact-icon i { font-size: 0.85rem; color: var(--gold); }
+    .sidebar-contact-label {
+      font-family: var(--font-b);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 2px;
+    }
+    .sidebar-contact-value {
+      font-family: var(--font-b);
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--midnight);
+      text-decoration: none;
+      display: block;
+    }
+    .sidebar-contact-value:hover { color: var(--gold); }
+
+    /* Tags */
+    .sidebar-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sidebar-tag {
+      font-family: var(--font-b);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      background: var(--light-grey);
+      color: var(--slate);
+      text-decoration: none;
+      border: 1px solid var(--mist);
+      transition: all 0.2s;
+    }
+    .sidebar-tag:hover { background: var(--midnight); color: var(--white); border-color: var(--midnight); }
+
+    /* ══════════════════════════════════════════
+       STICKY SIDEBAR (desktop)
+    ══════════════════════════════════════════ */
+    @media (min-width: 992px) {
+      .sidebar-sticky { position: sticky; top: 90px; }
+    }
+
+    /* ══════════════════════════════════════════
+       RELATED ARTICLES SECTION
+    ══════════════════════════════════════════ */
+    .related-section {
+      background: var(--cream);
+      padding: 64px 0;
+      border-top: 1px solid var(--mist);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-b);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-h);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 600;
+      color: var(--midnight);
+      line-height: 1.25;
+      margin-bottom: 32px;
+    }
+
+    .related-card {
+      background: var(--white);
+      border: 1px solid var(--mist);
+      transition: box-shadow 0.3s, transform 0.3s;
+      text-decoration: none;
+      display: block;
+    }
+    .related-card:hover { box-shadow: 0 12px 40px rgba(10,14,26,0.1); transform: translateY(-3px); }
+    .related-card-img {
+      height: 200px; overflow: hidden;
+      background: var(--mist);
+    }
+    .related-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .related-card:hover .related-card-img img { transform: scale(1.05); }
+    .related-card-body { padding: 20px 24px 24px; }
+    .related-card-cat {
+      font-family: var(--font-b);
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .related-card-title {
+      font-family: var(--font-h);
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--midnight); line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .related-card-excerpt {
+      font-family: var(--font-b);
+      font-size: 0.85rem; font-weight: 300;
+      color: var(--slate); line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .related-card-date {
+      font-family: var(--font-b);
+      font-size: 0.72rem; color: #9ca3af; font-weight: 300;
+    }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    .site-footer-art {
+      background: var(--midnight);
+      padding: 64px 0 32px;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    .footer-brand-art {
+      font-family: var(--font-h);
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .footer-brand-art i { color: var(--gold); }
+    .footer-brand-art:hover { color: var(--white); }
+    .footer-tagline-art {
+      font-family: var(--font-b);
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-col-title-art {
+      font-family: var(--font-b);
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .footer-links-art { list-style: none; padding: 0; margin: 0; }
+    .footer-links-art li { margin-bottom: 9px; }
+    .footer-links-art a {
+      font-family: var(--font-b); font-size: 0.88rem; font-weight: 300;
+      color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links-art a:hover { color: var(--gold); }
+    .footer-rule-art { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 40px 0 24px; }
+    .footer-copy-art {
+      font-family: var(--font-b); font-size: 0.75rem; color: rgba(255,255,255,0.3);
+    }
+    .footer-copy-art a { color: var(--gold); text-decoration: none; }
+
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .footer-social-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.55); font-size: 0.85rem; text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .footer-social-btn:hover { background: var(--gold); color: var(--midnight); }
+
+    /* ══════════════════════════════════════════
+       FLOATS
+    ══════════════════════════════════════════ */
+
+    #back-to-top {
+      position: fixed; bottom: 24px; right: 24px; z-index: 997;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--gold); color: var(--midnight);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; text-decoration: none;
+      opacity: 0; pointer-events: none; transition: opacity 0.4s, transform 0.3s;
+    }
+    #back-to-top.show { opacity: 1; pointer-events: auto; }
+    #back-to-top:hover { transform: translateY(-3px); color: var(--midnight); }
+
+    /* ══════════════════════════════════════════
+       SCROLL REVEAL
+    ══════════════════════════════════════════ */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media (max-width: 991px) {
+      .article-sidebar { padding-left: 0; margin-top: 48px; }
+      .article-hero { height: 360px; }
+    }
+    @media (max-width: 576px) {
+      .article-hero { height: 280px; }
+      .article-hero h1 { font-size: 1.4rem; }
+      .article-author-bio { flex-direction: column; }
+      #back-to-top  { width: 40px; height: 40px; right: 16px; }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- BACK TO TOP -->
+  <a id="back-to-top" href="#top" aria-label="Back to top"><i class="bi-arrow-up"></i></a>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi-house-door-fill"></i>
+        <span>4Real-Estate</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#section_2">Real Estate Riches</a></li>
+          <li class="nav-item"><a class="nav-link active" href="topics-listing.html">Articles</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#section_5">Contact</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Property</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="letting-sales.html">Letting &amp; Sales</a></li>
+              <li><a class="dropdown-item" href="topics-listing.html">All Listings</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ══════════ BREADCRUMB ══════════ -->
+  <div class="article-breadcrumb">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="topics-listing.html">Articles</a>
+        <span class="sep">/</span>
+        <span class="current">Zimbabwe Property Investment Guide 2026</span>
+      </nav>
+    </div>
+  </div>
+
+
+  <!-- ══════════ HERO ══════════ -->
+  <div class="article-hero">
+    <!-- Replace src with your actual hero image -->
+    <img
+      class="article-hero-img"
+      src="images/topics/hcbd1.png"
+      alt="Zimbabwe property market aerial view"
+      onerror="this.style.opacity='0'"
+    >
+    <div class="article-hero-overlay"></div>
+    <div class="article-hero-content">
+      <div class="container">
+        <span class="article-category-tag">Market Intelligence</span>
+        <h1>Zimbabwe Property Investment:<br><em>What Smart Money Is Doing in 2026</em></h1>
+        <div class="article-meta">
+          <div class="article-author">
+            <div class="article-author-avatar">MR</div>
+            <div>
+              <div class="article-author-name">Maxwell Ronald</div>
+              <div class="article-author-role">Founder, 4Real-Estate</div>
+            </div>
+          </div>
+          <div class="article-meta-divider"></div>
+          <span class="article-meta-item"><i class="bi-calendar3"></i> 28 June 2026</span>
+          <span class="article-meta-item"><i class="bi-clock"></i> 7 min read</span>
+          <span class="article-meta-item"><i class="bi-eye"></i> 2,410 views</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════ TWO-COLUMN LAYOUT ══════════ -->
+  <section class="article-layout">
+    <div class="container">
+      <div class="row">
+
+        <!-- ── MAIN CONTENT ── -->
+        <div class="col-lg-8 col-12">
+          <article class="article-body">
+
+            <!-- Lead paragraph -->
+            <p class="article-lead">
+              While many investors hesitate on the sidelines, the data tells a different story: Zimbabwe's residential property market absorbed a record $340M in USD-denominated transactions in 2025 — and the first half of 2026 is tracking 18% ahead of that.
+            </p>
+
+            <p>
+              The question isn't whether to invest in Zimbabwe property — it's <em>where</em>, <em>what type</em>, and <em>at what point in the cycle</em>. This guide cuts through the noise with a clear-eyed analysis of the market as it stands today.
+            </p>
+
+            <!-- H2 -->
+            <h2>Why Zimbabwe Property Is Outperforming Expectations</h2>
+
+            <p>
+              Three structural forces are driving the current cycle. First, the dollarisation of the economy has removed the currency-risk that historically made real estate returns unpredictable. Second, diaspora capital flows — primarily from the UK, South Africa, and Australia — have increased by approximately 24% year-on-year, with a significant portion targeting residential property. Third, chronic undersupply in the middle-to-upper-income housing segment continues to push yields upward.
+            </p>
+
+            <p>
+              In Borrowdale Brook, cluster homes are currently renting between <strong>$1,100 and $1,600/month</strong>, while comparable purchase prices range from <strong>$165,000 to $240,000</strong> — implying gross yields of 6–8%. These are among the highest risk-adjusted yields available in sub-Saharan Africa for this property class.
+            </p>
+
+            <!-- Pull quote -->
+            <blockquote class="article-pullquote">
+              "Be fearful when others are greedy, and greedy when others are fearful. In Zimbabwe right now, the informed investor is playing offence."
+              <cite>— Maxwell Ronald, 4Real-Estate</cite>
+            </blockquote>
+
+            <!-- H2 -->
+            <h2>The Three Segments Worth Watching</h2>
+
+            <!-- H3 -->
+            <h3>1. Cluster Homes in Northern Harare</h3>
+            <p>
+              The Borrowdale Brook, Greystone Park, and Borrowdale Estate corridor continues to command premium rents from corporates, NGO staff, and upper-income families. Well-maintained 4-bedroom cluster homes with borehole access, generator backup, and security are consistently tenanted — often with waiting lists. Capital appreciation over the last 36 months in this corridor has been approximately <strong>22–28%</strong> in USD terms.
+            </p>
+
+            <!-- Inline image -->
+            <img src="images/bbb111.jpg" alt="Borrowdale Brook cluster home" class="article-img" onerror="this.style.display='none'">
+            <p class="article-img-caption">A typical 4-bedroom cluster home in the Borrowdale Brook estate — high demand, limited supply.</p>
+
+            <!-- H3 -->
+            <h3>2. Commercial Warehousing in Msasa & Workington</h3>
+            <p>
+              Zimbabwe's import-dependent economy requires substantial last-mile logistics capacity. Msasa and Workington warehouses with yard space and office fit-out are renting at <strong>$2,000–$3,500/month</strong> and selling for $350,000–$650,000+. This segment offers the best combination of high yield and strong tenant covenants (logistics companies, FMCG distributors).
+            </p>
+
+            <!-- H3 -->
+            <h3>3. Student Accommodation Near UZ & NUST</h3>
+            <p>
+              The chronic shortage of on-campus accommodation at Zimbabwe's universities has created a captive rental market. Purpose-built or converted student blocks within 2km of the University of Zimbabwe generate occupancy rates of 95%+ and yields of 9–12% USD on well-managed assets.
+            </p>
+
+            <!-- Key facts box -->
+            <div class="article-facts-box">
+              <h5>Key Market Data Points — Q2 2026</h5>
+              <ul>
+                <li>Average residential yield (Borrowdale): <strong>6.8% USD gross</strong></li>
+                <li>Average residential yield (student accommodation): <strong>10.4% USD gross</strong></li>
+                <li>Commercial warehouse occupancy (Msasa): <strong>91%</strong></li>
+                <li>USD transactions in H1 2026: <strong>+18% vs H1 2025</strong></li>
+                <li>Diaspora investment share of total market: <strong>~31%</strong></li>
+              </ul>
+            </div>
+
+            <!-- H4 (eyebrow-style) -->
+            <h4>What This Means for You</h4>
+
+            <h2>How to Position Your Capital</h2>
+            <p>
+              If you're entering the market for the first time, a single 4-bedroom letting property in the Borrowdale corridor gives you a reliable income-producing asset with strong capital appreciation potential. Expect to invest <strong>$180,000–$220,000</strong> all-in and generate net rental of <strong>$9,000–$12,000 per year</strong> after management fees and maintenance.
+            </p>
+
+            <p>
+              For investors with larger capital allocations, a mixed portfolio — one residential, one commercial — diversifies your tenant base and smooths income across economic cycles. This is the structure we recommend most frequently to our diaspora clients.
+            </p>
+
+            <!-- List -->
+            <h3>Steps to Investing With 4Real-Estate</h3>
+            <ol>
+              <li><strong>Initial consultation</strong> — A 30-minute call with Maxwell Ronald to understand your goals, risk tolerance, and timeline.</li>
+              <li><strong>Market briefing</strong> — We send you our current inventory, area performance data, and yield projections.</li>
+              <li><strong>Property viewings</strong> — In-person or virtual walk-throughs with full condition reports.</li>
+              <li><strong>Legal due diligence</strong> — Our network of conveyancers verifies title and confirms clear ownership.</li>
+              <li><strong>Transaction close</strong> — We manage the full transfer process from offer to keys.</li>
+              <li><strong>Property management</strong> — Optional ongoing management including tenant placement, rent collection, and maintenance coordination.</li>
+            </ol>
+
+            <p>
+              Ready to take the next step? <a href="https://wa.me/263772818396" target="_blank">WhatsApp us directly</a> or <a href="letting-sales.html">browse current listings</a> to see what's available today.
+            </p>
+
+            <!-- Share bar -->
+            <div class="article-share">
+              <span class="article-share-label">Share</span>
+              <a href="#" class="article-share-btn" title="Share on WhatsApp"><i class="bi-whatsapp"></i></a>
+              <a href="#" class="article-share-btn" title="Share on LinkedIn"><i class="bi-linkedin"></i></a>
+              <a href="#" class="article-share-btn" title="Share on Twitter/X"><i class="bi-twitter-x"></i></a>
+              <a href="#" class="article-share-btn" title="Copy link"><i class="bi-link-45deg"></i></a>
+            </div>
+
+            <!-- Author bio -->
+            <div class="article-author-bio">
+              <div class="article-author-bio-avatar">MR</div>
+              <div>
+                <h5>Maxwell Ronald</h5>
+                <div class="article-author-bio-role">Founder &amp; Director, 4Real-Estate (Pvt) Ltd</div>
+                <p>Maxwell has over 8 years of experience in Zimbabwe's property market, specialising in residential investment, commercial letting, and diaspora advisory. He hosts the Maxwell Ronald Real Estate Podcast and has facilitated over $14M in property transactions.</p>
+              </div>
+            </div>
+
+          </article>
+        </div><!-- /main col -->
+
+
+        <!-- ── SIDEBAR ── -->
+        <div class="col-lg-4 col-12">
+          <aside class="article-sidebar">
+            <div class="sidebar-sticky">
+
+              <!-- Property CTA -->
+              <div class="sidebar-cta reveal">
+                <h5>Find Your Next Property</h5>
+                <p>Browse our current letting and sales portfolio — from student units to executive family homes.</p>
+                <a href="letting-sales.html" class="sidebar-cta-btn">View All Listings</a>
+              </div>
+
+              <!-- Related Posts -->
+              <div class="sidebar-widget reveal">
+                <p class="sidebar-widget-title">Related Articles</p>
+                <div class="sidebar-widget-body" style="padding: 12px 16px;">
+
+                  <a href="#" class="sidebar-post">
+                    <img src="images/topics/house22.png" alt="Msasa warehouses" class="sidebar-post-img" onerror="this.style.background='#e5e0d8'">
+                    <div>
+                      <div class="sidebar-post-meta">Commercial</div>
+                      <div class="sidebar-post-title">Why Msasa Warehouses Are the Best Yield Play Right Now</div>
+                      <div class="sidebar-post-date">12 June 2026</div>
+                    </div>
+                  </a>
+
+                  <a href="#" class="sidebar-post">
+                    <img src="images/topics/house33.png" alt="Student accommodation" class="sidebar-post-img" onerror="this.style.background='#e5e0d8'">
+                    <div>
+                      <div class="sidebar-post-meta">Student Housing</div>
+                      <div class="sidebar-post-title">The 10 Things to Know Before Renting Student Accommodation in Harare</div>
+                      <div class="sidebar-post-date">3 May 2026</div>
+                    </div>
+                  </a>
+
+                  <a href="#" class="sidebar-post">
+                    <img src="images/golfcourse22.jpg" alt="Borrowdale estate" class="sidebar-post-img" onerror="this.style.background='#e5e0d8'">
+                    <div>
+                      <div class="sidebar-post-meta">Diaspora Guide</div>
+                      <div class="sidebar-post-title">How to Buy Zimbabwe Property From the UK in 5 Steps</div>
+                      <div class="sidebar-post-date">18 April 2026</div>
+                    </div>
+                  </a>
+
+                </div>
+              </div>
+
+              <!-- Contact widget -->
+              <div class="sidebar-widget reveal">
+                <p class="sidebar-widget-title">Speak to an Agent</p>
+                <div class="sidebar-widget-body">
+                  <div class="sidebar-contact-item">
+                    <div class="sidebar-contact-icon"><i class="bi-telephone"></i></div>
+                    <div>
+                      <div class="sidebar-contact-label">Phone / WhatsApp</div>
+                      <a href="tel:+263772818396" class="sidebar-contact-value">+263 772 818 396</a>
+                    </div>
+                  </div>
+                  <div class="sidebar-contact-item">
+                    <div class="sidebar-contact-icon"><i class="bi-envelope"></i></div>
+                    <div>
+                      <div class="sidebar-contact-label">Email</div>
+                      <a href="mailto:info@4real-estate.co.zw" class="sidebar-contact-value">info@4real-estate.co.zw</a>
+                    </div>
+                  </div>
+                  <div class="sidebar-contact-item">
+                    <div class="sidebar-contact-icon"><i class="bi-geo-alt"></i></div>
+                    <div>
+                      <div class="sidebar-contact-label">Office</div>
+                      <span class="sidebar-contact-value" style="color:#4b5563;">27 Downie Ave, Belgravia, Harare</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tags -->
+              <div class="sidebar-widget reveal">
+                <p class="sidebar-widget-title">Topics</p>
+                <div class="sidebar-widget-body">
+                  <div class="sidebar-tags">
+                    <a href="#" class="sidebar-tag">Investing</a>
+                    <a href="#" class="sidebar-tag">Harare</a>
+                    <a href="#" class="sidebar-tag">Rentals</a>
+                    <a href="#" class="sidebar-tag">Diaspora</a>
+                    <a href="#" class="sidebar-tag">Commercial</a>
+                    <a href="#" class="sidebar-tag">Student Housing</a>
+                    <a href="#" class="sidebar-tag">Yield</a>
+                    <a href="#" class="sidebar-tag">Borrowdale</a>
+                    <a href="#" class="sidebar-tag">2026</a>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /sidebar-sticky -->
+          </aside>
+        </div><!-- /sidebar col -->
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════ RELATED ARTICLES ══════════ -->
+  <section class="related-section">
+    <div class="container">
+      <span class="section-eyebrow reveal">Keep Reading</span>
+      <h2 class="section-title reveal">More From 4Real-Estate</h2>
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <a href="#" class="related-card">
+            <div class="related-card-img"><img src="images/topics/house22.png" alt="article" onerror="this.style.display='none'"></div>
+            <div class="related-card-body">
+              <div class="related-card-cat">Market Analysis</div>
+              <div class="related-card-title">Zimbabwe Rental Yields vs South Africa: A Data Comparison</div>
+              <div class="related-card-excerpt">New data reveals Zimbabwe's USD-denominated yields now exceed comparable South African cities in key segments.</div>
+              <div class="related-card-date"><i class="bi-calendar3" style="color:#c9a84c;margin-right:5px;"></i>10 June 2026</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <a href="#" class="related-card">
+            <div class="related-card-img"><img src="images/fbimg1122.jpg" alt="article" onerror="this.style.display='none'"></div>
+            <div class="related-card-body">
+              <div class="related-card-cat">Tenant Guide</div>
+              <div class="related-card-title">Your Rights as a Tenant in Zimbabwe — What You Must Know</div>
+              <div class="related-card-excerpt">A practical breakdown of lease terms, deposit law, maintenance responsibilities, and eviction protections.</div>
+              <div class="related-card-date"><i class="bi-calendar3" style="color:#c9a84c;margin-right:5px;"></i>22 May 2026</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <a href="#" class="related-card">
+            <div class="related-card-img"><img src="images/golfcourse22.jpg" alt="article" onerror="this.style.display='none'"></div>
+            <div class="related-card-body">
+              <div class="related-card-cat">Podcast</div>
+              <div class="related-card-title">Episode 14: How I Built a $400k Portfolio Starting With $30k</div>
+              <div class="related-card-excerpt">Maxwell Ronald breaks down the exact strategy behind his first three property acquisitions and what he would do differently.</div>
+              <div class="related-card-date"><i class="bi-calendar3" style="color:#c9a84c;margin-right:5px;"></i>8 May 2026</div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="site-footer-art">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-12">
+          <a class="footer-brand-art" href="index.html">
+            <i class="bi-house-door-fill"></i>4Real-Estate
+          </a>
+          <p class="footer-tagline-art">Unlocking Generational Potential</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-btn"><i class="bi-facebook"></i></a>
+            <a href="#" class="footer-social-btn"><i class="bi-instagram"></i></a>
+            <a href="#" class="footer-social-btn"><i class="bi-linkedin"></i></a>
+            <a href="https://wa.me/263772818396" class="footer-social-btn" target="_blank"><i class="bi-whatsapp"></i></a>
+            <a href="#" class="footer-social-btn"><i class="bi-twitter-x"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <p class="footer-col-title-art">Navigation</p>
+          <ul class="footer-links-art">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#section_2">Real Estate Riches</a></li>
+            <li><a href="topics-listing.html">Articles</a></li>
+            <li><a href="index.html#section_5">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <p class="footer-col-title-art">Property</p>
+          <ul class="footer-links-art">
+            <li><a href="letting-sales.html">Letting &amp; Sales</a></li>
+            <li><a href="topics-listing.html">All Listings</a></li>
+            <li><a href="letting-sales.html#enquire">Enquire</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-4 col-12">
+          <p class="footer-col-title-art">Get in Touch</p>
+          <ul class="footer-links-art">
+            <li><a href="tel:+263772818396">+263 772 818 396</a></li>
+            <li><a href="mailto:info@4real-estate.co.zw">info@4real-estate.co.zw</a></li>
+            <li style="color:rgba(255,255,255,0.35);font-size:.85rem;font-family:var(--font-b);font-weight:300;margin-top:6px;">27 Downie Avenue, Belgravia<br>Harare, Zimbabwe</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <hr class="footer-rule-art">
+
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <p class="footer-copy-art mb-0">Copyright &copy; 2026 4Real-Estate (Pvt) Ltd. All rights reserved. &nbsp;|&nbsp; Design: <a href="https://4sightbranding.co.zw" target="_blank">4Sight Branding</a></p>
+        <div class="dropdown">
+          <button class="btn btn-sm dropdown-toggle" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.5);font-family:var(--font-b);font-size:0.75rem;border-radius:0;" type="button" data-bs-toggle="dropdown">English</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button">Shona</button></li>
+            <li><button class="dropdown-item" type="button">Ndebele</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- JS -->
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/jquery.sticky.js"></script>
+  <script src="js/click-scroll.js"></script>
+  <script src="js/custom.js"></script>
+
+  <script>
+    // Back to top
+    var backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', function () { backBtn.classList.toggle('show', window.scrollY > 400); });
+    backBtn.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    // Scroll reveal
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+  </script>
+
+  <script src="4re-animations.js"></script>
+</body>
+</html>

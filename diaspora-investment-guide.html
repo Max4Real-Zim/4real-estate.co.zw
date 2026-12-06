@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4Real-Estate Diaspora Investment Guide — Invest safely in Zimbabwe property from the UK, South Africa, Australia and beyond.">
+  <title>Diaspora Investment Guide | 4Real-Estate (Pvt) Ltd</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/templatemo-topic-listing.css" rel="stylesheet">
+  <link rel="stylesheet" href="4re-animations.css">
+  <link rel="stylesheet" href="4re-mobile.css">
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --midnight:#0a0e1a; --navy:#111827; --gold:#c9a84c; --gold-lt:#e8c97a;
+      --gold-dim:rgba(201,168,76,0.12); --cream:#f8f5ef; --mist:#e5e0d8;
+      --slate:#4b5563; --light:#f3f4f6; --white:#ffffff;
+      --font-h:'Playfair Display',Georgia,serif;
+      --font-b:'DM Sans',system-ui,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{font-family:var(--font-b);background:var(--white);margin:0;color:var(--slate);}
+    h1,h2,h3,h4,h5{font-family:var(--font-h);color:var(--midnight);line-height:1.2;}
+    p{font-family:var(--font-b);font-weight:300;line-height:1.8;color:var(--slate);}
+
+    /* ── NAVBAR ── */
+    .navbar{background:var(--midnight)!important;padding:16px 0;border-bottom:1px solid rgba(201,168,76,0.15);}
+    .navbar-brand{display:flex!important;align-items:center;gap:8px;text-decoration:none;}
+    .navbar-brand i{color:var(--gold)!important;font-size:1.5rem;}
+    .navbar-brand span{font-family:var(--font-h)!important;font-size:1.75rem!important;font-weight:700!important;color:var(--white)!important;letter-spacing:0.03em;}
+    .nav-link{font-family:var(--font-b);font-size:.82rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)!important;padding:6px 14px!important;transition:color .2s;}
+    .nav-link:hover,.nav-link.active{color:var(--gold)!important;}
+    .dropdown-menu{background:var(--midnight);border:1px solid rgba(201,168,76,.2);border-radius:0;}
+    .dropdown-item{font-family:var(--font-b);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)!important;padding:10px 20px;}
+    .dropdown-item:hover{background:rgba(201,168,76,.1);color:var(--gold)!important;}
+    .navbar-toggler{border-color:rgba(201,168,76,.4);} .navbar-toggler-icon{filter:invert(1);}
+
+    /* ── BACK TO TOP ── */
+    #back-to-top{position:fixed;bottom:24px;right:24px;z-index:997;width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--midnight);display:flex;align-items:center;justify-content:center;font-size:1.1rem;text-decoration:none;box-shadow:0 4px 16px rgba(201,168,76,.4);opacity:0;pointer-events:none;transition:opacity .4s,transform .3s;}
+    #back-to-top.show{opacity:1;pointer-events:auto;} #back-to-top:hover{transform:translateY(-3px);}
+
+    /* ── HELPERS ── */
+    .eyebrow{display:block;font-family:var(--font-b);font-size:.7rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+    .gold-rule{width:40px;height:1px;background:var(--gold);margin:16px 0 24px;}
+    .gold-rule-c{width:40px;height:1px;background:var(--gold);margin:16px auto 24px;}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+
+    /* ── HERO ── */
+    .dg-hero{background:var(--midnight);padding:96px 0 80px;position:relative;overflow:hidden;}
+    .dg-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:60px 60px;animation:gridDrift 22s linear infinite;}
+    @keyframes gridDrift{to{transform:translateY(60px)}}
+    .dg-hero .container{position:relative;z-index:2;}
+
+    /* ── TRUST STRIP ── */
+    .trust-strip{background:var(--cream);border-bottom:1px solid var(--mist);padding:20px 0;}
+    .trust-item{display:flex;align-items:center;gap:10px;justify-content:center;}
+    .trust-item i{font-size:1rem;color:var(--gold);}
+    .trust-item span{font-family:var(--font-b);font-size:.8rem;font-weight:500;color:var(--midnight);}
+
+    /* ── WHY INVEST SECTION ── */
+    .why-section{padding:88px 0;background:var(--white);}
+    .why-img-wrap{position:relative;}
+    .why-img-wrap img{width:100%;height:460px;object-fit:cover;display:block;}
+    .why-img-wrap::after{content:'';position:absolute;top:20px;left:20px;right:-20px;bottom:-20px;border:1px solid var(--gold);z-index:-1;}
+    .why-content{padding-left:52px;}
+    .lead-text{font-family:var(--font-h);font-size:1.1rem;font-weight:400;font-style:italic;color:var(--midnight);border-left:3px solid var(--gold);padding-left:20px;line-height:1.6;margin:24px 0;}
+
+    /* ── STAT STRIP ── */
+    .stat-strip{background:var(--midnight);padding:60px 0;border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15);}
+    .stat-num{font-family:var(--font-h);font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--gold);display:block;line-height:1;}
+    .stat-label{font-family:var(--font-b);font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:7px;display:block;}
+
+    /* ── PATHWAY STEPS ── */
+    .pathway-section{padding:88px 0;background:var(--cream);}
+    .pathway-step{display:flex;gap:28px;align-items:flex-start;margin-bottom:0;padding:32px 0;border-bottom:1px solid var(--mist);}
+    .pathway-step:last-child{border-bottom:none;}
+    .step-circle{width:56px;height:56px;border-radius:50%;background:var(--midnight);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .step-circle span{font-family:var(--font-h);font-size:1.1rem;font-weight:700;color:var(--gold);}
+    .step-body h5{font-family:var(--font-h);font-size:1.05rem;font-weight:600;color:var(--midnight);margin-bottom:6px;}
+    .step-body p{font-size:.92rem;font-weight:300;line-height:1.7;margin:0;}
+    .step-tag{font-family:var(--font-b);font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 12px;border:1px solid rgba(201,168,76,.35);color:var(--gold);display:inline-block;margin-bottom:8px;}
+
+    /* ── PROPERTY MARKETS ── */
+    .markets-section{padding:88px 0;background:var(--white);}
+    .market-card{background:var(--cream);border:1px solid var(--mist);padding:32px 28px;height:100%;transition:box-shadow .3s,transform .3s,border-color .3s;}
+    .market-card:hover{box-shadow:0 12px 40px rgba(10,14,26,.09);transform:translateY(-4px);border-color:var(--gold);}
+    .market-icon{width:48px;height:48px;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+    .market-icon i{font-size:1.3rem;color:var(--gold);}
+    .market-card h5{font-family:var(--font-h);font-size:1rem;font-weight:600;color:var(--midnight);margin-bottom:8px;}
+    .market-yield{font-family:var(--font-h);font-size:1.5rem;font-weight:700;color:var(--gold);margin:12px 0 8px;}
+    .market-yield span{font-family:var(--font-b);font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);}
+
+    /* ── GUIDE DOWNLOAD PANEL ── */
+    .guide-section{padding:80px 0;background:var(--midnight);}
+    .guide-panel{border:1px solid rgba(201,168,76,.2);padding:52px 48px;display:flex;align-items:center;gap:40px;flex-wrap:wrap;}
+    .guide-icon-wrap{width:80px;height:80px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .guide-icon-wrap i{font-size:2rem;color:var(--gold);}
+    .guide-text{flex:1;min-width:220px;}
+    .guide-text h3{font-family:var(--font-h);font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:600;color:var(--white);margin-bottom:8px;}
+    .guide-text p{font-size:.92rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.75;margin:0;}
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section{padding:88px 0;background:var(--cream);}
+    .testi-card{background:var(--white);border:1px solid var(--mist);padding:32px 28px;height:100%;}
+    .testi-quote{font-family:var(--font-h);font-size:1rem;font-weight:400;font-style:italic;color:var(--midnight);line-height:1.65;margin-bottom:20px;}
+    .testi-name{font-family:var(--font-b);font-size:.78rem;font-weight:600;color:var(--midnight);}
+    .testi-location{font-family:var(--font-b);font-size:.72rem;font-weight:400;color:var(--gold);letter-spacing:.1em;}
+    .testi-stars{color:var(--gold);font-size:.85rem;margin-bottom:14px;}
+    .testi-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--midnight),#1a2550);display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:.95rem;font-weight:700;color:var(--gold);flex-shrink:0;}
+
+    /* ── FAQ SECTION ── */
+    .faq-section{padding:88px 0;background:var(--white);}
+    .faq-item{border-bottom:1px solid var(--mist);padding:0;}
+    .faq-question{font-family:var(--font-h);font-size:1rem;font-weight:600;color:var(--midnight);padding:20px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;user-select:none;}
+    .faq-question i{font-size:.9rem;color:var(--gold);flex-shrink:0;transition:transform .3s;}
+    .faq-question.open i{transform:rotate(45deg);}
+    .faq-answer{font-family:var(--font-b);font-size:.92rem;font-weight:300;color:var(--slate);line-height:1.75;padding:0 0 20px;display:none;}
+    .faq-answer.open{display:block;}
+
+    /* ── CTA ── */
+    .dg-cta{background:var(--midnight);padding:80px 0;border-top:1px solid rgba(201,168,76,.15);}
+    .btn-gold{font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:14px 32px;background:var(--gold);color:var(--midnight);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .25s;border:none;}
+    .btn-gold:hover{background:var(--gold-lt);color:var(--midnight);}
+    .btn-outline-w{font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:14px 32px;background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;}
+    .btn-outline-w:hover{border-color:var(--gold);color:var(--gold);}
+
+    /* ── FOOTER ── */
+    .site-footer-dg{background:var(--midnight);padding:60px 0 28px;border-top:1px solid rgba(201,168,76,.15);}
+    .f-brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-h);font-size:1.5rem;font-weight:700;color:var(--white);text-decoration:none;margin-bottom:10px;}
+    .f-brand i{color:var(--gold);}
+    .f-tag{font-family:var(--font-b);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+    .f-col-title{font-family:var(--font-b);font-size:.68rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+    .f-links{list-style:none;padding:0;margin:0;} .f-links li{margin-bottom:8px;}
+    .f-links a{font-family:var(--font-b);font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;}
+    .f-links a:hover{color:var(--gold);}
+    .f-rule{border:none;border-top:1px solid rgba(255,255,255,.07);margin:36px 0 20px;}
+    .f-copy{font-family:var(--font-b);font-size:.72rem;color:rgba(255,255,255,.28);}
+    .f-copy a{color:var(--gold);text-decoration:none;}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:991px){.why-content{padding-left:0;margin-top:48px;} .why-img-wrap::after{display:none;} .guide-panel{flex-direction:column;gap:24px;padding:36px 28px;}}
+    @media(max-width:576px){.dg-hero{padding:72px 0 56px;} #back-to-top{width:40px;height:40px;font-size:1rem;}}
+  </style>
+</head>
+<body id="top">
+
+  <a id="back-to-top" href="#top" aria-label="Back to top"><i class="bi-arrow-up"></i></a>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi-house-door-fill"></i><span>4Real-Estate</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navDG">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navDG">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#section_2">Real Estate Riches</a></li>
+          <li class="nav-item"><a class="nav-link active" href="diaspora-investment-guide.html">Diaspora</a></li>
+          <li class="nav-item"><a class="nav-link" href="offshore-opportunities.html">Offshore</a></li>
+          <li class="nav-item"><a class="nav-link" href="about-us.html">About Us</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Property</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="letting-sales.html">Letting &amp; Sales</a></li>
+             
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="dg-hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-12">
+          <div style="font-family:var(--font-b);font-size:.72rem;color:rgba(255,255,255,.32);margin-bottom:26px;">
+            <a href="index.html" style="color:rgba(255,255,255,.32);text-decoration:none;">Home</a>
+            <span style="margin:0 8px;">/</span>
+            Diaspora Investment Guide
+          </div>
+          <span class="eyebrow">Invest From Anywhere in the World</span>
+          <h1 style="font-family:var(--font-h);color:var(--white);font-size:clamp(2rem,5vw,3.5rem);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:20px;">🌍 Your Zimbabwe<br>Property Portfolio<br><em style="font-style:italic;color:var(--gold-lt);">Starts Here.</em></h1>
+          <div style="width:48px;height:1px;background:var(--gold);margin:0 0 26px;"></div>
+          <p style="font-family:var(--font-b);font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.58);max-width:520px;line-height:1.8;margin-bottom:0;">Whether you are planning to sell, buy, or invest in a property, having a professional valuation is essential to make informed decisions. At 4Real-Estate, we handle every detail on your behalf — distance is never a barrier.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;">
+            <a href="#pathway" class="btn-gold"><i class="bi-map"></i>View Investment Pathway</a>
+            <a href="letting-sales.html" class="btn-outline-w"><i class="bi-house-door"></i>Browse Properties</a>
+          </div>
+        </div>
+
+        <!-- Right stat panel -->
+        <div class="col-lg-4 col-12 ms-lg-auto mt-5 mt-lg-0">
+          <div style="border-left:1px solid rgba(201,168,76,.2);padding-left:32px;display:flex;flex-direction:column;gap:28px;">
+            <div>
+              <span style="font-family:var(--font-h);font-size:2.6rem;font-weight:700;color:var(--gold);display:block;line-height:1;">$14M+</span>
+              <span style="font-family:var(--font-b);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);">Diaspora Transactions Facilitated</span>
+            </div>
+            <div>
+              <span style="font-family:var(--font-h);font-size:2.6rem;font-weight:700;color:var(--gold);display:block;line-height:1;">31%</span>
+              <span style="font-family:var(--font-b);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);">Of Market Driven by Diaspora Capital</span>
+            </div>
+            <div>
+              <span style="font-family:var(--font-h);font-size:2.6rem;font-weight:700;color:var(--gold);display:block;line-height:1;">8+</span>
+              <span style="font-family:var(--font-b);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);">Years Serving Remote Investors</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRUST STRIP ═══ -->
+  <div class="trust-strip">
+    <div class="container">
+      <div class="row g-3 justify-content-center">
+        <div class="col-auto"><div class="trust-item"><i class="bi-shield-check"></i><span>Verified Title Deeds</span></div></div>
+        <div class="col-auto"><div class="trust-item"><i class="bi-camera-video"></i><span>Virtual Property Tours</span></div></div>
+        <div class="col-auto"><div class="trust-item"><i class="bi-person-check"></i><span>Dedicated Agent</span></div></div>
+        <div class="col-auto"><div class="trust-item"><i class="bi-currency-dollar"></i><span>USD Transactions Only</span></div></div>
+        <div class="col-auto"><div class="trust-item"><i class="bi-file-earmark-check"></i><span>Full Legal Transfer</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ WHY INVEST ═══ -->
+  <section class="why-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-5 col-12 reveal">
+          <div class="why-img-wrap">
+            <img src="images/investor22.jpg" alt="Diaspora Investor" onerror="this.closest('.why-img-wrap').style.minHeight='400px';this.closest('.why-img-wrap').style.background='#1a2550';this.style.display='none'">
+          </div>
+        </div>
+        <div class="col-lg-6 col-12 why-content reveal">
+          <span class="eyebrow">Why Zimbabwe?</span>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;color:var(--midnight);">🌍 How To Invest Safely From Overseas</h2>
+          <div class="gold-rule"></div>
+          <p style="font-size:.98rem;">Whether you are planning to sell, buy, or invest in a property, having a professional valuation is essential to make informed decisions. Zimbabwe's dollarised economy has removed currency risk, while chronic housing undersupply continues to drive yields higher.</p>
+          <div class="lead-text">"At 4Real-Estate, we are committed to providing you with the best property valuation services in the industry — and distance is never a barrier."</div>
+          <p style="font-size:.98rem;">Our diaspora advisory service handles every detail — from title deed verification and professional valuation through to tenant placement and ongoing management. You invest from anywhere; we protect it on the ground.</p>
+
+          <!-- Feature bullets -->
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
+              <span style="font-family:var(--font-b);font-size:.92rem;font-weight:400;color:var(--midnight);">Ground-level due diligence handled on your behalf</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
+              <span style="font-family:var(--font-b);font-size:.92rem;font-weight:400;color:var(--midnight);">Virtual walk-throughs with full condition reports</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
+              <span style="font-family:var(--font-b);font-size:.92rem;font-weight:400;color:var(--midnight);">Deeds Registry verification before any commitment</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
+              <span style="font-family:var(--font-b);font-size:.92rem;font-weight:400;color:var(--midnight);">All transactions in USD — no currency exposure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS ═══ -->
+  <div class="stat-strip">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-3 reveal text-center">
+          <span class="stat-num">6–8%</span><span class="stat-label">USD Gross Yield · Borrowdale</span>
+        </div>
+        <div class="col-6 col-md-3 reveal text-center">
+          <span class="stat-num">10%+</span><span class="stat-label">Student Accommodation Yield</span>
+        </div>
+        <div class="col-6 col-md-3 reveal text-center">
+          <span class="stat-num">+18%</span><span class="stat-label">Transaction Volume H1 2026</span>
+        </div>
+        <div class="col-6 col-md-3 reveal text-center">
+          <span class="stat-num">$30K</span><span class="stat-label">Minimum Portfolio Entry</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ STEP-BY-STEP PATHWAY ═══ -->
+  <section class="pathway-section" id="pathway">
+    <div class="container">
+      <div class="row mb-5 reveal">
+        <div class="col-lg-7 col-12">
+          <span class="eyebrow">Your Step-by-Step Roadmap</span>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;color:var(--midnight);">🧾 Trusted Partners And Due Diligence Tips</h2>
+          <div class="gold-rule"></div>
+          <p style="font-size:.95rem;">At 4Real-Estate, we are committed to providing you with the best property valuation services in the industry. Here is exactly how we take you from conversation to keys — no matter where you are in the world.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-8 col-12">
+          <div class="pathway-step reveal">
+            <div class="step-circle"><span>01</span></div>
+            <div class="step-body">
+              <div class="step-tag">Free · 30 Minutes</div>
+              <h5>Initial Consultation</h5>
+              <p>A focused call with Maxwell Ronald to understand your goals, budget, risk tolerance, and timeline. We tailor everything from this conversation — no generic advice, no wasted time.</p>
+            </div>
+          </div>
+          <div class="pathway-step reveal">
+            <div class="step-circle"><span>02</span></div>
+            <div class="step-body">
+              <div class="step-tag">48 Hours</div>
+              <h5>Market Briefing &amp; Property Shortlist</h5>
+              <p>We send you current inventory, area performance data, yield projections, and a personally curated shortlist of properties matching your criteria. You review from your living room in London or Johannesburg.</p>
+            </div>
+          </div>
+          <div class="pathway-step reveal">
+            <div class="step-circle"><span>03</span></div>
+            <div class="step-body">
+              <div class="step-tag">Due Diligence</div>
+              <h5>Title Deed &amp; Legal Verification</h5>
+              <p>Our conveyancers verify ownership through Zimbabwe's Deeds Registry Office, confirm the property has a clear title — no encumbrances, no disputes. This step protects every dollar you invest.</p>
+            </div>
+          </div>
+          <div class="pathway-step reveal">
+            <div class="step-circle"><span>04</span></div>
+            <div class="step-body">
+              <div class="step-tag">Visual &amp; Structural</div>
+              <h5>Virtual Tour &amp; Condition Report</h5>
+              <p>We conduct physical inspections and provide detailed video walk-throughs, photographs, and a written condition report covering structure, electrical, plumbing, and fixtures. You see exactly what you're buying.</p>
+            </div>
+          </div>
+          <div class="pathway-step reveal">
+            <div class="step-circle"><span>05</span></div>
+            <div class="step-body">
+              <div class="step-tag">Professional Valuation</div>
+              <h5>Independent Market Valuation</h5>
+              <p>Whether you are planning to sell, buy, or invest in a property, having a professional valuation is essential to make informed decisions. Our registered valuers confirm fair market value independently.</p>
+            </div>
+          </div>
+          <div class="pathway-step reveal">
+            <div class="step-circle"><span>06</span></div>
+            <div class="step-body">
+              <div class="step-tag">Transfer &amp; Ownership</div>
+              <h5>Transaction Close — Keys in Hand</h5>
+              <p>Our conveyancers manage the complete legal transfer process. You sign remotely, funds transfer in USD, and your name goes on the title deed. Welcome to property ownership in Zimbabwe.</p>
+            </div>
+          </div>
+          <div class="pathway-step reveal">
+            <div class="step-circle"><span>07</span></div>
+            <div class="step-body">
+              <div class="step-tag">Optional Ongoing</div>
+              <h5>Property Management &amp; Rental Income</h5>
+              <p>We place vetted tenants, collect rent monthly, coordinate maintenance, and provide regular reporting — so your Zimbabwe portfolio generates income while you live abroad. Hands-off ownership, professional results.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right sidebar panel -->
+        <div class="col-lg-4 col-12 mt-4 mt-lg-0">
+          <div style="background:var(--midnight);padding:36px 28px;position:sticky;top:100px;">
+            <div style="font-family:var(--font-b);font-size:.68rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">We Serve Investors In</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);">
+                <span style="font-size:1.1rem;">🇬🇧</span>
+                <span style="font-family:var(--font-b);font-size:.88rem;font-weight:400;color:rgba(255,255,255,.7);">United Kingdom</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);">
+                <span style="font-size:1.1rem;">🇿🇦</span>
+                <span style="font-family:var(--font-b);font-size:.88rem;font-weight:400;color:rgba(255,255,255,.7);">South Africa</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);">
+                <span style="font-size:1.1rem;">🇦🇺</span>
+                <span style="font-family:var(--font-b);font-size:.88rem;font-weight:400;color:rgba(255,255,255,.7);">Australia</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);">
+                <span style="font-size:1.1rem;">🇺🇸</span>
+                <span style="font-family:var(--font-b);font-size:.88rem;font-weight:400;color:rgba(255,255,255,.7);">United States</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);">
+                <span style="font-size:1.1rem;">🌍</span>
+                <span style="font-family:var(--font-b);font-size:.88rem;font-weight:400;color:rgba(255,255,255,.7);">Rest of Africa &amp; World</span>
+              </div>
+            </div>
+            <div style="border-top:1px solid rgba(201,168,76,.15);padding-top:24px;">
+              <div style="font-family:var(--font-h);font-size:1rem;font-weight:600;color:var(--white);margin-bottom:8px;">Speak to an Agent Today</div>
+              <div style="font-family:var(--font-b);font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5);margin-bottom:18px;">Mon–Sat · 8am–6pm CAT</div>
+              <a href="tel:+263772818396" style="font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;background:var(--gold);color:var(--midnight);text-decoration:none;display:block;text-align:center;margin-bottom:10px;">+263 772 818 396</a>
+              <a href="mailto:info@4real-estate.co.zw" style="font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;background:transparent;color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.2);text-decoration:none;display:block;text-align:center;">Send an Email</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROPERTY MARKETS ═══ -->
+  <section class="markets-section">
+    <div class="container">
+      <div class="row mb-5 reveal">
+        <div class="col-12 text-center">
+          <span class="eyebrow">Where to Invest</span>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;color:var(--midnight);">Zimbabwe's Top Investment Markets</h2>
+          <div class="gold-rule-c"></div>
+          <p style="font-size:.95rem;max-width:520px;margin:0 auto;">Each neighbourhood has its own yield profile, price point, and tenant profile. Here are the three we recommend most to diaspora investors right now.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="market-card">
+            <div class="market-icon"><i class="bi-house-door"></i></div>
+            <h5>Borrowdale Brook</h5>
+            <p style="font-size:.88rem;">Premium cluster homes, gated estates, NGO and corporate tenants. The most liquid and in-demand suburb in Harare's northern corridor.</p>
+            <div class="market-yield">6–8% <span>USD Gross Yield</span></div>
+            <div style="font-family:var(--font-b);font-size:.78rem;font-weight:400;color:var(--slate);">Entry from $165,000</div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="market-card">
+            <div class="market-icon"><i class="bi-building"></i></div>
+            <h5>Msasa — Commercial</h5>
+            <p style="font-size:.88rem;">Industrial warehousing, light manufacturing, and distribution hubs. Strong tenant covenants from FMCG and logistics companies.</p>
+            <div class="market-yield">8–11% <span>USD Gross Yield</span></div>
+            <div style="font-family:var(--font-b);font-size:.78rem;font-weight:400;color:var(--slate);">Entry from $250,000</div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="market-card">
+            <div class="market-icon"><i class="bi-mortarboard"></i></div>
+            <h5>Student Accommodation</h5>
+            <p style="font-size:.88rem;">Purpose-built or converted units near UZ and NUST. 95%+ occupancy rates and captive demand from a chronic undersupply of on-campus housing.</p>
+            <div class="market-yield">10–12% <span>USD Gross Yield</span></div>
+            <div style="font-family:var(--font-b);font-size:.78rem;font-weight:400;color:var(--slate);">Entry from $30,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GUIDE DOWNLOAD PANEL ═══ -->
+  <section class="guide-section">
+    <div class="container reveal">
+      <div class="guide-panel">
+        <div class="guide-icon-wrap"><i class="bi-file-earmark-arrow-down"></i></div>
+        <div class="guide-text">
+          <h3>Free Diaspora Investor Starter Pack</h3>
+          <p>Download our comprehensive guide covering everything you need to know — market data, legal process, tax considerations, recommended conveyancers, and a due diligence checklist built specifically for remote investors.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;flex-shrink:0;">
+          <a href="mailto:info@4real-estate.co.zw?subject=Diaspora Investor Starter Pack Request" class="btn-gold"><i class="bi-envelope"></i>Request Via Email</a>
+          <a href="https://wa.me/263772818396?text=I'd%20like%20the%20Diaspora%20Investor%20Starter%20Pack" target="_blank" class="btn-outline-w"><i class="bi-whatsapp"></i>Request Via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TESTIMONIALS ═══ -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="row mb-5 reveal">
+        <div class="col-12 text-center">
+          <span class="eyebrow">Client Experiences</span>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;color:var(--midnight);">What Diaspora Investors Say</h2>
+          <div class="gold-rule-c"></div>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"I bought a 4-bedroom cluster home in Borrowdale Brook from London without ever stepping foot in Zimbabwe. Maxwell's team handled everything — I received my title deed copy within 8 weeks."</p>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="testi-avatar">TM</div>
+              <div><div class="testi-name">T. Moyo</div><div class="testi-location">🇬🇧 London, UK</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"The due diligence process gave me full confidence. Three virtual tours, an independent valuation, and a Deeds Registry check — all arranged remotely. Exactly what I needed from Cape Town."</p>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="testi-avatar">CN</div>
+              <div><div class="testi-name">C. Ncube</div><div class="testi-location">🇿🇦 Cape Town, SA</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 reveal">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"I now have two student accommodation units near UZ generating 11% USD yield. The team manages everything — I get a monthly statement and rental deposit into my account. Zero stress."</p>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="testi-avatar">RD</div>
+              <div><div class="testi-name">R. Dube</div><div class="testi-location">🇦🇺 Melbourne, Australia</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7 col-12 reveal">
+          <span class="eyebrow">Common Questions</span>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;color:var(--midnight);">Diaspora Investor FAQs</h2>
+          <div class="gold-rule"></div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">Can I legally own property in Zimbabwe as a non-resident?<i class="bi-plus-lg"></i></div>
+            <div class="faq-answer">Yes. Zimbabwe allows non-residents and diaspora nationals to purchase and own property. Your title deed can be registered in your personal name or through a company structure. Our conveyancers handle all legal requirements.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">Do I need to travel to Zimbabwe to complete a purchase?<i class="bi-plus-lg"></i></div>
+            <div class="faq-answer">No. We handle the entire process remotely on your behalf — from virtual property tours and due diligence to signing and transfer. Many of our diaspora clients have completed full purchases without visiting Zimbabwe.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">How are payments made and what currency is used?<i class="bi-plus-lg"></i></div>
+            <div class="faq-answer">All transactions are conducted in USD. You transfer funds directly to the conveyancer's trust account or to the seller via SWIFT international wire transfer. We guide you through each step of the payment process.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">What does the due diligence process involve?<i class="bi-plus-lg"></i></div>
+            <div class="faq-answer">Our due diligence covers: title deed verification through the Deeds Registry Office, checking for encumbrances or disputes, physical inspection and condition report, independent professional valuation, and council rates clearance. You receive a full written report before committing.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">Can 4Real-Estate manage the property on my behalf after purchase?<i class="bi-plus-lg"></i></div>
+            <div class="faq-answer">Yes. Our property management service covers tenant placement, lease management, monthly rent collection and remittance in USD, routine inspections, and maintenance coordination. You receive monthly statements and rental income deposited to your nominated account.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">What is the typical total cost of purchasing a property?<i class="bi-plus-lg"></i></div>
+            <div class="faq-answer">In addition to the purchase price, buyers typically pay: conveyancing fees (approximately 2–3%), transfer duty, and agent commission. We provide a full cost breakdown before you commit, so there are never any surprises.</div>
+          </div>
+        </div>
+
+        <!-- Sidebar contact card -->
+        <div class="col-lg-4 col-12 ms-lg-auto mt-4 mt-lg-0 reveal">
+          <div style="background:var(--cream);border:1px solid var(--mist);padding:36px 28px;position:sticky;top:100px;">
+            <div style="font-family:var(--font-b);font-size:.68rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Have a Question?</div>
+            <h4 style="font-family:var(--font-h);font-size:1.1rem;font-weight:600;color:var(--midnight);margin-bottom:10px;">Talk to Our Diaspora Specialist</h4>
+            <p style="font-size:.88rem;font-weight:300;margin-bottom:20px;">Our team has helped investors from over 12 countries navigate Zimbabwe's property market. Get a direct, honest answer to any question.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <a href="tel:+263772818396" style="font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;background:var(--midnight);color:var(--white);text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;"><i class="bi-telephone"></i>Call Us</a>
+              <a href="https://wa.me/263772818396?text=I%20have%20a%20diaspora%20investment%20question" target="_blank" style="font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;background:transparent;color:var(--midnight);border:1px solid var(--mist);text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;"><i class="bi-whatsapp"></i>WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="dg-cta">
+    <div class="container">
+      <div style="display:flex;align-items:center;gap:40px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:260px;">
+          <div style="width:36px;height:1px;background:var(--gold);margin-bottom:20px;"></div>
+          <h2 style="font-family:var(--font-h);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:600;color:var(--white);margin-bottom:12px;">Ready to Build Your Zimbabwe Portfolio?</h2>
+          <p style="font-family:var(--font-b);font-size:.95rem;font-weight:300;color:rgba(255,255,255,.55);max-width:500px;line-height:1.75;margin:0;">27 Downie Avenue, Belgravia, Harare &nbsp;·&nbsp; Mon–Sat 8am–6pm CAT</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;flex-shrink:0;">
+          <a href="letting-sales.html" class="btn-gold"><i class="bi-house-door"></i>Browse Properties</a>
+          <a href="mailto:info@4real-estate.co.zw" class="btn-outline-w"><i class="bi-envelope"></i>Send an Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer-dg">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-12">
+          <a class="f-brand" href="index.html"><i class="bi-house-door-fill"></i>4Real-Estate</a>
+          <p class="f-tag">Unlocking Generational Potential</p>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <p class="f-col-title">Navigate</p>
+          <ul class="f-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="index.html#section_5">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <p class="f-col-title">Invest</p>
+          <ul class="f-links">
+            <li><a href="diaspora-investment-guide.html">Diaspora Guide</a></li>
+            <li><a href="offshore-opportunities.html">Offshore</a></li>
+            <li><a href="letting-sales.html">Properties</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+          <p class="f-col-title">Contact</p>
+          <ul class="f-links">
+            <li><a href="tel:+263772818396">+263 772 818 396</a></li>
+            <li><a href="mailto:info@4real-estate.co.zw">info@4real-estate.co.zw</a></li>
+            <li style="font-family:var(--font-b);font-size:.82rem;font-weight:300;color:rgba(255,255,255,.3);margin-top:4px;line-height:1.7;">27 Downie Avenue, Belgravia<br>Harare, Zimbabwe</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="f-rule">
+      <p class="f-copy mb-0">Copyright &copy; 2026 4Real-Estate (Pvt) Ltd &nbsp;|&nbsp; Design: <a href="https://4sightbranding.co.zw" target="_blank">4Sight Branding</a></p>
+    </div>
+  </footer>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script>
+    // FAQ accordion
+    function toggleFaq(el){
+      var ans=el.nextElementSibling;
+      var isOpen=ans.classList.contains('open');
+      document.querySelectorAll('.faq-answer').forEach(function(a){a.classList.remove('open');});
+      document.querySelectorAll('.faq-question').forEach(function(q){q.classList.remove('open');});
+      if(!isOpen){ans.classList.add('open');el.classList.add('open');}
+    }
+    // Back to top
+    var btn=document.getElementById('back-to-top');
+    window.addEventListener('scroll',function(){btn.classList.toggle('show',window.scrollY>400);});
+    btn.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
+    // Reveal
+    var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  </script>
+  <script src="4re-animations.js"></script>
+</body>
+</html>

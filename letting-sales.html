@@ -1,0 +1,1919 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4Real-Estate (Pvt) Ltd — Premium Letting & Sales. Residential and commercial properties in Zimbabwe.">
+  <meta name="author" content="4Real-Estate">
+  <title>Letting &amp; Sales | 4Real-Estate (Pvt) Ltd</title>
+
+  <!-- SOTHEBY'S-INSPIRED FONT STACK -->
+  <!-- Playfair Display = Mercury equivalent (free) | DM Sans = Benton Sans equivalent (free) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS FILES -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/templatemo-topic-listing.css" rel="stylesheet">
+  <link rel="stylesheet" href="4re-animations.css">
+  <link rel="stylesheet" href="4re-mobile.css">
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       ROOT TOKENS — SOTHEBY'S PALETTE TRANSLATED
+       Midnight Blue #0a0e1a | Gold #c9a84c | Cream #f8f5ef
+    ═══════════════════════════════════════════════ */
+    :root {
+      --midnight:  #0a0e1a;
+      --navy:      #111827;
+      --gold:      #c9a84c;
+      --gold-lt:   #e8c97a;
+      --cream:     #f8f5ef;
+      --slate:     #4b5563;
+      --mist:      #e5e0d8;
+      --white:     #ffffff;
+
+      /* FONT ROLES — Sotheby's method */
+      --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', 'Jost', system-ui, sans-serif;
+    }
+
+    /* ── GLOBAL RESET ── */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--slate);
+      background: var(--white);
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-display);
+      color: var(--midnight);
+      line-height: 1.2;
+    }
+
+    /* ═══════════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════════ */
+    .navbar {
+      background: var(--midnight) !important;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .navbar-brand span {
+      font-family: var(--font-display) !important;
+      font-size: 1.75rem !important;
+      font-weight: 700 !important;
+      color: var(--white) !important;
+      letter-spacing: 0.03em;
+    }
+    .navbar-brand i { color: var(--gold) !important; margin-right: 6px; }
+
+    .nav-link {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8) !important;
+      padding: 6px 14px !important;
+      transition: color 0.2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+
+    .dropdown-menu { background: var(--midnight); border: 1px solid rgba(201,168,76,0.2); border-radius: 0; }
+    .dropdown-item { font-family: var(--font-body); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.75) !important; padding: 10px 20px; }
+    .dropdown-item:hover, .dropdown-item.active { background: rgba(201,168,76,0.1); color: var(--gold) !important; }
+
+    .navbar-toggler { border-color: rgba(201,168,76,0.4); }
+    .navbar-toggler-icon { filter: invert(1); }
+    .navbar-icon { color: rgba(255,255,255,0.7) !important; font-size: 1.2rem; transition: color 0.2s; }
+    .navbar-icon:hover { color: var(--gold) !important; }
+
+    /* ═══════════════════════════════════════════════
+       PAGE HERO — LETTING & SALES
+    ═══════════════════════════════════════════════ */
+    .ls-hero {
+      background: var(--midnight);
+      padding: 100px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ls-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 22s linear infinite;
+    }
+    @keyframes gridDrift { to { transform: translateY(60px); } }
+
+    .ls-hero .container { position: relative; z-index: 2; }
+
+    .ls-hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .ls-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .ls-hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .ls-hero p {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .ls-hero-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 28px 0;
+    }
+
+    .ls-tab-btns { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+
+    .ls-tab-btn {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .ls-tab-btn.active, .ls-tab-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--midnight);
+    }
+
+    /* ═══════════════════════════════════════════════
+       BREADCRUMB
+    ═══════════════════════════════════════════════ */
+    .ls-breadcrumb {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 24px;
+    }
+    .ls-breadcrumb a { color: rgba(255,255,255,0.4); text-decoration: none; }
+    .ls-breadcrumb a:hover { color: var(--gold); }
+    .ls-breadcrumb span { margin: 0 8px; }
+
+    /* ═══════════════════════════════════════════════
+       SECTION HEADINGS
+    ═══════════════════════════════════════════════ */
+    .section-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 600;
+      color: var(--midnight);
+      line-height: 1.25;
+    }
+
+    .section-rule {
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+      margin: 18px 0 24px;
+    }
+
+    /* ═══════════════════════════════════════════════
+       FILTER BAR
+    ═══════════════════════════════════════════════ */
+    .filter-bar {
+      background: var(--cream);
+      padding: 28px 0;
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .filter-bar select, .filter-bar input[type="text"] {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      border: 1px solid var(--mist);
+      border-radius: 0;
+      background: var(--white);
+      padding: 10px 14px;
+      color: var(--slate);
+      height: 44px;
+    }
+    .filter-bar select:focus, .filter-bar input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: none;
+    }
+
+    .btn-filter {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--midnight);
+      color: var(--white);
+      border: none;
+      border-radius: 0;
+      padding: 10px 28px;
+      height: 44px;
+      transition: background 0.25s;
+    }
+    .btn-filter:hover { background: var(--gold); color: var(--midnight); }
+
+    /* ═══════════════════════════════════════════════
+       PROPERTY CARD — PREMIUM
+    ═══════════════════════════════════════════════ */
+    .prop-section { padding: 72px 0; background: var(--white); }
+    .prop-section.alt-bg { background: var(--cream); }
+
+    .prop-card {
+      background: var(--white);
+      border: 1px solid var(--mist);
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.3s, transform 0.3s;
+      margin-bottom: 32px;
+    }
+    .prop-card:hover {
+      box-shadow: 0 12px 48px rgba(10,14,26,0.1);
+      transform: translateY(-3px);
+    }
+
+    .prop-card-img {
+      position: relative;
+      overflow: hidden;
+      height: 240px;
+      background: var(--mist);
+    }
+    .prop-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .prop-card:hover .prop-card-img img { transform: scale(1.04); }
+
+    .prop-badge {
+      position: absolute;
+      top: 16px; left: 16px;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      color: var(--midnight);
+    }
+    .badge-letting  { background: var(--gold); }
+    .badge-sale     { background: var(--white); border: 1px solid var(--midnight); }
+    .badge-featured { background: var(--midnight); color: var(--gold); }
+
+    .prop-card-body { padding: 24px 28px 28px; flex: 1; display: flex; flex-direction: column; }
+
+    .prop-location {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .prop-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--midnight);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .prop-desc {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--slate);
+      line-height: 1.65;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .prop-specs {
+      display: flex; gap: 18px; flex-wrap: wrap;
+      border-top: 1px solid var(--mist);
+      padding-top: 14px;
+      margin-bottom: 18px;
+    }
+    .prop-spec {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--slate);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .prop-spec i { color: var(--gold); font-size: 0.85rem; }
+
+    .prop-price {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--midnight);
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+    .prop-price small {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-left: 6px;
+    }
+
+    .btn-prop-view {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 11px 24px;
+      background: var(--midnight);
+      color: var(--white);
+      border: none;
+      border-radius: 0;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-prop-view:hover { background: var(--gold); color: var(--midnight); }
+
+    .btn-prop-enquire {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 11px 24px;
+      background: transparent;
+      color: var(--midnight);
+      border: 1px solid var(--midnight);
+      border-radius: 0;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-prop-enquire:hover { background: var(--midnight); color: var(--white); }
+
+    .prop-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ═══════════════════════════════════════════════
+       SECTION TABS (Letting / Sales)
+    ═══════════════════════════════════════════════ */
+    .ls-tabs-nav {
+      display: flex;
+      border-bottom: 1px solid var(--mist);
+      margin-bottom: 40px;
+      gap: 0;
+    }
+
+    .ls-tab-nav-btn {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .ls-tab-nav-btn.active {
+      color: var(--midnight);
+      border-bottom-color: var(--gold);
+      font-weight: 600;
+    }
+    .ls-tab-nav-btn:hover { color: var(--midnight); }
+
+    .ls-tab-panel { display: none; }
+    .ls-tab-panel.active { display: block; }
+
+    /* ═══════════════════════════════════════════════
+       STATS STRIP
+    ═══════════════════════════════════════════════ */
+    .stats-strip {
+      background: var(--midnight);
+      padding: 52px 0;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* ═══════════════════════════════════════════════
+       WHY CHOOSE US
+    ═══════════════════════════════════════════════ */
+    .why-section { padding: 80px 0; background: var(--cream); }
+
+    .why-card {
+      padding: 36px 28px;
+      border-left: 1px solid var(--mist);
+      height: 100%;
+      transition: border-color 0.3s;
+    }
+    .why-card:hover { border-left-color: var(--gold); }
+
+    .why-icon {
+      width: 44px; height: 44px;
+      background: rgba(201,168,76,0.12);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .why-icon i { font-size: 1.2rem; color: var(--gold); }
+
+    .why-card h5 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--midnight);
+      margin-bottom: 10px;
+    }
+    .why-card p {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--slate);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ═══════════════════════════════════════════════
+       TESTIMONIAL / QUOTE BANNER
+    ═══════════════════════════════════════════════ */
+    .quote-banner {
+      background: var(--midnight);
+      padding: 72px 0;
+      text-align: center;
+    }
+    .quote-banner blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--white);
+      max-width: 760px;
+      margin: 0 auto 20px;
+      line-height: 1.5;
+    }
+    .quote-banner cite {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .quote-gold-line {
+      width: 36px; height: 1px;
+      background: var(--gold);
+      margin: 0 auto 32px;
+    }
+
+    /* ═══════════════════════════════════════════════
+       AGENT CTA SECTION
+    ═══════════════════════════════════════════════ */
+    .agent-section { padding: 80px 0; background: var(--white); }
+
+    .agent-card {
+      background: var(--midnight);
+      padding: 48px 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .agent-text h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      color: var(--white);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .agent-text p {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      margin: 0;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .agent-actions {
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-cta-primary {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      background: var(--gold);
+      color: var(--midnight);
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      transition: background 0.25s;
+      white-space: nowrap;
+    }
+    .btn-cta-primary:hover { background: var(--gold-lt); color: var(--midnight); }
+
+    .btn-cta-secondary {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.3);
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .btn-cta-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ═══════════════════════════════════════════════
+       PAGINATION
+    ═══════════════════════════════════════════════ */
+    .ls-pagination {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .ls-page-btn {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--mist);
+      background: var(--white);
+      color: var(--slate);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .ls-page-btn:hover, .ls-page-btn.active {
+      background: var(--midnight);
+      color: var(--white);
+      border-color: var(--midnight);
+    }
+
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    .site-footer-4re {
+      background: var(--midnight);
+      padding: 64px 0 32px;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .footer-brand i { color: var(--gold); }
+    .footer-brand:hover { color: var(--white); }
+
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 0;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-rule {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin: 40px 0 24px;
+    }
+
+    .footer-copy {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-copy a { color: var(--gold); text-decoration: none; }
+
+    /* ═══════════════════════════════════════════════
+       FLOATS
+    ═══════════════════════════════════════════════ */
+
+
+    #back-to-top {
+      position: fixed; bottom: 24px; right: 24px; z-index: 997;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--gold); color: var(--midnight);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; text-decoration: none;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s, transform 0.3s;
+    }
+    #back-to-top.show { opacity: 1; pointer-events: auto; }
+    #back-to-top:hover { transform: translateY(-3px); color: var(--midnight); }
+
+    /* ═══════════════════════════════════════════════
+       SCROLL REVEAL
+    ═══════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ═══════════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════════ */
+    @media (max-width: 991px) {
+      .navbar { padding: 12px 16px; }
+      .navbar-nav .nav-link { border-bottom: 1px solid rgba(201,168,76,0.08); }
+      .agent-actions { margin-left: 0; flex-direction: row; }
+    }
+    @media (max-width: 576px) {
+      .ls-tab-btns { flex-direction: column; }
+      .ls-tab-btn { text-align: center; }
+      .agent-card { padding: 32px 24px; }
+      .agent-actions { flex-direction: column; width: 100%; }
+      .btn-cta-primary, .btn-cta-secondary { text-align: center; width: 100%; }
+      #back-to-top  { width: 40px; height: 40px; font-size: 1rem; }
+    }
+  </style>
+</head>
+
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║   4REAL-ESTATE — AI CHATBOT WIDGET                      ║
+  ║   Paste this entire block just before </body>           ║
+  ║   in index.html (and any other page you want it on)     ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+
+<link rel="stylesheet" href="4re-animations.css">
+<!-- CHATBOT STYLES -->
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --cb-midnight: #0a0e1a;
+    --cb-navy:     #111827;
+    --cb-gold:     #c9a84c;
+    --cb-gold-lt:  #e8c97a;
+    --cb-cream:    #f8f5ef;
+    --cb-mist:     #e5e0d8;
+    --cb-slate:    #4b5563;
+    --cb-white:    #ffffff;
+    --cb-radius:   14px;
+    --cb-font-h:   'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    --cb-font-b:   'DM Sans', 'Jost', system-ui, sans-serif;
+  }
+
+  /* ── LAUNCHER BUTTON ── */
+  #re-chat-launcher {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    z-index: 1000;
+    width: 58px; height: 58px;
+    background: var(--cb-midnight);
+    border: 2px solid var(--cb-gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(10,14,26,0.45);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: chatPulse 3s ease infinite;
+  }
+  #re-chat-launcher:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 36px rgba(201,168,76,0.35);
+  }
+  #re-chat-launcher svg { width: 26px; height: 26px; fill: var(--cb-gold); }
+  #re-chat-launcher .chat-close-icon { display: none; fill: var(--cb-white); }
+  #re-chat-launcher.open .chat-open-icon  { display: none; }
+  #re-chat-launcher.open .chat-close-icon { display: block; }
+
+  @keyframes chatPulse {
+    0%,100% { box-shadow: 0 8px 28px rgba(10,14,26,0.45), 0 0 0 0 rgba(201,168,76,0.4); }
+    50%      { box-shadow: 0 8px 28px rgba(10,14,26,0.45), 0 0 0 10px rgba(201,168,76,0); }
+  }
+
+  /* ── CHAT WINDOW ── */
+  #re-chat-window {
+    position: fixed;
+    bottom: 162px;
+    right: 24px;
+    z-index: 999;
+    width: 360px;
+    max-height: 520px;
+    background: var(--cb-white);
+    border-radius: var(--cb-radius);
+    box-shadow: 0 24px 80px rgba(10,14,26,0.3);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), opacity 0.25s ease;
+    transform-origin: bottom right;
+  }
+  #re-chat-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ── HEADER ── */
+  .cb-header {
+    background: var(--cb-midnight);
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    flex-shrink: 0;
+  }
+  .cb-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--cb-gold), var(--cb-gold-lt));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .cb-header-text { flex: 1; }
+  .cb-header-name {
+    font-family: var(--cb-font-h);
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--cb-white); line-height: 1.2;
+  }
+  .cb-header-status {
+    font-family: var(--cb-font-b);
+    font-size: 0.7rem; font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .cb-status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #4ade80;
+    animation: statusBlink 2s ease infinite;
+  }
+  @keyframes statusBlink {
+    0%,100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+  .cb-header-brand {
+    font-family: var(--cb-font-b);
+    font-size: 0.68rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--cb-gold); opacity: 0.8;
+  }
+
+  /* ── QUICK ACTIONS ── */
+  .cb-quick-actions {
+    background: var(--cb-cream);
+    padding: 10px 16px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--cb-mist);
+    flex-shrink: 0;
+  }
+  .cb-quick-btn {
+    font-family: var(--cb-font-b);
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 5px 12px;
+    background: var(--cb-white);
+    border: 1px solid var(--cb-mist);
+    border-radius: 20px;
+    color: var(--cb-midnight);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .cb-quick-btn:hover {
+    background: var(--cb-gold);
+    border-color: var(--cb-gold);
+    color: var(--cb-midnight);
+  }
+
+  /* ── MESSAGES ── */
+  .cb-messages {
+    flex: 1; overflow-y: auto;
+    padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+    scroll-behavior: smooth;
+  }
+  .cb-messages::-webkit-scrollbar { width: 4px; }
+  .cb-messages::-webkit-scrollbar-thumb { background: var(--cb-mist); border-radius: 2px; }
+
+  /* Bot message */
+  .cb-msg-bot {
+    display: flex; gap: 10px; align-items: flex-end;
+  }
+  .cb-msg-bot-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--cb-gold), var(--cb-gold-lt));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; flex-shrink: 0;
+  }
+  .cb-msg-bot-bubble {
+    background: var(--cb-cream);
+    border: 1px solid var(--cb-mist);
+    border-radius: 14px 14px 14px 2px;
+    padding: 10px 14px;
+    max-width: 82%;
+    font-family: var(--cb-font-b);
+    font-size: 0.87rem; font-weight: 300;
+    color: var(--cb-midnight);
+    line-height: 1.6;
+    animation: msgIn 0.3s ease;
+  }
+  /* User message */
+  .cb-msg-user {
+    display: flex; justify-content: flex-end;
+    animation: msgIn 0.3s ease;
+  }
+  .cb-msg-user-bubble {
+    background: var(--cb-midnight);
+    border-radius: 14px 14px 2px 14px;
+    padding: 10px 14px;
+    max-width: 82%;
+    font-family: var(--cb-font-b);
+    font-size: 0.87rem; font-weight: 300;
+    color: var(--cb-white);
+    line-height: 1.6;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* Typing indicator */
+  .cb-typing {
+    display: flex; gap: 10px; align-items: flex-end;
+  }
+  .cb-typing-dots {
+    background: var(--cb-cream);
+    border: 1px solid var(--cb-mist);
+    border-radius: 14px 14px 14px 2px;
+    padding: 12px 16px;
+    display: flex; gap: 4px; align-items: center;
+  }
+  .cb-typing-dots span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cb-slate);
+    animation: typingBounce 1.2s infinite;
+  }
+  .cb-typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .cb-typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce {
+    0%,60%,100% { transform: translateY(0); opacity: 0.5; }
+    30%          { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* ── INPUT AREA ── */
+  .cb-input-area {
+    padding: 12px 16px;
+    border-top: 1px solid var(--cb-mist);
+    display: flex; gap: 8px; align-items: flex-end;
+    background: var(--cb-white);
+    flex-shrink: 0;
+  }
+  .cb-input {
+    flex: 1;
+    font-family: var(--cb-font-b);
+    font-size: 0.87rem; font-weight: 300;
+    border: 1px solid var(--cb-mist);
+    border-radius: 20px;
+    padding: 9px 16px;
+    outline: none;
+    resize: none;
+    line-height: 1.4;
+    max-height: 80px;
+    overflow-y: auto;
+    transition: border-color 0.2s;
+    color: var(--cb-midnight);
+  }
+  .cb-input:focus { border-color: var(--cb-gold); }
+  .cb-input::placeholder { color: #9ca3af; }
+
+  .cb-send-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--cb-midnight);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cb-send-btn:hover { background: var(--cb-gold); transform: scale(1.08); }
+  .cb-send-btn svg { width: 16px; height: 16px; fill: var(--cb-white); }
+  .cb-send-btn:hover svg { fill: var(--cb-midnight); }
+
+  /* ── FOOTER NOTE ── */
+  .cb-footer-note {
+    padding: 6px 16px 10px;
+    text-align: center;
+    font-family: var(--cb-font-b);
+    font-size: 0.65rem;
+    color: #9ca3af;
+    background: var(--cb-white);
+    border-top: 1px solid var(--cb-mist);
+    flex-shrink: 0;
+  }
+  .cb-footer-note a { color: var(--cb-gold); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 420px) {
+    #re-chat-window {
+      width: calc(100vw - 32px);
+      right: 16px; bottom: 210px;
+    }
+    #re-chat-launcher { right: 16px; bottom: 148px; }
+  }
+</style>
+
+
+<!-- LAUNCHER BUTTON -->
+<button id="re-chat-launcher" aria-label="Open property assistant chat" onclick="toggleChat()">
+  <!-- Chat icon (open state) -->
+  <svg class="chat-open-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 10H6V10h12v2zm0-3H6V7h12v2z"/>
+  </svg>
+  <!-- Close icon (when open) -->
+  <svg class="chat-close-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+  </svg>
+</button>
+
+
+<!-- CHAT WINDOW -->
+<div id="re-chat-window" role="dialog" aria-label="4Real-Estate property assistant">
+
+  <!-- Header -->
+  <div class="cb-header">
+    <div class="cb-avatar">🏠</div>
+    <div class="cb-header-text">
+      <div class="cb-header-name">Riya — Property Assistant</div>
+      <div class="cb-header-status">
+        <span class="cb-status-dot"></span>
+        Online now
+      </div>
+    </div>
+    <div class="cb-header-brand">4Real-Estate</div>
+  </div>
+
+  <!-- Quick action chips -->
+  <div class="cb-quick-actions">
+    <button class="cb-quick-btn" onclick="sendQuick('View rental listings')">🏘️ Rentals</button>
+    <button class="cb-quick-btn" onclick="sendQuick('Properties for sale')">🏷️ For Sale</button>
+    <button class="cb-quick-btn" onclick="sendQuick('Student accommodation')">🎓 Students</button>
+    <button class="cb-quick-btn" onclick="sendQuick('Contact an agent')">📞 Agent</button>
+  </div>
+
+  <!-- Messages -->
+  <div class="cb-messages" id="cb-messages"></div>
+
+  <!-- Input -->
+  <div class="cb-input-area">
+    <textarea
+      id="cb-input"
+      class="cb-input"
+      rows="1"
+      placeholder="Ask about properties, rentals, pricing…"
+      onkeydown="handleKey(event)"
+      oninput="autoResize(this)"
+    ></textarea>
+    <button class="cb-send-btn" onclick="sendMessage()" aria-label="Send message">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+
+  <!-- Footer note -->
+  <div class="cb-footer-note">
+    Powered by AI · <a href="https://wa.me/263772818396" target="_blank">Prefer WhatsApp?</a>
+  </div>
+
+</div>
+
+
+<!-- CHATBOT JAVASCRIPT -->
+<script>
+(function () {
+
+  /* ── STATE ── */
+  var chatOpen  = false;
+  var isTyping  = false;
+  var msgCount  = 0;
+
+  /* ── KNOWLEDGE BASE ──
+     Simple intent → response map for offline fallback.
+     The Anthropic API call handles everything else.
+  */
+  var KB = {
+    greet: {
+      patterns: ['hi','hello','hey','good morning','good afternoon','howdy','hie'],
+      response: "👋 Hi there! Welcome to 4Real-Estate. I'm Riya, your property assistant. Are you looking to <strong>rent</strong>, <strong>buy</strong>, or do you need <strong>tenant support</strong>?"
+    },
+    rentals: {
+      patterns: ['rent','rental','letting','to let','tenant','lease'],
+      response: "🏘️ We have a great selection of rental properties — from student-friendly units to executive family homes in <strong>Borrowdale, Emerald Hill, Msasa</strong> and more.<br><br>👉 <a href='letting-sales.html' style='color:#c9a84c;'>Browse all rentals</a> or tell me your preferred location and budget and I'll narrow it down!"
+    },
+    sales: {
+      patterns: ['sale','buy','purchase','invest','investment','price','cost','how much'],
+      response: "🏷️ Our current sales portfolio includes properties from <strong>$185,000</strong> (townhouses) to <strong>$480,000+</strong> (commercial blocks).<br><br>👉 <a href='letting-sales.html' style='color:#c9a84c;'>View properties for sale</a> or let me know your budget and I'll find the right fit."
+    },
+    student: {
+      patterns: ['student','university','unizip','uz','students','accommodation','hostel','dorm'],
+      response: "🎓 Great news — we manage <strong>student-friendly accommodation</strong> near major Harare universities. These units are safe, affordable, and close to transport routes.<br><br>Send us a WhatsApp on <a href='https://wa.me/263772818396' style='color:#c9a84c;' target='_blank'>+263 772 818 396</a> and we'll send you available options immediately."
+    },
+    location: {
+      patterns: ['borrowdale','emerald hill','msasa','belgravia','avondale','mount pleasant','harare'],
+      response: "📍 We have properties across <strong>Borrowdale Brook, Emerald Hill, Msasa, Belgravia, Avondale</strong> and Mount Pleasant.<br><br>Which area interests you most? I can pull up specific listings for that neighbourhood."
+    },
+    agent: {
+      patterns: ['agent','speak','talk','call','contact','human','person','staff','office'],
+      response: "📞 You can reach our team directly:<br><br>📱 <strong>WhatsApp / Call:</strong> <a href='tel:+263772818396' style='color:#c9a84c;'>+263 772 818 396</a><br>✉️ <strong>Email:</strong> <a href='mailto:info@4real-estate.co.zw' style='color:#c9a84c;'>info@4real-estate.co.zw</a><br>🏢 <strong>Office:</strong> 27 Downie Avenue, Belgravia, Harare<br><br>We're available <strong>Mon–Sat, 8am–6pm</strong>."
+    },
+    maintenance: {
+      patterns: ['maintenance','repair','fix','broken','leak','plumb','electric','fault'],
+      response: "🔧 For maintenance issues, please WhatsApp us directly on <a href='https://wa.me/263772818396?text=Maintenance%20request' style='color:#c9a84c;' target='_blank'>+263 772 818 396</a> with a description and photos of the issue. Our team aims to respond within <strong>24 hours</strong>."
+    },
+    deposit: {
+      patterns: ['deposit','bond','security','pay','payment','usd'],
+      response: "💰 Deposit requirements vary by property, but typically range from <strong>1–2 months' rent</strong> as a refundable security deposit. All payments are in <strong>USD</strong>.<br><br>Would you like details on a specific property?"
+    },
+    thanks: {
+      patterns: ['thank','thanks','appreciate','great','helpful','perfect'],
+      response: "😊 You're very welcome! Feel free to ask anything else — I'm here to help you find the perfect property. You can also reach us on WhatsApp anytime. 🏠"
+    }
+  };
+
+  /* ── TOGGLE ── */
+  window.toggleChat = function () {
+    chatOpen = !chatOpen;
+    var win = document.getElementById('re-chat-window');
+    var btn = document.getElementById('re-chat-launcher');
+    win.classList.toggle('open', chatOpen);
+    btn.classList.toggle('open', chatOpen);
+    if (chatOpen && msgCount === 0) {
+      setTimeout(function () { showWelcome(); }, 350);
+    }
+    if (chatOpen) {
+      setTimeout(function () {
+        document.getElementById('cb-input').focus();
+      }, 400);
+    }
+  };
+
+  /* ── WELCOME MESSAGE ── */
+  function showWelcome() {
+    addBotMessage("👋 Hi! I'm <strong>Riya</strong>, the 4Real-Estate property assistant.<br><br>Looking for housing or need tenant support? I'm here to help — ask me anything about <strong>rentals, sales, student accommodation</strong>, or get connected to our agents.");
+  }
+
+  /* ── ADD MESSAGES ── */
+  function addBotMessage(html) {
+    var container = document.getElementById('cb-messages');
+    var row = document.createElement('div');
+    row.className = 'cb-msg-bot';
+    row.innerHTML =
+      '<div class="cb-msg-bot-avatar">🏠</div>' +
+      '<div class="cb-msg-bot-bubble">' + html + '</div>';
+    container.appendChild(row);
+    msgCount++;
+    scrollBottom();
+  }
+
+  function addUserMessage(text) {
+    var container = document.getElementById('cb-messages');
+    var row = document.createElement('div');
+    row.className = 'cb-msg-user';
+    row.innerHTML = '<div class="cb-msg-user-bubble">' + escHtml(text) + '</div>';
+    container.appendChild(row);
+    scrollBottom();
+  }
+
+  function showTyping() {
+    var container = document.getElementById('cb-messages');
+    var t = document.createElement('div');
+    t.className = 'cb-typing'; t.id = 'cb-typing-indicator';
+    t.innerHTML =
+      '<div class="cb-msg-bot-avatar" style="width:28px;height:28px;font-size:.75rem;">🏠</div>' +
+      '<div class="cb-typing-dots"><span></span><span></span><span></span></div>';
+    container.appendChild(t);
+    scrollBottom();
+  }
+
+  function hideTyping() {
+    var t = document.getElementById('cb-typing-indicator');
+    if (t) t.remove();
+  }
+
+  /* ── SEND ── */
+  window.sendMessage = function () {
+    var input = document.getElementById('cb-input');
+    var text  = input.value.trim();
+    if (!text || isTyping) return;
+    input.value = ''; input.style.height = 'auto';
+    addUserMessage(text);
+    isTyping = true;
+    showTyping();
+    getBotReply(text);
+  };
+
+  window.sendQuick = function (text) {
+    var input = document.getElementById('cb-input');
+    input.value = text;
+    sendMessage();
+  };
+
+  window.handleKey = function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault(); sendMessage();
+    }
+  };
+
+  window.autoResize = function (el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 80) + 'px';
+  };
+
+  /* ── REPLY LOGIC ── */
+  function getBotReply(userText) {
+    var lower = userText.toLowerCase();
+
+    // 1. Try local KB first (instant, no API needed for common queries)
+    var localReply = matchKB(lower);
+    if (localReply) {
+      setTimeout(function () {
+        hideTyping(); addBotMessage(localReply); isTyping = false;
+      }, 900 + Math.random() * 400);
+      return;
+    }
+
+    // 2. Call Anthropic API for anything not in KB
+    callClaudeAPI(userText);
+  }
+
+  function matchKB(text) {
+    for (var key in KB) {
+      var intent = KB[key];
+      for (var i = 0; i < intent.patterns.length; i++) {
+        if (text.indexOf(intent.patterns[i]) !== -1) {
+          return intent.response;
+        }
+      }
+    }
+    return null;
+  }
+
+  /* ── ANTHROPIC API CALL ── */
+  async function callClaudeAPI(userText) {
+    try {
+      var response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          system: `You are Riya, a friendly and professional property assistant for 4Real-Estate (Pvt) Ltd — a premium Zimbabwe real estate company headquartered in Harare.
+
+Your role:
+- Help visitors find rental properties, properties for sale, and student accommodation
+- Answer tenant FAQs about deposits, maintenance, lease terms, and payments
+- Guide users to the right pages on the website
+- Connect interested parties with agents
+
+Key facts:
+- Company: 4Real-Estate (Pvt) Ltd
+- Location: 27 Downie Avenue, Belgravia, Harare, Zimbabwe
+- Phone/WhatsApp: +263 772 818 396
+- Email: info@4real-estate.co.zw
+- Areas served: Borrowdale Brook, Emerald Hill, Msasa, Belgravia, Avondale, Mount Pleasant, Harare CBD
+- Rentals page: letting-sales.html
+- All payments in USD
+- Deposit: typically 1–2 months rent
+- Office hours: Mon–Sat 8am–6pm
+
+Tone: Warm, professional, concise. Use line breaks for readability. Use emojis sparingly. Keep replies under 120 words. If you don't know something specific, offer to connect them with a human agent via WhatsApp.
+
+IMPORTANT: Never invent property prices or specific availability. For specific listings, direct to the website or agent.`,
+          messages: [{ role: 'user', content: userText }]
+        })
+      });
+
+      var data = await response.json();
+      hideTyping();
+
+      if (data.content && data.content[0] && data.content[0].text) {
+        // Convert newlines to <br> for HTML display
+        var reply = data.content[0].text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\n/g, '<br>');
+        addBotMessage(reply);
+      } else {
+        addBotMessage(fallbackReply());
+      }
+    } catch (err) {
+      hideTyping();
+      addBotMessage(fallbackReply());
+    }
+    isTyping = false;
+  }
+
+  function fallbackReply() {
+    return "I'd love to help with that! For the quickest answer, please reach us on WhatsApp: <a href='https://wa.me/263772818396' style='color:#c9a84c;' target='_blank'>+263 772 818 396</a> or email <a href='mailto:info@4real-estate.co.zw' style='color:#c9a84c;'>info@4real-estate.co.zw</a>.";
+  }
+
+  /* ── UTILS ── */
+  function scrollBottom() {
+    var c = document.getElementById('cb-messages');
+    setTimeout(function () { c.scrollTop = c.scrollHeight; }, 50);
+  }
+
+  function escHtml(text) {
+    return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+})();
+</script>
+<!-- END CHATBOT WIDGET -->
+
+
+<body id="top">
+
+  <!-- BACK TO TOP -->
+  <a id="back-to-top" href="#top" title="Back to top" aria-label="Back to top">
+    <i class="bi-arrow-up"></i>
+  </a>
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi-house-door-fill"></i>
+        <span>4Real-Estate</span>
+      </a>
+
+      <div class="d-lg-none ms-auto me-3">
+        <a href="#top" class="navbar-icon bi-person smoothscroll"></a>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNav" aria-controls="navbarNav"
+        aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html#section_1">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#section_2">Real Estate Riches</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#section_3">Compass</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#section_4">Podcast</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#section_5">Contact</a></li>
+          
+            </ul>
+          </li>
+        </ul>
+        <div class="d-none d-lg-block">
+          <a href="#top" class="navbar-icon bi-person smoothscroll"></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="ls-hero">
+    <div class="container">
+      <div class="row align-items-end">
+        <div class="col-lg-7 col-12">
+          <div class="ls-breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="#">Property</a>
+            <span>/</span>
+            Letting &amp; Sales
+          </div>
+          <span class="ls-hero-eyebrow">4Real-Estate (Pvt) Ltd · Zimbabwe</span>
+          <h1>Premium <em>Letting</em><br>& Property Sales</h1>
+          <div class="ls-hero-divider"></div>
+          <p>From Harare's finest cluster homes to high-yield commercial spaces — we match serious buyers, tenants, and investors with properties that build generational wealth.</p>
+          <div class="ls-tab-btns">
+            <button class="ls-tab-btn active" onclick="switchHeroTab('letting', this)">Letting</button>
+            <button class="ls-tab-btn" onclick="switchHeroTab('sales', this)">Sales</button>
+          </div>
+        </div>
+        <div class="col-lg-4 col-12 mt-5 mt-lg-0 ms-lg-auto text-lg-end">
+          <div style="border-left: 1px solid rgba(201,168,76,0.2); padding-left: 32px;">
+            <p style="font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 8px;">Head Office</p>
+            <p style="font-family: var(--font-body); font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 16px;">27 Downie Avenue<br>Belgravia, Harare</p>
+            <p style="font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 6px;">Contact</p>
+            <a href="tel:+263772818396" style="font-family: var(--font-display); font-size: 1.05rem; color: var(--gold); text-decoration: none;">+263 772 818 396</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ FILTER BAR ═══════════════ -->
+  <div class="filter-bar">
+    <div class="container">
+      <div class="row g-2 align-items-center">
+        <div class="col-lg-3 col-md-6 col-12">
+          <select class="form-select w-100" id="filterType">
+            <option value="">Property Type</option>
+            <option>Residential</option>
+            <option>Commercial</option>
+            <option>Cluster Home</option>
+            <option>Warehouse</option>
+            <option>Office</option>
+          </select>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <select class="form-select w-100" id="filterLocation">
+            <option value="">Location</option>
+            <option>Borrowdale Brook</option>
+            <option>Msasa</option>
+            <option>Emerald Hill</option>
+            <option>Belgravia</option>
+            <option>Mount Pleasant</option>
+            <option>Avondale</option>
+          </select>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <select class="form-select w-100" id="filterPrice">
+            <option value="">Price Range (USD)</option>
+            <option>Under $500/mo</option>
+            <option>$500 – $1,000/mo</option>
+            <option>$1,000 – $2,500/mo</option>
+            <option>Above $2,500/mo</option>
+            <option>For Sale — Under $150k</option>
+            <option>For Sale — $150k – $400k</option>
+            <option>For Sale — $400k+</option>
+          </select>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <button class="btn-filter w-100" onclick="applyFilter()">Search Properties</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════ PROPERTIES SECTION ═══════════════ -->
+  <section class="prop-section" id="properties">
+    <div class="container">
+
+      <!-- TAB NAV -->
+      <div class="ls-tabs-nav reveal">
+        <button class="ls-tab-nav-btn active" onclick="switchTab('letting', this)">Letting</button>
+        <button class="ls-tab-nav-btn" onclick="switchTab('sales', this)">Sales</button>
+      </div>
+
+      <!-- ── LETTING PANEL ── -->
+      <div class="ls-tab-panel active" id="panel-letting">
+
+        <div class="row mb-3 reveal">
+          <div class="col-12">
+            <span class="section-eyebrow">Available to Rent</span>
+            <h2 class="section-title">Residential &amp; Commercial Letting</h2>
+            <div class="section-rule"></div>
+          </div>
+        </div>
+
+        <div class="row">
+
+          <!-- Card 1 -->
+          <div class="col-lg-4 col-md-6 col-12 reveal">
+            <div class="prop-card">
+              <div class="prop-card-img">
+                <img src="images/bbb111.jpg" alt="Borrowdale Brook Cluster Home" onerror="this.style.background='#1a2035';this.style.display='flex';this.parentElement.style.background='#1a2035'">
+                <span class="prop-badge badge-letting">To Let</span>
+              </div>
+              <div class="prop-card-body">
+                <p class="prop-location"><i class="bi-geo-alt-fill"></i> Borrowdale Brook, Harare</p>
+                <h3 class="prop-title">4-Bedroom Cluster Home</h3>
+                <p class="prop-desc">Modern fitted kitchen, master en-suite, spacious lounge & dining area, borehole, dedicated parking, and 24hr security within a well-managed estate.</p>
+                <div class="prop-specs">
+                  <span class="prop-spec"><i class="bi-house-door"></i> 4 Bedrooms</span>
+                  <span class="prop-spec"><i class="bi-droplet"></i> Borehole</span>
+                  <span class="prop-spec"><i class="bi-shield-check"></i> Secured</span>
+                </div>
+                <div class="prop-price">$1,200 <small>/ month</small></div>
+                <div class="prop-actions">
+                  <a href="letting-sales.html" class="btn-prop-view">View Details</a>
+                  <a href="https://wa.me/263772818396?text=I'm%20interested%20in%20the%20Borrowdale%20Brook%204-Bed%20Cluster" target="_blank" class="btn-prop-enquire">Enquire</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-lg-4 col-md-6 col-12 reveal">
+            <div class="prop-card">
+              <div class="prop-card-img">
+                <img src="images/topics/house22.png" alt="Msasa Warehouse" onerror="this.style.display='none'">
+                <span class="prop-badge badge-letting">To Let</span>
+                <span class="prop-badge badge-featured" style="left:auto;right:16px;">Commercial</span>
+              </div>
+              <div class="prop-card-body">
+                <p class="prop-location"><i class="bi-geo-alt-fill"></i> Msasa, Harare</p>
+                <h3 class="prop-title">Warehouse &amp; Office Park</h3>
+                <p class="prop-desc">4,000 sqm industrial warehouse with 6 fitted offices, showroom, guard room, dedicated parking, and 10 CCTV cameras. Ideal for logistics & light manufacturing.</p>
+                <div class="prop-specs">
+                  <span class="prop-spec"><i class="bi-building"></i> 4,000 sqm</span>
+                  <span class="prop-spec"><i class="bi-camera-video"></i> 10 CCTV</span>
+                  <span class="prop-spec"><i class="bi-people"></i> 6 Offices</span>
+                </div>
+                <div class="prop-price">$2,400 <small>/ month</small></div>
+                <div class="prop-actions">
+                  <a href="letting-sales.html" class="btn-prop-view">View Details</a>
+                  <a href="https://wa.me/263772818396?text=I'm%20interested%20in%20the%20Msasa%20Warehouse" target="_blank" class="btn-prop-enquire">Enquire</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-lg-4 col-md-6 col-12 reveal">
+            <div class="prop-card">
+              <div class="prop-card-img">
+                <img src="images/topics/house33.png" alt="Emerald Hill Haven" onerror="this.style.display='none'">
+                <span class="prop-badge badge-letting">To Let</span>
+              </div>
+              <div class="prop-card-body">
+                <p class="prop-location"><i class="bi-geo-alt-fill"></i> Emerald Hill, Harare</p>
+                <h3 class="prop-title">Executive Family Residence</h3>
+                <p class="prop-desc">Spacious 5-bedroom family home in one of Harare's most sought-after neighbourhoods. Lush garden, swimming pool, generator backup, and staff quarters.</p>
+                <div class="prop-specs">
+                  <span class="prop-spec"><i class="bi-house-door"></i> 5 Bedrooms</span>
+                  <span class="prop-spec"><i class="bi-lightning-charge"></i> Generator</span>
+                  <span class="prop-spec"><i class="bi-water"></i> Pool</span>
+                </div>
+                <div class="prop-price">$1,800 <small>/ month</small></div>
+                <div class="prop-actions">
+                  <a href="letting-sales.html" class="btn-prop-view">View Details</a>
+                  <a href="https://wa.me/263772818396?text=I'm%20interested%20in%20the%20Emerald%20Hill%20Residence" target="_blank" class="btn-prop-enquire">Enquire</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /row -->
+
+        <!-- Pagination -->
+        <div class="ls-pagination reveal mt-4">
+          <a href="#" class="ls-page-btn active">1</a>
+          <a href="#" class="ls-page-btn">2</a>
+          <a href="#" class="ls-page-btn">3</a>
+          <a href="#" class="ls-page-btn"><i class="bi-chevron-right"></i></a>
+        </div>
+
+      </div><!-- /panel-letting -->
+
+
+      <!-- ── SALES PANEL ── -->
+      <div class="ls-tab-panel" id="panel-sales">
+
+        <div class="row mb-3 reveal">
+          <div class="col-12">
+            <span class="section-eyebrow">Properties For Sale</span>
+            <h2 class="section-title">Residential &amp; Commercial Sales</h2>
+            <div class="section-rule"></div>
+          </div>
+        </div>
+
+        <div class="row">
+
+          <!-- Sale Card 1 -->
+          <div class="col-lg-4 col-md-6 col-12 reveal">
+            <div class="prop-card">
+              <div class="prop-card-img">
+                <img src="images/fbimg1122.jpg" alt="Emerald Hill Haven For Sale" onerror="this.style.display='none'">
+                <span class="prop-badge badge-sale">For Sale</span>
+              </div>
+              <div class="prop-card-body">
+                <p class="prop-location"><i class="bi-geo-alt-fill"></i> Emerald Hill, Harare</p>
+                <h3 class="prop-title">Emerald Hill Haven — 4 Bed Townhouse</h3>
+                <p class="prop-desc">A newly built townhouse in a prestigious gated development. Open-plan living, imported finishes, solar-ready, fibre-connected — built for the modern Zimbabwean family.</p>
+                <div class="prop-specs">
+                  <span class="prop-spec"><i class="bi-house-door"></i> 4 Bedrooms</span>
+                  <span class="prop-spec"><i class="bi-sun"></i> Solar Ready</span>
+                  <span class="prop-spec"><i class="bi-wifi"></i> Fibre</span>
+                </div>
+                <div class="prop-price">$185,000 <small>asking price</small></div>
+                <div class="prop-actions">
+                  <a href="letting-sales.html" class="btn-prop-view">View Details</a>
+                  <a href="https://wa.me/263772818396?text=I'm%20interested%20in%20Emerald%20Hill%20Haven%20for%20sale" target="_blank" class="btn-prop-enquire">Enquire</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sale Card 2 -->
+          <div class="col-lg-4 col-md-6 col-12 reveal">
+            <div class="prop-card">
+              <div class="prop-card-img">
+                <img src="images/golfcourse22.jpg" alt="Borrowdale Estate Property" onerror="this.style.display='none'">
+                <span class="prop-badge badge-sale">For Sale</span>
+                <span class="prop-badge badge-featured" style="left:auto;right:16px;">Prime</span>
+              </div>
+              <div class="prop-card-body">
+                <p class="prop-location"><i class="bi-geo-alt-fill"></i> Borrowdale, Harare</p>
+                <h3 class="prop-title">Luxury Estate — Golf Course Proximity</h3>
+                <p class="prop-desc">Premium 5-bedroom home on a large stand adjacent to the Borrowdale Brooke Golf Course. Double garage, manicured garden, borehole, and staff cottage.</p>
+                <div class="prop-specs">
+                  <span class="prop-spec"><i class="bi-house-door"></i> 5 Bedrooms</span>
+                  <span class="prop-spec"><i class="bi-car-front"></i> Double Garage</span>
+                  <span class="prop-spec"><i class="bi-droplet"></i> Borehole</span>
+                </div>
+                <div class="prop-price">$320,000 <small>asking price</small></div>
+                <div class="prop-actions">
+                  <a href="letting-sales.html" class="btn-prop-view">View Details</a>
+                  <a href="https://wa.me/263772818396?text=I'm%20interested%20in%20the%20Borrowdale%20Luxury%20Estate" target="_blank" class="btn-prop-enquire">Enquire</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sale Card 3 -->
+          <div class="col-lg-4 col-md-6 col-12 reveal">
+            <div class="prop-card">
+              <div class="prop-card-img">
+                <img src="images/topics/hcbd1.png" alt="Commercial Investment Property" onerror="this.style.display='none'">
+                <span class="prop-badge badge-sale">For Sale</span>
+                <span class="prop-badge badge-featured" style="left:auto;right:16px;">Investment</span>
+              </div>
+              <div class="prop-card-body">
+                <p class="prop-location"><i class="bi-geo-alt-fill"></i> Harare CBD</p>
+                <h3 class="prop-title">Commercial Office Block — CBD</h3>
+                <p class="prop-desc">Fully tenanted 3-storey office block in the Harare Central Business District. 12 office suites, basement parking, and strong yield history. Ideal for investor portfolios.</p>
+                <div class="prop-specs">
+                  <span class="prop-spec"><i class="bi-building"></i> 12 Suites</span>
+                  <span class="prop-spec"><i class="bi-graph-up-arrow"></i> Tenanted</span>
+                  <span class="prop-spec"><i class="bi-car-front"></i> Parking</span>
+                </div>
+                <div class="prop-price">$480,000 <small>asking price</small></div>
+                <div class="prop-actions">
+                  <a href="letting-sales.html" class="btn-prop-view">View Details</a>
+                  <a href="https://wa.me/263772818396?text=I'm%20interested%20in%20the%20CBD%20Office%20Block" target="_blank" class="btn-prop-enquire">Enquire</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /row -->
+
+        <!-- Pagination -->
+        <div class="ls-pagination reveal mt-4">
+          <a href="#" class="ls-page-btn active">1</a>
+          <a href="#" class="ls-page-btn">2</a>
+          <a href="#" class="ls-page-btn"><i class="bi-chevron-right"></i></a>
+        </div>
+
+      </div><!-- /panel-sales -->
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ STATS STRIP ═══════════════ -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-3 reveal">
+          <div class="stat-item">
+            <span class="stat-num">120+</span>
+            <span class="stat-label">Properties Managed</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="stat-item">
+            <span class="stat-num">$14M+</span>
+            <span class="stat-label">Total Sales Value</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="stat-item">
+            <span class="stat-num">98%</span>
+            <span class="stat-label">Tenant Satisfaction</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="stat-item">
+            <span class="stat-num">8+</span>
+            <span class="stat-label">Years in Market</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════ WHY CHOOSE US ═══════════════ -->
+  <section class="why-section">
+    <div class="container">
+      <div class="row mb-5 reveal">
+        <div class="col-lg-6">
+          <span class="section-eyebrow">Our Difference</span>
+          <h2 class="section-title">Why Choose 4Real-Estate</h2>
+          <div class="section-rule"></div>
+          <p style="font-family: var(--font-body); font-size: 0.95rem; font-weight: 300; color: var(--slate); line-height: 1.75;">We don't just hand over keys. We guide every client through a process built on market intelligence, emotional intelligence, and an unwavering commitment to your long-term financial wellbeing.</p>
+        </div>
+      </div>
+      <div class="row g-0">
+        <div class="col-lg-3 col-md-6 col-12 reveal">
+          <div class="why-card">
+            <div class="why-icon"><i class="bi-graph-up-arrow"></i></div>
+            <h5>Market Intelligence</h5>
+            <p>Data-driven ROI projections, yield analysis, and area performance reports — so you invest with confidence, not guesswork.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12 reveal">
+          <div class="why-card">
+            <div class="why-icon"><i class="bi-shield-check"></i></div>
+            <h5>Vetted Properties</h5>
+            <p>Every listing is physically inspected and legally verified before it reaches our clients. No surprises after you sign.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12 reveal">
+          <div class="why-card">
+            <div class="why-icon"><i class="bi-globe2"></i></div>
+            <h5>Diaspora Advisory</h5>
+            <p>Investing from South Africa, the UK, or beyond? We handle the ground-level due diligence so distance is never a barrier.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12 reveal">
+          <div class="why-card">
+            <div class="why-icon"><i class="bi-people"></i></div>
+            <h5>Generational Thinking</h5>
+            <p>We build portfolios, not just transactions. Every deal is evaluated for its long-term legacy value to your family.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ QUOTE BANNER ═══════════════ -->
+  <div class="quote-banner">
+    <div class="container">
+      <div class="quote-gold-line"></div>
+      <blockquote>"Be fearful when others are greedy, and greedy when others are fearful. Right now, Zimbabwe's property market rewards the informed and the bold."</blockquote>
+      <cite>Maxwell Ronald — 4Real-Estate (Pvt) Ltd</cite>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════ CTA / AGENT CONTACT ═══════════════ -->
+  <section class="agent-section" id="enquire">
+    <div class="container reveal">
+      <div class="agent-card">
+        <div class="agent-text">
+          <h3>Ready to Find Your Next Property?</h3>
+          <p>Whether you're looking to rent, buy, or list a property with us — our team is available to assist you personally. Call, WhatsApp, or email and we'll respond same day.</p>
+          <p style="margin-top: 14px; font-family: var(--font-display); font-size: 1.1rem; color: rgba(255,255,255,0.55); font-style: italic;">27 Downie Avenue, Belgravia, Harare &nbsp;·&nbsp; info@4real-estate.co.zw</p>
+        </div>
+        <div class="agent-actions">
+          <a href="https://wa.me/263772818396" target="_blank" class="btn-cta-primary">WhatsApp Us Now</a>
+          <a href="mailto:info@4real-estate.co.zw" class="btn-cta-secondary">Send an Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="site-footer-4re">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-12">
+          <a class="footer-brand" href="index.html">
+            <i class="bi-house-door-fill"></i>4Real-Estate
+          </a>
+          <p class="footer-tagline">Unlocking Generational Potential</p>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <p class="footer-col-title">Navigation</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#section_2">Real Estate Riches</a></li>
+            <li><a href="index.html#section_4">Podcast</a></li>
+            <li><a href="index.html#section_5">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <p class="footer-col-title">Property</p>
+          <ul class="footer-links">
+            <li><a href="letting-sales.html">Letting &amp; Sales</a></li>
+            <li><a href="topics-listing.html">All Listings</a></li>
+            <li><a href="letting_Temp_1.html">Borrowdale Brook</a></li>
+            <li><a href="#enquire">Enquire</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-4 col-12">
+          <p class="footer-col-title">Get in Touch</p>
+          <ul class="footer-links">
+            <li><a href="tel:+263772818396">+263 772 818 396</a></li>
+            <li><a href="mailto:info@4real-estate.co.zw">info@4real-estate.co.zw</a></li>
+            <li style="color:rgba(255,255,255,0.4); font-size:0.85rem; font-family:var(--font-body); font-weight:300; margin-top:8px;">27 Downie Avenue, Belgravia<br>Harare, Zimbabwe</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <hr class="footer-rule">
+
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <p class="footer-copy mb-0">Copyright &copy; 2026 4Real-Estate (Pvt) Ltd. All rights reserved. &nbsp;|&nbsp; Design: <a href="https://4sightbranding.co.zw" target="_blank">4Sight Branding</a></p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+          <div class="dropdown">
+            <button class="btn btn-secondary btn-sm dropdown-toggle" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);font-family:var(--font-body);font-size:0.78rem;border-radius:0;" type="button" data-bs-toggle="dropdown">English</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><button class="dropdown-item" type="button">Shona</button></li>
+              <li><button class="dropdown-item" type="button">Ndebele</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- JAVASCRIPT FILES -->
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/jquery.sticky.js"></script>
+  <script src="js/click-scroll.js"></script>
+  <script src="js/custom.js"></script>
+
+  <script>
+    /* ── TAB SWITCHING ── */
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.ls-tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.ls-tab-nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + tab).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function switchHeroTab(tab, btn) {
+      document.querySelectorAll('.ls-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Also switch main content tabs
+      document.querySelectorAll('.ls-tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.ls-tab-nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + tab).classList.add('active');
+      const mainBtn = document.querySelector('.ls-tab-nav-btn[onclick*="' + tab + '"]');
+      if (mainBtn) mainBtn.classList.add('active');
+    }
+
+    function applyFilter() {
+      const type = document.getElementById('filterType').value;
+      const loc  = document.getElementById('filterLocation').value;
+      document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ── BACK TO TOP ── */
+    var backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', function () {
+      backBtn.classList.toggle('show', window.scrollY > 400);
+    });
+    backBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ── SCROLL REVEAL ── */
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+  </script>
+
+  <script src="4re-animations.js"></script>
+</body>
+</html>

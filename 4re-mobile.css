@@ -1,0 +1,1468 @@
+/*
+ * ╔══════════════════════════════════════════════════════════════════╗
+ * ║   4REAL-ESTATE — MOBILE UX SYSTEM v1.0                         ║
+ * ║                                                                  ║
+ * ║   Link in <head> on every page AFTER 4re-animations.css:        ║
+ * ║   <link rel="stylesheet" href="4re-mobile.css">                 ║
+ * ║                                                                  ║
+ * ║   BREAKPOINTS                                                    ║
+ * ║   xs  : 0–374px      (small phones: iPhone SE)                  ║
+ * ║   sm  : 375–575px    (standard phones: iPhone 14, Galaxy S24)   ║
+ * ║   md  : 576–767px    (large phones / small tablets)             ║
+ * ║   lg  : 768–991px    (tablets: iPad)                            ║
+ * ║   xl  : 992–1199px   (small laptops)                            ║
+ * ║   xxl : 1200px+      (desktop)                                  ║
+ * ║                                                                  ║
+ * ║   TOUCH TARGET RULE: minimum 44×44px on all interactive items   ║
+ * ║   THUMB ZONE: primary CTAs in bottom 40% of viewport            ║
+ * ║   PERFORMANCE: no repaints, GPU-only transforms, lazy hints     ║
+ * ╚══════════════════════════════════════════════════════════════════╝
+ *
+ * TABLE OF CONTENTS
+ * ─────────────────────────────────────────────────────────────────
+ * 1.  Mobile-first base reset
+ * 2.  Typography scale
+ * 3.  Navigation — mobile drawer
+ * 4.  Hero section
+ * 5.  Property cards
+ * 6.  Horizontal cards → vertical stack
+ * 7.  Gateway / feature blocks
+ * 8.  Compass layout
+ * 9.  Podcast section
+ * 10. Quiz interactive elements
+ * 11. Forms and inputs
+ * 12. Buttons and CTAs (thumb zone)
+ * 13. Footer
+ * 14. Floating elements (chatbot, back-to-top)
+ * 15. Filter bar
+ * 16. Sidebar → below content
+ * 17. Stats strips
+ * 18. Timeline / pathway steps
+ * 19. Images and media
+ * 20. Accessibility and focus
+ * 21. Performance utilities
+ * 22. Tablet overrides (768–991px)
+ * 23. Small phone overrides (< 375px)
+ */
+
+/* ═══════════════════════════════════════════════════════
+   1. MOBILE-FIRST BASE RESET
+   Purpose: Prevent horizontal scroll, set safe zones,
+            enable smooth native scrolling
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  html {
+    /* Prevent tap highlight flicker on iOS */
+    -webkit-tap-highlight-color: transparent;
+    /* Smooth scroll for anchor links */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    /* Prevent horizontal overflow from any rogue element */
+    overflow-x: hidden;
+    width: 100%;
+    /* Safe area insets for notched phones */
+    padding-left:  env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Kill hard-coded widths that overflow on mobile */
+  * {
+    max-width: 100%;
+  }
+
+  /* Prevent images from overflowing */
+  img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Remove unnecessary large padding from sections */
+  .section-padding {
+    padding-top:    48px !important;
+    padding-bottom: 48px !important;
+  }
+
+  /* Container horizontal padding */
+  .container {
+    padding-left:  18px !important;
+    padding-right: 18px !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   2. TYPOGRAPHY SCALE
+   Purpose: Fluid, legible type hierarchy on small screens.
+            Body text minimum 16px to prevent iOS zoom.
+            Headings clamp-scaled, never overflow.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Body — 16px minimum (prevents iOS auto-zoom on inputs) */
+  body {
+    font-size: 16px !important;
+    line-height: 1.65 !important;
+  }
+
+  p {
+    font-size: 0.95rem !important;
+    line-height: 1.72 !important;
+  }
+
+  /* Headings — clamp prevents overflow on narrow screens */
+  h1 {
+    font-size: clamp(1.6rem, 7vw, 2.2rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+    word-break: break-word;
+  }
+
+  h2 {
+    font-size: clamp(1.35rem, 6vw, 1.8rem) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  h3 {
+    font-size: clamp(1.1rem, 5vw, 1.4rem) !important;
+    line-height: 1.25 !important;
+  }
+
+  h4, h5 {
+    font-size: clamp(0.95rem, 4vw, 1.1rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Eyebrow labels — reduce letter-spacing on narrow screens */
+  .eyebrow,
+  .section-eyebrow,
+  [style*="letter-spacing:.35em"],
+  [style*="letter-spacing: .35em"] {
+    letter-spacing: 0.18em !important;
+    font-size: 0.68rem !important;
+  }
+
+  /* Stat numbers — scale down slightly */
+  .stat-num,
+  .hero-stat-num,
+  .vfex-stat-num {
+    font-size: clamp(1.6rem, 7vw, 2.4rem) !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   3. NAVIGATION — MOBILE DRAWER
+   Purpose: Replace collapsed navbar with a premium
+            full-width bottom-anchored touch drawer.
+            44px minimum touch targets on all links.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Navbar base — compact, always visible */
+  .navbar {
+    padding: 12px 0 !important;
+    position: fixed !important;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+  }
+
+  /* Brand name — slightly smaller on mobile */
+  .navbar-brand span {
+    font-size: 1.35rem !important;
+  }
+  .navbar-brand i {
+    font-size: 1.2rem !important;
+  }
+
+  /* Hamburger — larger touch target */
+  .navbar-toggler {
+    width: 44px !important;
+    height: 44px !important;
+    padding: 8px !important;
+    border-color: rgba(201,168,76,0.5) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Mobile nav menu — full-width dropdown */
+  .navbar-collapse {
+    background: #0a0e1a !important;
+    margin-top: 8px !important;
+    border-top: 1px solid rgba(201,168,76,0.2) !important;
+    border-bottom: 1px solid rgba(201,168,76,0.2) !important;
+    max-height: 80vh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Nav links — full-width, 48px tall touch targets */
+  .navbar-nav .nav-link {
+    padding: 14px 20px !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.1em !important;
+    border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+    min-height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  /* Dropdown items — same touch size */
+  .dropdown-item {
+    padding: 13px 28px !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Push page content below fixed navbar */
+  body {
+    padding-top: 64px !important;
+  }
+
+  /* Desktop-only navbar icon — hide on mobile */
+  .d-none.d-lg-block .navbar-icon {
+    display: none !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   4. HERO SECTION
+   Purpose: Full-viewport impact on mobile.
+            Text readable against photo.
+            Stats bar hidden (too small), CTAs
+            repositioned to thumb zone.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  .hero-section {
+    min-height: 100svh !important;
+    min-height: 100vh !important; /* fallback */
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* Hero content container — vertically centred with safe padding */
+  .hero-section .container {
+    padding-top:    100px !important;
+    padding-bottom: 120px !important;
+  }
+
+  /* Stronger overlay on mobile for readability */
+  .hero-overlay {
+    background:
+      linear-gradient(
+        to top,
+        rgba(10,14,26,0.96) 0%,
+        rgba(10,14,26,0.82) 40%,
+        rgba(10,14,26,0.55) 100%
+      ) !important;
+  }
+
+  /* Hero headline — mobile scale */
+  .hero-section h1 {
+    font-size: clamp(1.7rem, 7.5vw, 2.4rem) !important;
+    text-align: center !important;
+    margin-bottom: 0 !important;
+  }
+
+  .hero-section h6 {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.18em !important;
+    text-align: center !important;
+    margin-bottom: 28px !important;
+  }
+
+  .hero-eyebrow {
+    text-align: center !important;
+    font-size: 0.62rem !important;
+    letter-spacing: 0.2em !important;
+  }
+
+  .hero-rule {
+    margin: 18px auto !important;
+  }
+
+  /* CTAs — stack vertically, full width, thumb-friendly */
+  .hero-section .d-flex {
+    flex-direction: column !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+  }
+
+  .hero-cta-primary,
+  .hero-cta-secondary {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 15px 24px !important;
+    font-size: 0.8rem !important;
+    min-height: 52px !important;
+  }
+
+  /* Stats bar — hide on mobile (too cluttered) */
+  .hero-stats-bar {
+    display: none !important;
+  }
+
+  /* Scroll indicator — hide on mobile */
+  .hero-scroll {
+    display: none !important;
+  }
+
+  /* Disable Ken Burns zoom on mobile (battery/performance) */
+  .hero-photo {
+    animation: none !important;
+    transform: none !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   5. PROPERTY CARDS
+   Purpose: Full-width cards on mobile, finger-friendly
+            with larger touch areas and clear hierarchy.
+            Price and CTA always visible (no hover needed).
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Cards always full-width */
+  .prop-card,
+  .strategy-card,
+  .opp-card,
+  .art-card,
+  .market-card,
+  .testi-card,
+  .value-card,
+  .principle-card,
+  .resource-card {
+    margin-bottom: 20px !important;
+    /* No hover transform on mobile (touch devices) */
+    transform: none !important;
+    transition: box-shadow 0.2s ease !important;
+  }
+
+  /* Card image height — shorter on mobile */
+  .prop-card-img,
+  .strategy-card-img,
+  .opp-card-img,
+  .art-card-img,
+  .art-img {
+    height: 200px !important;
+  }
+
+  /* Card body padding — comfortable but compact */
+  .prop-card-body,
+  .strategy-card-body,
+  .opp-card-body,
+  .art-card-body,
+  .art-body {
+    padding: 18px 18px 22px !important;
+  }
+
+  /* Price — larger, prominent */
+  .prop-price {
+    font-size: 1.3rem !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* Card action buttons — full width, 48px tall */
+  .prop-actions {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .btn-prop-view,
+  .btn-prop-enquire {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 13px 20px !important;
+    min-height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Card hover overlay — hidden on mobile (use tap instead) */
+  .re-card-overlay {
+    display: none !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   6. HORIZONTAL CARDS → VERTICAL STACK
+   Purpose: Horizontal article/podcast cards that have
+            a fixed image width cause text squeeze on mobile.
+            Convert to vertical stack below 768px.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Horizontal article cards */
+  .art-card-h {
+    flex-direction: column !important;
+  }
+
+  .art-card-h-img {
+    width: 100% !important;
+    height: 180px !important;
+  }
+
+  .art-card-h-body {
+    padding: 16px 18px 20px !important;
+  }
+
+  .art-card-h-title {
+    font-size: 0.95rem !important;
+  }
+
+  .art-card-h-excerpt {
+    /* Truncate to 3 lines on mobile */
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  /* Podcast episode rows — stack icon + text */
+  [style*="display:flex"][style*="gap:18px"] {
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  /* Sidebar posts in article page */
+  .sidebar-post {
+    padding: 10px 0 !important;
+  }
+
+  .sidebar-post-img {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   7. GATEWAY / FEATURE BLOCKS
+   Purpose: The large two-column dark panels (Smart Investing,
+            Offshore, Diaspora gateways) need to stack
+            vertically with image on top, content below.
+            Hard-coded padding shrinks for mobile.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Gateway block content padding — was 48px 44px */
+  .gateway-content,
+  [style*="padding:48px 44px"],
+  [style*="padding:48px 48px"],
+  [style*="padding:52px 48px"] {
+    padding: 26px 20px 28px !important;
+  }
+
+  /* Gateway image panels — shorter on mobile */
+  [style*="min-height:340px"],
+  [style*="min-height:320px"] {
+    min-height: 220px !important;
+  }
+
+  /* Gateway rows */
+  .gateway-row {
+    padding: 10px 12px !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* Featured podcast panel */
+  [style*="padding:36px 40px"] {
+    padding: 22px 18px !important;
+  }
+
+  /* Why-content section (mission/about pages) */
+  .why-content,
+  .cluster-content,
+  .intro-content,
+  .mission-content {
+    padding-left: 0 !important;
+    margin-top: 28px !important;
+  }
+
+  /* Image frame gold offset — disable on mobile */
+  .why-img-wrap::after,
+  .mission-image-wrap::after {
+    display: none !important;
+  }
+
+  /* Featured article card */
+  .featured-img-wrap {
+    height: 240px !important;
+  }
+
+  .featured-content {
+    padding: 22px 18px 24px !important;
+  }
+
+  .featured-title {
+    font-size: 1.15rem !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   8. COMPASS SECTION
+   Purpose: 3-column compass layout breaks completely
+            on mobile. Reorder: services → compass → services
+            all stacked vertically. Compass centres itself.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Kill slow spin animation on mobile (battery) */
+  svg[style*="compassSpin"],
+  [style*="animation:compassSpin"] {
+    animation: none !important;
+  }
+
+  /* Compass SVG — scale down for mobile */
+  #section_3 svg {
+    width: 180px !important;
+    height: 180px !important;
+  }
+
+  /* Service blocks — remove border-right, add border-left consistent */
+  .compass-service-block {
+    text-align: left !important;
+    border-left: 3px solid #c9a84c !important;
+    border-right: none !important;
+    border-right-width: 0 !important;
+    padding: 20px 18px !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* Section padding */
+  #section_3 {
+    padding: 56px 0 !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   9. PODCAST SECTION
+   Purpose: Featured episode panel hard-coded padding
+            and large player UI need simplification.
+            Platform links wrap cleanly.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  #section_4 {
+    padding: 56px 0 !important;
+  }
+
+  /* Episode list rows */
+  #section_4 [style*="padding:20px 24px"] {
+    padding: 16px 14px !important;
+    gap: 12px !important;
+  }
+
+  /* Play button in episode rows */
+  #section_4 [style*="width:42px;height:42px"] {
+    width: 36px !important;
+    height: 36px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Platform links — wrap */
+  #section_4 [style*="display:flex;align-items:center;gap:10px;flex-wrap:wrap"] {
+    gap: 8px !important;
+  }
+
+  /* Subscribe strip — stack on mobile */
+  #section_4 [style*="border-top:1px solid"] {
+    flex-direction: column !important;
+    gap: 16px !important;
+    text-align: center !important;
+  }
+
+  /* Subscribe buttons — full width */
+  #section_4 a[style*="padding:11px 24px"] {
+    display: block !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   10. QUIZ INTERACTIVE ELEMENTS
+   Purpose: 2-column option grid too narrow on mobile.
+            Single column, larger touch targets.
+            Submit/reset buttons stack.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Options grid — single column */
+  .options-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  /* Option buttons — minimum 52px tall */
+  .option-btn {
+    padding: 13px 14px !important;
+    min-height: 52px !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* Quiz card header */
+  .quiz-card-header {
+    flex-wrap: wrap !important;
+    padding: 18px 18px !important;
+    gap: 8px !important;
+  }
+
+  .quiz-card-badge {
+    font-size: 0.6rem !important;
+    padding: 4px 10px !important;
+  }
+
+  /* Quiz body */
+  .quiz-card-body {
+    padding: 20px 18px !important;
+  }
+
+  /* Quiz footer buttons */
+  .quiz-footer {
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 16px 18px !important;
+  }
+
+  .btn-submit,
+  .btn-reset {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 13px 20px !important;
+    min-height: 48px !important;
+  }
+
+  /* Quiz hero stats */
+  .quiz-hero .col-lg-3 {
+    margin-top: 32px !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   11. FORMS AND INPUTS
+   Purpose: All inputs minimum 48px tall to meet touch
+            standards. Labels clearly visible.
+            Form rows stack vertically.
+            iOS zoom prevention (16px minimum).
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* All inputs, selects, textareas — 48px min height, 16px font */
+  input,
+  textarea,
+  select,
+  .form-control,
+  .form-select {
+    min-height: 48px !important;
+    font-size: 16px !important; /* Prevents iOS zoom */
+    padding: 12px 14px !important;
+    border-radius: 0 !important;
+  }
+
+  /* Filter bar — scroll horizontally */
+  .filter-bar .row {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 8px !important;
+    padding-bottom: 4px !important;
+  }
+
+  .filter-bar .col-lg-3,
+  .filter-bar .col-md-6 {
+    flex: 0 0 auto !important;
+    width: 180px !important;
+  }
+
+  .btn-filter {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 48px !important;
+  }
+
+  /* Contact form rows — single column */
+  .contact-form .row > [class*="col-"] {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Newsletter form — stack on mobile */
+  .newsletter-form {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  .newsletter-input {
+    border-right: 1px solid rgba(255,255,255,0.15) !important;
+    border-bottom: none !important;
+    font-size: 16px !important;
+    min-height: 48px !important;
+  }
+
+  .newsletter-btn {
+    min-height: 48px !important;
+    font-size: 0.8rem !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   12. BUTTONS AND CTAs — THUMB ZONE
+   Purpose: Primary CTAs must sit in the bottom 40%
+            of the viewport (natural thumb reach).
+            All buttons minimum 48px tall.
+            Full-width on mobile for easy tapping.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Primary buttons — full width, tall */
+  .btn-gold,
+  .btn-cta-gold,
+  .btn-cta-primary,
+  .hero-cta-primary,
+  .featured-read-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    min-height: 52px !important;
+    padding: 14px 20px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Secondary/outline buttons */
+  .btn-outline-w,
+  .btn-outline-d,
+  .btn-cta-secondary,
+  .btn-cta-outline,
+  .hero-cta-secondary {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    min-height: 52px !important;
+    padding: 14px 20px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Flex button groups — stack vertically */
+  .cta-actions,
+  .agent-actions,
+  .ls-tab-btns,
+  .prop-actions {
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  /* CTA section inner layout */
+  .cta-inner,
+  .dg-cta .container > div,
+  .off-cta .container > div,
+  .si-cta .container > div {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  /* Agent card — stack */
+  .agent-card {
+    flex-direction: column !important;
+    padding: 28px 20px !important;
+    gap: 20px !important;
+  }
+
+  /* Guide download panel */
+  .guide-panel {
+    flex-direction: column !important;
+    padding: 28px 20px !important;
+    gap: 20px !important;
+  }
+
+  /* Quiz CTA panel */
+  .quiz-cta-panel {
+    flex-direction: column !important;
+    padding: 28px 20px !important;
+    gap: 18px !important;
+  }
+
+  /* Sticky CTA bar for property pages — pins to bottom */
+  .re-sticky-cta {
+    position: fixed !important;
+    bottom: 0; left: 0; right: 0;
+    z-index: 996;
+    background: #0a0e1a;
+    border-top: 1px solid rgba(201,168,76,0.25);
+    padding: 12px 18px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 10px;
+  }
+
+  .re-sticky-cta a {
+    flex: 1;
+    text-align: center;
+    padding: 13px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .re-sticky-cta .cta-primary {
+    background: #c9a84c;
+    color: #0a0e1a;
+  }
+
+  .re-sticky-cta .cta-secondary {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   13. FOOTER
+   Purpose: Multi-column footer collapses to single
+            column. Social icons enlarge. Touch targets
+            on all links minimum 44px.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Footer padding */
+  .site-footer-4re,
+  .site-footer-dg,
+  .site-footer-off,
+  .site-footer-si,
+  .site-footer-art,
+  .site-footer-y,
+  .site-footer-q,
+  footer[style*="padding:60px"] {
+    padding-top: 44px !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* Footer brand — centred on mobile */
+  footer .col-lg-4:first-child {
+    text-align: center !important;
+  }
+
+  .footer-brand-link,
+  .f-brand,
+  footer a[style*="font-size:1.5rem"] {
+    justify-content: center !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Social icons — larger on mobile */
+  .footer-social-btn,
+  .footer-socials a,
+  [style*="width:38px;height:38px;border-radius:50%"] {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  /* Footer links — larger touch targets */
+  .footer-links a,
+  .f-links a,
+  .site-footer-links a {
+    display: block !important;
+    padding: 6px 0 !important;
+    min-height: 36px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Footer columns — add spacing between stacked cols */
+  footer .col-lg-2,
+  footer .col-md-4,
+  footer .col-6 {
+    margin-bottom: 24px !important;
+  }
+
+  /* Copyright bar */
+  [style*="padding:18px 0"] {
+    padding: 16px 0 !important;
+  }
+
+  /* Copyright text — centred on mobile */
+  footer .d-flex.align-items-center.justify-content-between {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 6px !important;
+  }
+
+  /* Add bottom padding for sticky CTA overlap */
+  .re-has-sticky-cta footer {
+    padding-bottom: 80px !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   14. FLOATING ELEMENTS
+   Purpose: Chatbot and back-to-top must not overlap
+            or crowd on small screens.
+            Back-to-top: bottom-right.
+            Chatbot: above back-to-top, larger tap area.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Back to top — smaller, bottom-right */
+  #back-to-top {
+    width: 42px !important;
+    height: 42px !important;
+    bottom: 20px !important;
+    right: 16px !important;
+    font-size: 1rem !important;
+  }
+
+  /* Chatbot launcher — above back-to-top */
+  #re-chat-launcher {
+    width: 52px !important;
+    height: 52px !important;
+    bottom: 74px !important;
+    right: 14px !important;
+  }
+
+  /* Chat window — near-full width on mobile */
+  #re-chat-window {
+    width: calc(100vw - 24px) !important;
+    right: 12px !important;
+    left: 12px !important;
+    bottom: 140px !important;
+    max-height: 70vh !important;
+  }
+
+  /* Scroll progress bar — hide on mobile (noise) */
+  #re-progress-bar {
+    display: none !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   15. FILTER BAR
+   Purpose: 4-column filter bar can't fit on mobile.
+            Horizontal scrollable chip row.
+            Search button always visible.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  .filter-bar {
+    padding: 14px 0 !important;
+  }
+
+  /* Category filter bar (articles page) */
+  .cat-filter {
+    padding: 12px 0 !important;
+  }
+
+  .cat-filter > .container > div {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 6px !important;
+    gap: 6px !important;
+    /* Hide scrollbar but keep functionality */
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .cat-filter > .container > div::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .cat-btn {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding: 8px 16px !important;
+    font-size: 0.7rem !important;
+    min-height: 38px !important;
+  }
+
+  /* Tab navigation buttons */
+  .ls-tabs-nav,
+  .ls-tab-btns {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 0 !important;
+    scrollbar-width: none !important;
+  }
+
+  .ls-tab-nav-btn {
+    flex: 0 0 auto !important;
+    padding: 12px 20px !important;
+    font-size: 0.72rem !important;
+    white-space: nowrap !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   16. SIDEBAR → BELOW CONTENT
+   Purpose: Sidebars on desktop become below-content
+            panels on mobile. Sticky behaviour removed.
+            Max-height added to prevent overwhelming length.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Article sidebar */
+  .article-sidebar {
+    padding-left: 0 !important;
+    margin-top: 40px !important;
+  }
+
+  /* Remove sticky on mobile */
+  .sidebar-sticky,
+  [style*="position:sticky"] {
+    position: static !important;
+    top: auto !important;
+  }
+
+  /* Sidebar widgets — full width */
+  .sidebar-widget {
+    margin-bottom: 20px !important;
+  }
+
+  /* Diaspora guide sidebar contact panel */
+  .col-lg-4 [style*="position:sticky;top:100px"] {
+    position: static !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   17. STATS STRIPS
+   Purpose: 4-column stat strips become 2×2 grid
+            on mobile. Numbers remain large and impactful.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  .stat-strip,
+  .stats-strip {
+    padding: 40px 0 !important;
+  }
+
+  /* 4-col stat row → 2×2 grid */
+  .stat-strip .row,
+  .stats-strip .row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0 !important;
+  }
+
+  .stat-strip .col-6,
+  .stat-strip .col-md-3,
+  .stats-strip .col-6,
+  .stats-strip .col-md-3 {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .stat-item {
+    padding: 20px 12px !important;
+    border-right: 1px solid rgba(255,255,255,0.06) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+  }
+
+  /* Hero stats bar already hidden, but stat numbers scale */
+  .hero-stat-num {
+    font-size: 1.2rem !important;
+  }
+
+  .hero-stat-label {
+    font-size: 0.55rem !important;
+    letter-spacing: 0.1em !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   18. TIMELINE / PATHWAY STEPS
+   Purpose: Alternating left/right timeline breaks on
+            mobile. All steps stack left-aligned.
+            Step circles scale down.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Timeline — single column, left-aligned */
+  .timeline::before {
+    left: 18px !important;
+    transform: none !important;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(even) {
+    justify-content: flex-start !important;
+    padding-right: 0 !important;
+    padding-left: 52px !important;
+  }
+
+  .timeline-item::after,
+  .timeline-item:nth-child(even)::after {
+    left: 12px !important;
+    transform: none !important;
+    top: 22px !important;
+  }
+
+  .timeline-card {
+    max-width: 100% !important;
+    padding: 18px 18px !important;
+  }
+
+  /* Pathway steps */
+  .pathway-step {
+    gap: 16px !important;
+    padding: 18px 0 !important;
+  }
+
+  .step-circle {
+    width: 44px !important;
+    height: 44px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .step-body h5 {
+    font-size: 0.95rem !important;
+  }
+
+  .step-body p {
+    font-size: 0.88rem !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   19. IMAGES AND MEDIA
+   Purpose: Large fixed-height images waste space on
+            mobile. Reduce heights, add aspect-ratio
+            constraints, enable lazy loading hints.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* General section images */
+  .why-img-wrap img,
+  .mission-image-wrap img,
+  .cluster-img,
+  .intro-img {
+    height: 260px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+  }
+
+  /* About hero stat panel — horizontal row on mobile */
+  .hero-stat-panel {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 16px !important;
+    border-left: none !important;
+    border-top: 1px solid rgba(201,168,76,0.2) !important;
+    padding-left: 0 !important;
+    padding-top: 24px !important;
+    margin-top: 32px !important;
+  }
+
+  .hero-stat-panel > div {
+    flex: 1 1 40% !important;
+    text-align: center !important;
+  }
+
+  /* Team avatar — smaller on mobile */
+  .team-avatar-wrap {
+    width: 110px !important;
+    height: 110px !important;
+  }
+
+  .team-avatar,
+  .team-avatar-placeholder {
+    width: 110px !important;
+    height: 110px !important;
+  }
+
+  /* Mauritius flag/stat items */
+  [style*="min-height:320px"][style*="overflow:hidden"] {
+    min-height: 200px !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   20. ACCESSIBILITY AND FOCUS
+   Purpose: Touch devices need visible focus for
+            keyboard/switch access users.
+            Colour contrast maintained on compressed layouts.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Visible focus for all interactive elements */
+  a:focus,
+  button:focus,
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid #c9a84c !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Dropdown menus — full width on mobile */
+  .dropdown-menu {
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+
+  /* Skip-to-content link (add to top of each page) */
+  .re-skip-link {
+    position: fixed;
+    top: 0; left: 0;
+    background: #c9a84c;
+    color: #0a0e1a;
+    padding: 12px 20px;
+    z-index: 9999;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transform: translateY(-100%);
+    transition: transform 0.2s;
+  }
+
+  .re-skip-link:focus {
+    transform: translateY(0) !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   21. PERFORMANCE UTILITIES
+   Purpose: Reduce paint cost on mobile.
+            Disable expensive effects.
+            Promote animated elements to GPU layer.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Disable parallax on mobile — expensive & disorienting */
+  .re-parallax {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  /* Disable backdrop-filter on non-critical elements (expensive on mobile) */
+  .filter-bar,
+  .cat-filter {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Disable animated grid on non-hero sections (GPU budget) */
+  [id="section_3"]::before,
+  [id="section_4"]::before,
+  .gateway-block::before,
+  .dg-hero::before,
+  .off-hero::before,
+  .si-hero::before,
+  .art-hero::before {
+    animation: none !important;
+    opacity: 0.6 !important;
+  }
+
+  /* Lazy loading hint for images */
+  img:not([loading]) {
+    loading: lazy;
+  }
+
+  /* Disable box-shadow hover effects (paint intensive) */
+  .prop-card:hover,
+  .strategy-card:hover,
+  .art-card:hover {
+    box-shadow: 0 4px 16px rgba(10,14,26,0.12) !important;
+    transform: none !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   22. TABLET OVERRIDES (768px – 991px)
+   Purpose: iPad and large phone landscape.
+            Most desktop layouts work but need
+            padding/spacing adjustments.
+═══════════════════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 991px) {
+
+  body { padding-top: 70px !important; }
+
+  .navbar { position: fixed !important; }
+
+  /* Two-column grids on tablet where desktop has 3 */
+  .col-lg-4 {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+
+  /* But 3-col stat strips stay 3-col on tablet */
+  .stat-strip .col-md-3 {
+    flex: 0 0 25% !important;
+    max-width: 25% !important;
+  }
+
+  /* Hero text — tablet scale */
+  .hero-section h1 {
+    font-size: clamp(2rem, 5vw, 3rem) !important;
+  }
+
+  /* Gateway padding — reduce slightly */
+  .gateway-content,
+  [style*="padding:48px 44px"] {
+    padding: 36px 32px !important;
+  }
+
+  /* Compass on tablet — keep 3-col but tighter */
+  #section_3 svg {
+    width: 200px !important;
+    height: 200px !important;
+  }
+
+  /* Chat window on tablet */
+  #re-chat-window {
+    width: 340px !important;
+    right: 20px !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   23. EXTRA SMALL PHONES (< 375px)
+   Purpose: iPhone SE, Galaxy A series (budget).
+            These need the most aggressive space saving.
+═══════════════════════════════════════════════════════ */
+@media (max-width: 374px) {
+
+  .container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  h1 {
+    font-size: 1.5rem !important;
+  }
+
+  h2 {
+    font-size: 1.25rem !important;
+  }
+
+  /* Navbar brand — compact */
+  .navbar-brand span {
+    font-size: 1.1rem !important;
+  }
+
+  /* Buttons — slightly smaller text, same height */
+  .btn-gold,
+  .btn-cta-primary,
+  .hero-cta-primary {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  /* Quiz options — very compact */
+  .option-btn {
+    font-size: 0.82rem !important;
+    padding: 11px 12px !important;
+  }
+
+  /* Property card image — shorter */
+  .prop-card-img {
+    height: 170px !important;
+  }
+
+  /* Chatbot window — full width */
+  #re-chat-window {
+    left: 8px !important;
+    right: 8px !important;
+    width: calc(100vw - 16px) !important;
+  }
+
+  /* Stats strip — numbers slightly smaller */
+  .stat-num {
+    font-size: 1.6rem !important;
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════
+   24. MOBILE UTILITY CLASSES
+   Use directly in HTML for mobile-specific overrides.
+═══════════════════════════════════════════════════════ */
+
+/* Hide on mobile only */
+.re-hide-mobile {
+  display: block;
+}
+@media (max-width: 767px) {
+  .re-hide-mobile { display: none !important; }
+}
+
+/* Show on mobile only */
+.re-show-mobile {
+  display: none;
+}
+@media (max-width: 767px) {
+  .re-show-mobile { display: block !important; }
+}
+
+/* Full width on mobile */
+@media (max-width: 767px) {
+  .re-full-mobile {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Centre on mobile */
+@media (max-width: 767px) {
+  .re-centre-mobile {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* Stack flex row on mobile */
+@media (max-width: 767px) {
+  .re-stack-mobile {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+}
+
+/* Thumb-zone CTA (sticky bottom bar) */
+.re-sticky-cta {
+  display: none;
+}
+@media (max-width: 767px) {
+  .re-sticky-cta {
+    display: flex !important;
+  }
+}

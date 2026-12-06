@@ -1,0 +1,2205 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="4Real-Estate (Pvt) Ltd - We Don't Sell Property, We Unlock Generational Potential">
+    <meta name="author" content="4Real-Estate">
+    <title>4real-estate.co.zw</title>
+
+    <!-- PREMIUM FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS FILES -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/templatemo-topic-listing.css" rel="stylesheet">
+  <link rel="stylesheet" href="4re-animations.css">
+  <link rel="stylesheet" href="4re-mobile.css">
+
+    <style>
+      /* =============================================
+         SPLASH SCREEN
+      ============================================= */
+      #splash {
+        position: fixed; inset: 0; z-index: 9999;
+        background: #0a0e1a;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        transition: opacity 0.8s ease, visibility 0.8s ease;
+      }
+      #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+      .splash-logo {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(2rem, 6vw, 3.5rem);
+        font-weight: 700; color: #ffffff;
+        letter-spacing: 0.06em;
+        animation: splashPulse 1.5s ease infinite alternate;
+      }
+      .splash-logo span { color: #c9a84c; }
+
+      .splash-tag {
+        font-family: 'Jost', sans-serif;
+        font-size: 0.7rem; letter-spacing: 0.3em;
+        text-transform: uppercase; color: #a8b4cc;
+        margin-top: 10px;
+      }
+
+      .splash-bar {
+        width: 200px; height: 2px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 2px; margin-top: 36px; overflow: hidden;
+      }
+      .splash-fill {
+        height: 100%; width: 0;
+        background: linear-gradient(90deg, #c9a84c, #e8c97a);
+        animation: fillBar 2.3s ease forwards;
+      }
+
+      @keyframes fillBar { to { width: 100%; } }
+      @keyframes splashPulse { from { opacity: 0.7; } to { opacity: 1; } }
+
+
+
+      /* =============================================
+         BACK TO TOP BUTTON
+      ============================================= */
+      #back-to-top {
+        position: fixed; bottom: 24px; right: 24px; z-index: 997;
+        width: 46px; height: 46px; border-radius: 50%;
+        background: #c9a84c; color: #0a0e1a;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.1rem; text-decoration: none;
+        box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.4s, transform 0.3s;
+      }
+      #back-to-top.show { opacity: 1; pointer-events: auto; }
+      #back-to-top:hover { transform: translateY(-3px); color: #0a0e1a; }
+
+      /* =============================================
+         HERO — CITYSCAPE BACKGROUND
+      ============================================= */
+
+      /* Override templatemo's gradient with the real photo */
+      .hero-section {
+        background-image: none !important;
+        background-color: #0a0e1a;
+        position: relative;
+        overflow: hidden;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+      }
+
+      /* Full-bleed photo layer */
+      .hero-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 40%;
+        z-index: 0;
+        transform: scale(1.04);
+        animation: heroZoom 18s ease-in-out infinite alternate;
+      }
+      @keyframes heroZoom {
+        from { transform: scale(1.04); }
+        to   { transform: scale(1.10); }
+      }
+
+      /* Multi-layer overlay: midnight blue base + luminous centre glow */
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        /* deep midnight blue across the whole frame */
+        background:
+          /* bottom-up dark gradient so text is always readable */
+          linear-gradient(
+            to top,
+            rgba(10,14,26,0.92) 0%,
+            rgba(10,14,26,0.72) 35%,
+            rgba(10,14,26,0.45) 65%,
+            rgba(10,14,26,0.30) 100%
+          ),
+          /* subtle warm luminous centre, picks up the glass buildings */
+          radial-gradient(
+            ellipse 70% 55% at 52% 42%,
+            rgba(201,168,76,0.07) 0%,
+            transparent 70%
+          );
+      }
+
+      /* Animated fine grid — stays, gives premium editorial texture */
+      .hero-grid {
+        position: absolute; inset: 0; pointer-events: none; z-index: 2;
+        background-image:
+          linear-gradient(rgba(201,168,76,0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(201,168,76,0.045) 1px, transparent 1px);
+        background-size: 68px 68px;
+        animation: gridDrift 22s linear infinite;
+      }
+      @keyframes gridDrift { to { transform: translateY(68px); } }
+
+      /* Content sits above everything */
+      .hero-section .container { position: relative; z-index: 3; }
+
+      /* ── HERO TYPOGRAPHY ── */
+
+      /* Gold eyebrow label */
+      .hero-eyebrow {
+        display: inline-block;
+        font-family: 'DM Sans', 'Jost', sans-serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.38em;
+        text-transform: uppercase;
+        color: #c9a84c;
+        margin-bottom: 22px;
+        animation: fadeUp 0.7s ease both;
+      }
+
+      /* Main headline — luminous white against glass towers */
+      .hero-section h1 {
+        font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif !important;
+        font-size: clamp(2rem, 4.5vw, 3.8rem) !important;
+        font-weight: 600 !important;
+        line-height: 1.15 !important;
+        letter-spacing: -0.02em !important;
+        color: #ffffff !important;
+        /* luminous text glow — picks up the bright Harare sky in the photo */
+        text-shadow:
+          0 0 60px rgba(255,255,255,0.18),
+          0 2px 32px rgba(10,14,26,0.8);
+        animation: fadeUp 0.9s ease both;
+        margin-bottom: 0;
+      }
+
+      /* Gold italic accent inside headline */
+      .hero-section h1 em {
+        font-style: italic;
+        color: #e8c97a;
+        text-shadow: 0 0 40px rgba(232,201,122,0.35), 0 2px 20px rgba(10,14,26,0.6);
+      }
+
+      /* Gold rule divider */
+      .hero-rule {
+        width: 52px;
+        height: 1px;
+        background: #c9a84c;
+        margin: 24px auto;
+        animation: fadeUp 1.0s ease both;
+        box-shadow: 0 0 12px rgba(201,168,76,0.5);
+      }
+
+      /* Sub-caption */
+      .hero-section h6 {
+        font-family: 'DM Sans', 'Jost', sans-serif !important;
+        font-size: 0.9rem !important;
+        font-weight: 400 !important;
+        letter-spacing: 0.28em !important;
+        text-transform: uppercase !important;
+        color: rgba(255,255,255,0.62) !important;
+        animation: fadeUp 1.1s ease both;
+        margin-bottom: 36px;
+        text-shadow: 0 1px 12px rgba(10,14,26,0.7);
+      }
+
+      /* Hero CTA buttons */
+      .hero-cta-primary {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 14px 32px;
+        background: #c9a84c;
+        color: #0a0e1a;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.25s;
+        animation: fadeUp 1.2s ease both;
+      }
+      .hero-cta-primary:hover { background: #e8c97a; color: #0a0e1a; }
+
+      .hero-cta-secondary {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 14px 32px;
+        background: transparent;
+        color: rgba(255,255,255,0.78);
+        border: 1px solid rgba(255,255,255,0.28);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.25s;
+        animation: fadeUp 1.3s ease both;
+      }
+      .hero-cta-secondary:hover { border-color: #c9a84c; color: #c9a84c; }
+
+      /* Scroll indicator */
+      .hero-scroll {
+        position: absolute;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        animation: fadeUp 1.6s ease both;
+      }
+      .hero-scroll span {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.62rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.3);
+      }
+      .hero-scroll-line {
+        width: 1px;
+        height: 36px;
+        background: linear-gradient(to bottom, rgba(201,168,76,0.6), transparent);
+        animation: scrollPulse 2s ease-in-out infinite;
+      }
+      @keyframes scrollPulse {
+        0%,100% { opacity: 0.4; transform: scaleY(1); }
+        50%      { opacity: 1;   transform: scaleY(1.2); }
+      }
+
+      /* Bottom city stats bar */
+      .hero-stats-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0; right: 0;
+        z-index: 3;
+        background: rgba(10,14,26,0.78);
+        border-top: 1px solid rgba(201,168,76,0.18);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 14px 0;
+        animation: fadeUp 1.5s ease both;
+      }
+      .hero-stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-right: 1px solid rgba(255,255,255,0.07);
+        padding: 4px 0;
+      }
+      .hero-stat-item:last-child { border-right: none; }
+      .hero-stat-num {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #c9a84c;
+        line-height: 1;
+      }
+      .hero-stat-label {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.6rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.35);
+        margin-top: 4px;
+      }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(28px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero-section { min-height: 100svh; }
+        .hero-stats-bar { display: none; }
+        .hero-scroll { display: none; }
+      }
+
+      /* =============================================
+         SCROLL REVEAL
+      ============================================= */
+      .reveal {
+        opacity: 0; transform: translateY(26px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .reveal.visible { opacity: 1; transform: none; }
+
+      /* =============================================
+         NAVBAR BRAND WHITE
+      ============================================= */
+      .navbar-brand span {
+        color: #ffffff !important;
+        font-family: 'Cormorant Garamond', serif !important;
+        font-size: 1.85rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.04em;
+      }
+      .navbar-brand i { color: #c9a84c !important; margin-right: 6px; }
+
+      /* =============================================
+         YOUTH EMPOWERMENT HEADING — GOLD
+      ============================================= */
+      .youth-heading {
+        color: #c9a84c !important;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.5rem !important;
+        font-weight: 700;
+      }
+
+      /* =============================================
+         MOBILE NAV IMPROVEMENTS
+      ============================================= */
+      @media (max-width: 991px) {
+        .navbar { background-color: #0a0e1a !important; padding: 12px 16px; }
+        .navbar-brand span { font-size: 1.5rem !important; }
+        .navbar-nav .nav-link { padding: 10px 0 !important; border-bottom: 1px solid rgba(201,168,76,0.1); }
+        .nav-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+        .nav-tabs::-webkit-scrollbar { height: 3px; }
+        .nav-tabs::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 2px; }
+      }
+
+      @media (max-width: 576px) {
+        #back-to-top  { width: 40px; height: 40px; font-size: 1rem; bottom: 16px; right: 16px; }
+        .hero-section h1 { font-size: 1.6rem !important; }
+        .splash-logo { font-size: 2rem; }
+      }
+    </style>
+</head>
+
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║   4REAL-ESTATE — AI CHATBOT WIDGET                      ║
+  ║   Paste this entire block just before </body>           ║
+  ║   in index.html (and any other page you want it on)     ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+
+<link rel="stylesheet" href="4re-animations.css">
+<!-- CHATBOT STYLES -->
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --cb-midnight: #0a0e1a;
+    --cb-navy:     #111827;
+    --cb-gold:     #c9a84c;
+    --cb-gold-lt:  #e8c97a;
+    --cb-cream:    #f8f5ef;
+    --cb-mist:     #e5e0d8;
+    --cb-slate:    #4b5563;
+    --cb-white:    #ffffff;
+    --cb-radius:   14px;
+    --cb-font-h:   'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    --cb-font-b:   'DM Sans', 'Jost', system-ui, sans-serif;
+  }
+
+  /* ── LAUNCHER BUTTON ── */
+  #re-chat-launcher {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    z-index: 1000;
+    width: 58px; height: 58px;
+    background: var(--cb-midnight);
+    border: 2px solid var(--cb-gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(10,14,26,0.45);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: chatPulse 3s ease infinite;
+  }
+  #re-chat-launcher:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 36px rgba(201,168,76,0.35);
+  }
+  #re-chat-launcher svg { width: 26px; height: 26px; fill: var(--cb-gold); }
+  #re-chat-launcher .chat-close-icon { display: none; fill: var(--cb-white); }
+  #re-chat-launcher.open .chat-open-icon  { display: none; }
+  #re-chat-launcher.open .chat-close-icon { display: block; }
+
+  @keyframes chatPulse {
+    0%,100% { box-shadow: 0 8px 28px rgba(10,14,26,0.45), 0 0 0 0 rgba(201,168,76,0.4); }
+    50%      { box-shadow: 0 8px 28px rgba(10,14,26,0.45), 0 0 0 10px rgba(201,168,76,0); }
+  }
+
+  /* ── CHAT WINDOW ── */
+  #re-chat-window {
+    position: fixed;
+    bottom: 162px;
+    right: 24px;
+    z-index: 999;
+    width: 360px;
+    max-height: 520px;
+    background: var(--cb-white);
+    border-radius: var(--cb-radius);
+    box-shadow: 0 24px 80px rgba(10,14,26,0.3);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), opacity 0.25s ease;
+    transform-origin: bottom right;
+  }
+  #re-chat-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ── HEADER ── */
+  .cb-header {
+    background: var(--cb-midnight);
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    flex-shrink: 0;
+  }
+  .cb-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--cb-gold), var(--cb-gold-lt));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .cb-header-text { flex: 1; }
+  .cb-header-name {
+    font-family: var(--cb-font-h);
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--cb-white); line-height: 1.2;
+  }
+  .cb-header-status {
+    font-family: var(--cb-font-b);
+    font-size: 0.7rem; font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .cb-status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #4ade80;
+    animation: statusBlink 2s ease infinite;
+  }
+  @keyframes statusBlink {
+    0%,100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+  .cb-header-brand {
+    font-family: var(--cb-font-b);
+    font-size: 0.68rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--cb-gold); opacity: 0.8;
+  }
+
+  /* ── QUICK ACTIONS ── */
+  .cb-quick-actions {
+    background: var(--cb-cream);
+    padding: 10px 16px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--cb-mist);
+    flex-shrink: 0;
+  }
+  .cb-quick-btn {
+    font-family: var(--cb-font-b);
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 5px 12px;
+    background: var(--cb-white);
+    border: 1px solid var(--cb-mist);
+    border-radius: 20px;
+    color: var(--cb-midnight);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .cb-quick-btn:hover {
+    background: var(--cb-gold);
+    border-color: var(--cb-gold);
+    color: var(--cb-midnight);
+  }
+
+  /* ── MESSAGES ── */
+  .cb-messages {
+    flex: 1; overflow-y: auto;
+    padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+    scroll-behavior: smooth;
+  }
+  .cb-messages::-webkit-scrollbar { width: 4px; }
+  .cb-messages::-webkit-scrollbar-thumb { background: var(--cb-mist); border-radius: 2px; }
+
+  /* Bot message */
+  .cb-msg-bot {
+    display: flex; gap: 10px; align-items: flex-end;
+  }
+  .cb-msg-bot-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--cb-gold), var(--cb-gold-lt));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; flex-shrink: 0;
+  }
+  .cb-msg-bot-bubble {
+    background: var(--cb-cream);
+    border: 1px solid var(--cb-mist);
+    border-radius: 14px 14px 14px 2px;
+    padding: 10px 14px;
+    max-width: 82%;
+    font-family: var(--cb-font-b);
+    font-size: 0.87rem; font-weight: 300;
+    color: var(--cb-midnight);
+    line-height: 1.6;
+    animation: msgIn 0.3s ease;
+  }
+  /* User message */
+  .cb-msg-user {
+    display: flex; justify-content: flex-end;
+    animation: msgIn 0.3s ease;
+  }
+  .cb-msg-user-bubble {
+    background: var(--cb-midnight);
+    border-radius: 14px 14px 2px 14px;
+    padding: 10px 14px;
+    max-width: 82%;
+    font-family: var(--cb-font-b);
+    font-size: 0.87rem; font-weight: 300;
+    color: var(--cb-white);
+    line-height: 1.6;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* Typing indicator */
+  .cb-typing {
+    display: flex; gap: 10px; align-items: flex-end;
+  }
+  .cb-typing-dots {
+    background: var(--cb-cream);
+    border: 1px solid var(--cb-mist);
+    border-radius: 14px 14px 14px 2px;
+    padding: 12px 16px;
+    display: flex; gap: 4px; align-items: center;
+  }
+  .cb-typing-dots span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cb-slate);
+    animation: typingBounce 1.2s infinite;
+  }
+  .cb-typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .cb-typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce {
+    0%,60%,100% { transform: translateY(0); opacity: 0.5; }
+    30%          { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* ── INPUT AREA ── */
+  .cb-input-area {
+    padding: 12px 16px;
+    border-top: 1px solid var(--cb-mist);
+    display: flex; gap: 8px; align-items: flex-end;
+    background: var(--cb-white);
+    flex-shrink: 0;
+  }
+  .cb-input {
+    flex: 1;
+    font-family: var(--cb-font-b);
+    font-size: 0.87rem; font-weight: 300;
+    border: 1px solid var(--cb-mist);
+    border-radius: 20px;
+    padding: 9px 16px;
+    outline: none;
+    resize: none;
+    line-height: 1.4;
+    max-height: 80px;
+    overflow-y: auto;
+    transition: border-color 0.2s;
+    color: var(--cb-midnight);
+  }
+  .cb-input:focus { border-color: var(--cb-gold); }
+  .cb-input::placeholder { color: #9ca3af; }
+
+  .cb-send-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--cb-midnight);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cb-send-btn:hover { background: var(--cb-gold); transform: scale(1.08); }
+  .cb-send-btn svg { width: 16px; height: 16px; fill: var(--cb-white); }
+  .cb-send-btn:hover svg { fill: var(--cb-midnight); }
+
+  /* ── FOOTER NOTE ── */
+  .cb-footer-note {
+    padding: 6px 16px 10px;
+    text-align: center;
+    font-family: var(--cb-font-b);
+    font-size: 0.65rem;
+    color: #9ca3af;
+    background: var(--cb-white);
+    border-top: 1px solid var(--cb-mist);
+    flex-shrink: 0;
+  }
+  .cb-footer-note a { color: var(--cb-gold); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 420px) {
+    #re-chat-window {
+      width: calc(100vw - 32px);
+      right: 16px; bottom: 210px;
+    }
+    #re-chat-launcher { right: 16px; bottom: 148px; }
+  }
+</style>
+
+
+<!-- LAUNCHER BUTTON -->
+<button id="re-chat-launcher" aria-label="Open property assistant chat" onclick="toggleChat()">
+  <!-- Chat icon (open state) -->
+  <svg class="chat-open-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 10H6V10h12v2zm0-3H6V7h12v2z"/>
+  </svg>
+  <!-- Close icon (when open) -->
+  <svg class="chat-close-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+  </svg>
+</button>
+
+
+<!-- CHAT WINDOW -->
+<div id="re-chat-window" role="dialog" aria-label="4Real-Estate property assistant">
+
+  <!-- Header -->
+  <div class="cb-header">
+    <div class="cb-avatar">🏠</div>
+    <div class="cb-header-text">
+      <div class="cb-header-name">Riya — Property Assistant</div>
+      <div class="cb-header-status">
+        <span class="cb-status-dot"></span>
+        Online now
+      </div>
+    </div>
+    <div class="cb-header-brand">4Real-Estate</div>
+  </div>
+
+  <!-- Quick action chips -->
+  <div class="cb-quick-actions">
+    <button class="cb-quick-btn" onclick="sendQuick('View rental listings')">🏘️ Rentals</button>
+    <button class="cb-quick-btn" onclick="sendQuick('Properties for sale')">🏷️ For Sale</button>
+    <button class="cb-quick-btn" onclick="sendQuick('Student accommodation')">🎓 Students</button>
+    <button class="cb-quick-btn" onclick="sendQuick('Contact an agent')">📞 Agent</button>
+  </div>
+
+  <!-- Messages -->
+  <div class="cb-messages" id="cb-messages"></div>
+
+  <!-- Input -->
+  <div class="cb-input-area">
+    <textarea
+      id="cb-input"
+      class="cb-input"
+      rows="1"
+      placeholder="Ask about properties, rentals, pricing…"
+      onkeydown="handleKey(event)"
+      oninput="autoResize(this)"
+    ></textarea>
+    <button class="cb-send-btn" onclick="sendMessage()" aria-label="Send message">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+
+  <!-- Footer note -->
+  <div class="cb-footer-note">
+    Powered by AI · <a href="https://wa.me/263772818396" target="_blank">Prefer WhatsApp?</a>
+  </div>
+
+</div>
+
+
+<!-- CHATBOT JAVASCRIPT -->
+<script>
+(function () {
+
+  /* ── STATE ── */
+  var chatOpen  = false;
+  var isTyping  = false;
+  var msgCount  = 0;
+
+  /* ── KNOWLEDGE BASE ──
+     Simple intent → response map for offline fallback.
+     The Anthropic API call handles everything else.
+  */
+  var KB = {
+    greet: {
+      patterns: ['hi','hello','hey','good morning','good afternoon','howdy','hie'],
+      response: "👋 Hi there! Welcome to 4Real-Estate. I'm Riya, your property assistant. Are you looking to <strong>rent</strong>, <strong>buy</strong>, or do you need <strong>tenant support</strong>?"
+    },
+    rentals: {
+      patterns: ['rent','rental','letting','to let','tenant','lease'],
+      response: "🏘️ We have a great selection of rental properties — from student-friendly units to executive family homes in <strong>Borrowdale, Emerald Hill, Msasa</strong> and more.<br><br>👉 <a href='letting-sales.html' style='color:#c9a84c;'>Browse all rentals</a> or tell me your preferred location and budget and I'll narrow it down!"
+    },
+    sales: {
+      patterns: ['sale','buy','purchase','invest','investment','price','cost','how much'],
+      response: "🏷️ Our current sales portfolio includes properties from <strong>$185,000</strong> (townhouses) to <strong>$480,000+</strong> (commercial blocks).<br><br>👉 <a href='letting-sales.html' style='color:#c9a84c;'>View properties for sale</a> or let me know your budget and I'll find the right fit."
+    },
+    student: {
+      patterns: ['student','university','unizip','uz','students','accommodation','hostel','dorm'],
+      response: "🎓 Great news — we manage <strong>student-friendly accommodation</strong> near major Harare universities. These units are safe, affordable, and close to transport routes.<br><br>Send us a WhatsApp on <a href='https://wa.me/263772818396' style='color:#c9a84c;' target='_blank'>+263 772 818 396</a> and we'll send you available options immediately."
+    },
+    location: {
+      patterns: ['borrowdale','emerald hill','msasa','belgravia','avondale','mount pleasant','harare'],
+      response: "📍 We have properties across <strong>Borrowdale Brook, Emerald Hill, Msasa, Belgravia, Avondale</strong> and Mount Pleasant.<br><br>Which area interests you most? I can pull up specific listings for that neighbourhood."
+    },
+    agent: {
+      patterns: ['agent','speak','talk','call','contact','human','person','staff','office'],
+      response: "📞 You can reach our team directly:<br><br>📱 <strong>WhatsApp / Call:</strong> <a href='tel:+263772818396' style='color:#c9a84c;'>+263 772 818 396</a><br>✉️ <strong>Email:</strong> <a href='mailto:info@4real-estate.co.zw' style='color:#c9a84c;'>info@4real-estate.co.zw</a><br>🏢 <strong>Office:</strong> 27 Downie Avenue, Belgravia, Harare<br><br>We're available <strong>Mon–Sat, 8am–6pm</strong>."
+    },
+    maintenance: {
+      patterns: ['maintenance','repair','fix','broken','leak','plumb','electric','fault'],
+      response: "🔧 For maintenance issues, please WhatsApp us directly on <a href='https://wa.me/263772818396?text=Maintenance%20request' style='color:#c9a84c;' target='_blank'>+263 772 818 396</a> with a description and photos of the issue. Our team aims to respond within <strong>24 hours</strong>."
+    },
+    deposit: {
+      patterns: ['deposit','bond','security','pay','payment','usd'],
+      response: "💰 Deposit requirements vary by property, but typically range from <strong>1–2 months' rent</strong> as a refundable security deposit. All payments are in <strong>USD</strong>.<br><br>Would you like details on a specific property?"
+    },
+    thanks: {
+      patterns: ['thank','thanks','appreciate','great','helpful','perfect'],
+      response: "😊 You're very welcome! Feel free to ask anything else — I'm here to help you find the perfect property. You can also reach us on WhatsApp anytime. 🏠"
+    }
+  };
+
+  /* ── TOGGLE ── */
+  window.toggleChat = function () {
+    chatOpen = !chatOpen;
+    var win = document.getElementById('re-chat-window');
+    var btn = document.getElementById('re-chat-launcher');
+    win.classList.toggle('open', chatOpen);
+    btn.classList.toggle('open', chatOpen);
+    if (chatOpen && msgCount === 0) {
+      setTimeout(function () { showWelcome(); }, 350);
+    }
+    if (chatOpen) {
+      setTimeout(function () {
+        document.getElementById('cb-input').focus();
+      }, 400);
+    }
+  };
+
+  /* ── WELCOME MESSAGE ── */
+  function showWelcome() {
+    addBotMessage("👋 Hi! I'm <strong>Riya</strong>, the 4Real-Estate property assistant.<br><br>Looking for housing or need tenant support? I'm here to help — ask me anything about <strong>rentals, sales, student accommodation</strong>, or get connected to our agents.");
+  }
+
+  /* ── ADD MESSAGES ── */
+  function addBotMessage(html) {
+    var container = document.getElementById('cb-messages');
+    var row = document.createElement('div');
+    row.className = 'cb-msg-bot';
+    row.innerHTML =
+      '<div class="cb-msg-bot-avatar">🏠</div>' +
+      '<div class="cb-msg-bot-bubble">' + html + '</div>';
+    container.appendChild(row);
+    msgCount++;
+    scrollBottom();
+  }
+
+  function addUserMessage(text) {
+    var container = document.getElementById('cb-messages');
+    var row = document.createElement('div');
+    row.className = 'cb-msg-user';
+    row.innerHTML = '<div class="cb-msg-user-bubble">' + escHtml(text) + '</div>';
+    container.appendChild(row);
+    scrollBottom();
+  }
+
+  function showTyping() {
+    var container = document.getElementById('cb-messages');
+    var t = document.createElement('div');
+    t.className = 'cb-typing'; t.id = 'cb-typing-indicator';
+    t.innerHTML =
+      '<div class="cb-msg-bot-avatar" style="width:28px;height:28px;font-size:.75rem;">🏠</div>' +
+      '<div class="cb-typing-dots"><span></span><span></span><span></span></div>';
+    container.appendChild(t);
+    scrollBottom();
+  }
+
+  function hideTyping() {
+    var t = document.getElementById('cb-typing-indicator');
+    if (t) t.remove();
+  }
+
+  /* ── SEND ── */
+  window.sendMessage = function () {
+    var input = document.getElementById('cb-input');
+    var text  = input.value.trim();
+    if (!text || isTyping) return;
+    input.value = ''; input.style.height = 'auto';
+    addUserMessage(text);
+    isTyping = true;
+    showTyping();
+    getBotReply(text);
+  };
+
+  window.sendQuick = function (text) {
+    var input = document.getElementById('cb-input');
+    input.value = text;
+    sendMessage();
+  };
+
+  window.handleKey = function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault(); sendMessage();
+    }
+  };
+
+  window.autoResize = function (el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 80) + 'px';
+  };
+
+  /* ── REPLY LOGIC ── */
+  function getBotReply(userText) {
+    var lower = userText.toLowerCase();
+
+    // 1. Try local KB first (instant, no API needed for common queries)
+    var localReply = matchKB(lower);
+    if (localReply) {
+      setTimeout(function () {
+        hideTyping(); addBotMessage(localReply); isTyping = false;
+      }, 900 + Math.random() * 400);
+      return;
+    }
+
+    // 2. Call Anthropic API for anything not in KB
+    callClaudeAPI(userText);
+  }
+
+  function matchKB(text) {
+    for (var key in KB) {
+      var intent = KB[key];
+      for (var i = 0; i < intent.patterns.length; i++) {
+        if (text.indexOf(intent.patterns[i]) !== -1) {
+          return intent.response;
+        }
+      }
+    }
+    return null;
+  }
+
+  /* ── ANTHROPIC API CALL ── */
+  async function callClaudeAPI(userText) {
+    try {
+      var response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          system: `You are Riya, a friendly and professional property assistant for 4Real-Estate (Pvt) Ltd — a premium Zimbabwe real estate company headquartered in Harare.
+
+Your role:
+- Help visitors find rental properties, properties for sale, and student accommodation
+- Answer tenant FAQs about deposits, maintenance, lease terms, and payments
+- Guide users to the right pages on the website
+- Connect interested parties with agents
+
+Key facts:
+- Company: 4Real-Estate (Pvt) Ltd
+- Location: 27 Downie Avenue, Belgravia, Harare, Zimbabwe
+- Phone/WhatsApp: +263 772 818 396
+- Email: info@4real-estate.co.zw
+- Areas served: Borrowdale Brook, Emerald Hill, Msasa, Belgravia, Avondale, Mount Pleasant, Harare CBD
+- Rentals page: letting-sales.html
+- All payments in USD
+- Deposit: typically 1–2 months rent
+- Office hours: Mon–Sat 8am–6pm
+
+Tone: Warm, professional, concise. Use line breaks for readability. Use emojis sparingly. Keep replies under 120 words. If you don't know something specific, offer to connect them with a human agent via WhatsApp.
+
+IMPORTANT: Never invent property prices or specific availability. For specific listings, direct to the website or agent.`,
+          messages: [{ role: 'user', content: userText }]
+        })
+      });
+
+      var data = await response.json();
+      hideTyping();
+
+      if (data.content && data.content[0] && data.content[0].text) {
+        // Convert newlines to <br> for HTML display
+        var reply = data.content[0].text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\n/g, '<br>');
+        addBotMessage(reply);
+      } else {
+        addBotMessage(fallbackReply());
+      }
+    } catch (err) {
+      hideTyping();
+      addBotMessage(fallbackReply());
+    }
+    isTyping = false;
+  }
+
+  function fallbackReply() {
+    return "I'd love to help with that! For the quickest answer, please reach us on WhatsApp: <a href='https://wa.me/263772818396' style='color:#c9a84c;' target='_blank'>+263 772 818 396</a> or email <a href='mailto:info@4real-estate.co.zw' style='color:#c9a84c;'>info@4real-estate.co.zw</a>.";
+  }
+
+  /* ── UTILS ── */
+  function scrollBottom() {
+    var c = document.getElementById('cb-messages');
+    setTimeout(function () { c.scrollTop = c.scrollHeight; }, 50);
+  }
+
+  function escHtml(text) {
+    return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+})();
+</script>
+<!-- END CHATBOT WIDGET -->
+
+
+<body id="top">
+  
+
+  <!-- ===================== SPLASH ===================== -->
+  <div id="splash">
+    <div class="splash-logo">4<span>Real</span>-Estate</div>
+    <div class="splash-tag">Unlocking Generational Potential</div>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+  </div>
+
+  <!-- ===================== BACK TO TOP ===================== -->
+  <a id="back-to-top" href="#top" title="Back to top" aria-label="Back to top">
+    <i class="bi-arrow-up"></i>
+  </a>
+
+  <main>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi-house-door-fill"></i>
+          <span>4Real-Estate</span>
+        </a>
+
+        <div class="d-lg-none ms-auto me-3">
+          <a href="#top" class="navbar-icon bi-person smoothscroll"></a>
+        </div>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarNav" aria-controls="navbarNav"
+          aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-lg-5 me-lg-auto">
+            <li class="nav-item"><a class="nav-link click-scroll" href="#section_1">Home</a></li>
+            <li class="nav-item"><a class="nav-link click-scroll" href="#section_2">Real Estate Riches</a></li>
+            <li class="nav-item"><a class="nav-link click-scroll" href="#section_3">Compass</a></li>
+            <li class="nav-item"><a class="nav-link click-scroll" href="#section_4">PodCast</a></li>
+            <li class="nav-item"><a class="nav-link" href="about-us.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link click-scroll" href="#section_5">Contact</a></li>
+            
+              </ul>
+            </li>
+          </ul>
+          <div class="d-none d-lg-block">
+            <a href="#top" class="navbar-icon bi-person smoothscroll"></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero-section" id="section_1">
+
+      <!-- 4K Cityscape Photo -->
+      <img
+        class="hero-photo"
+        src="VISIONARY_LEVELS__4REAL_-_ESTATE_092221.webp"
+        alt="Harare CBD — 4Real-Estate"
+      >
+
+      <!-- Multi-layer overlay -->
+      <div class="hero-overlay"></div>
+
+      <!-- Animated editorial grid -->
+      <div class="hero-grid"></div>
+
+      <!-- Main content -->
+      <div class="container" style="padding-top:120px;padding-bottom:160px;">
+        <div class="row">
+          <div class="col-lg-9 col-xl-8 col-12 mx-auto text-center">
+
+            <!-- Eyebrow -->
+            <span class="hero-eyebrow">4Real-Estate (Pvt) Ltd &nbsp;·&nbsp; Harare, Zimbabwe</span>
+
+            <!-- Main headline -->
+            <h1>
+              We Don't Sell Property —<br>
+              We Unlock <em>Generational Potential.</em>
+            </h1>
+
+            <!-- Gold rule -->
+            <div class="hero-rule"></div>
+
+            <!-- Sub-caption -->
+            <h6>From Transaction to Transformation.</h6>
+
+            <!-- CTA buttons -->
+            <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+              <a href="letting-sales.html" class="hero-cta-primary">
+                <i class="bi-house-door"></i>Browse Properties
+              </a>
+              <a href="#section_2" class="hero-cta-secondary smoothscroll">
+                <i class="bi-graph-up-arrow"></i>Explore Our Work
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="hero-scroll">
+        <span>Scroll</span>
+        <div class="hero-scroll-line"></div>
+      </div>
+
+      <!-- Bottom stats bar -->
+      <div class="hero-stats-bar">
+        <div class="container">
+          <div class="row g-0">
+            <div class="col-3 hero-stat-item">
+              <span class="hero-stat-num">120+</span>
+              <span class="hero-stat-label">Properties Managed</span>
+            </div>
+            <div class="col-3 hero-stat-item">
+              <span class="hero-stat-num">$14M+</span>
+              <span class="hero-stat-label">Total Transaction Value</span>
+            </div>
+            <div class="col-3 hero-stat-item">
+              <span class="hero-stat-num">8+</span>
+              <span class="hero-stat-label">Years in Market</span>
+            </div>
+            <div class="col-3 hero-stat-item">
+              <span class="hero-stat-num">98%</span>
+              <span class="hero-stat-label">Client Satisfaction</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ===================== FEATURED: 4REAL-ESTATE + EMPOWERMENT ===================== -->
+    <section style="padding:72px 0;background:#f8f5ef;border-bottom:1px solid #e5e0d8;">
+      <div class="container">
+
+        <!-- ── 4REAL-ESTATE GATEWAY BLOCK ── -->
+        <div class="row mb-4 reveal">
+          <div class="col-12">
+            <div style="background:linear-gradient(135deg,#0a0e1a 0%,#111827 55%,#1a2035 100%);border:1px solid rgba(201,168,76,0.2);overflow:hidden;position:relative;">
+
+              <!-- Animated grid -->
+              <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.035) 1px,transparent 1px);background-size:52px 52px;pointer-events:none;"></div>
+
+              <div class="row g-0 align-items-stretch">
+
+                <!-- Image panel -->
+                <div class="col-lg-4 col-12" style="position:relative;min-height:340px;overflow:hidden;">
+                  <img src="images/topics/at4real.png" alt="4Real-Estate"
+                    style="width:100%;height:100%;object-fit:cover;opacity:0.45;transition:transform .6s;"
+                    onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"
+                    onerror="this.style.display='none'">
+                  <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(10,14,26,0),rgba(10,14,26,0.65));"></div>
+                  <!-- Gold badge -->
+                  <div style="position:absolute;top:24px;left:24px;">
+                    <span style="font-family:'DM Sans',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;background:#c9a84c;color:#0a0e1a;padding:5px 14px;">👑 4Real-Estate</span>
+                  </div>
+                  <!-- Stat chips -->
+                  <div style="position:absolute;bottom:24px;left:24px;display:flex;flex-direction:column;gap:6px;">
+                    <span style="font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:500;color:rgba(255,255,255,.5);background:rgba(10,14,26,.65);border:1px solid rgba(255,255,255,.12);padding:4px 14px;">8+ Years</span>
+                    <span style="font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:500;color:rgba(255,255,255,.5);background:rgba(10,14,26,.65);border:1px solid rgba(255,255,255,.12);padding:4px 14px;">$14M+ Transacted</span>
+                  </div>
+                </div>
+
+                <!-- Content panel -->
+                <div class="col-lg-8 col-12" style="padding:48px 44px 44px;position:relative;z-index:2;">
+                  <div style="font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:14px;">4Real-Estate (Pvt) Ltd · Harare, Zimbabwe</div>
+                  <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:600;color:#ffffff;line-height:1.25;margin-bottom:14px;">👑 At 4Real-Estate —<br><em style="font-style:italic;color:#e8c97a;">Beyond the Transaction.</em></h3>
+                  <div style="width:36px;height:1px;background:#c9a84c;margin-bottom:20px;"></div>
+                  <p style="font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:300;color:rgba(255,255,255,.58);line-height:1.78;margin-bottom:28px;">We understand that buying or selling a home is one of the most significant decisions you'll ever make. That's why we're dedicated to providing a level of service that goes beyond expectations. Our team takes pride in building lasting relationships based on mutual respect and understanding.</p>
+
+                  <!-- Four pillars -->
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px;">
+                    <div style="display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);">
+                      <i class="bi-shield-check" style="color:#c9a84c;font-size:.95rem;flex-shrink:0;"></i>
+                      <span style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:400;color:rgba(255,255,255,.68);">Verified &amp; Trusted</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);">
+                      <i class="bi-graph-up-arrow" style="color:#c9a84c;font-size:.95rem;flex-shrink:0;"></i>
+                      <span style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:400;color:rgba(255,255,255,.68);">Market Intelligence</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);">
+                      <i class="bi-people" style="color:#c9a84c;font-size:.95rem;flex-shrink:0;"></i>
+                      <span style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:400;color:rgba(255,255,255,.68);">Generational Thinking</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);">
+                      <i class="bi-globe2" style="color:#c9a84c;font-size:.95rem;flex-shrink:0;"></i>
+                      <span style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:400;color:rgba(255,255,255,.68);">Diaspora Advisory</span>
+                    </div>
+                  </div>
+
+                  <!-- CTAs -->
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <a href="about-us.html" style="font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:13px 28px;background:#c9a84c;color:#0a0e1a;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .25s;" onmouseover="this.style.background='#e8c97a'" onmouseout="this.style.background='#c9a84c'">
+                      <i class="bi-people" style="font-size:.9rem;"></i>Meet the Team
+                    </a>
+                    <a href="letting-sales.html" style="font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:13px 28px;background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;" onmouseover="this.style.borderColor='#c9a84c';this.style.color='#c9a84c'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='rgba(255,255,255,0.75)'">
+                      <i class="bi-house-door" style="font-size:.9rem;"></i>Browse Properties
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── YOUTH EMPOWERMENT GATEWAY BLOCK ── -->
+        <div class="row reveal">
+          <div class="col-12">
+            <div style="background:linear-gradient(135deg,#0a0e1a 0%,#0f1a2e 60%,#0a1628 100%);border:1px solid rgba(201,168,76,0.2);overflow:hidden;position:relative;">
+
+              <!-- Diagonal gold accent -->
+              <div style="position:absolute;top:-10%;right:-5%;width:55%;height:120%;background:linear-gradient(135deg,rgba(201,168,76,.06) 0%,transparent 60%);pointer-events:none;"></div>
+              <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.03) 1px,transparent 1px);background-size:52px 52px;pointer-events:none;"></div>
+
+              <div class="row g-0 align-items-stretch">
+
+                <!-- Content LEFT -->
+                <div class="col-lg-8 col-12" style="padding:48px 44px 44px;position:relative;z-index:2;order:1;">
+                  <div style="font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:14px;">4Real-Estate · Youth Empowerment &amp; Literacy Resources</div>
+                  <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:600;color:#ffffff;line-height:1.25;margin-bottom:14px;">✨ The Future of Zimbabwe<br><em style="font-style:italic;color:#e8c97a;">Is Written in Action.</em></h3>
+                  <div style="width:36px;height:1px;background:#c9a84c;margin-bottom:20px;"></div>
+
+                  <!-- Three empowerment quotes as styled rows -->
+                  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+                    <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 18px;background:rgba(255,255,255,.04);border-left:3px solid #c9a84c;">
+                      <span style="font-size:1.1rem;flex-shrink:0;line-height:1.4;">✨</span>
+                      <span style="font-family:'Playfair Display',serif;font-size:.92rem;font-weight:400;font-style:italic;color:rgba(255,255,255,.75);line-height:1.6;">The future of Zimbabwe isn't written in ink — it's written in action, vision, and land ownership.</span>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 18px;background:rgba(255,255,255,.04);border-left:3px solid rgba(201,168,76,.35);">
+                      <span style="font-size:1.1rem;flex-shrink:0;line-height:1.4;">🕊️</span>
+                      <span style="font-family:'Playfair Display',serif;font-size:.92rem;font-weight:400;font-style:italic;color:rgba(255,255,255,.65);line-height:1.6;">Empowered youth don't just follow trends — they start movements.</span>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 18px;background:rgba(255,255,255,.04);border-left:3px solid rgba(201,168,76,.2);">
+                      <span style="font-size:1.1rem;flex-shrink:0;line-height:1.4;">🧒🏾</span>
+                      <span style="font-family:'Playfair Display',serif;font-size:.92rem;font-weight:400;font-style:italic;color:rgba(255,255,255,.55);line-height:1.6;">When a young mind owns knowledge and land, the future bows in respect.</span>
+                    </div>
+                  </div>
+
+                  <!-- Resource chips -->
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;">
+                    <span style="font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border:1px solid rgba(201,168,76,.3);color:#c9a84c;">🏠 Foundations of Real Estate</span>
+                    <span style="font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);">📜 Land Ownership</span>
+                    <span style="font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);">🧾 Due Diligence</span>
+                    <span style="font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);">🌍 Diaspora Investing</span>
+                  </div>
+
+                  <!-- CTAs -->
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <a href="youth-empowerment.html" style="font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:13px 28px;background:#c9a84c;color:#0a0e1a;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .25s;" onmouseover="this.style.background='#e8c97a'" onmouseout="this.style.background='#c9a84c'">
+                      <i class="bi-mortarboard" style="font-size:.9rem;"></i>Youth Resources
+                    </a>
+                    <a href="real-estate-quizzes.html" style="font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:13px 28px;background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;" onmouseover="this.style.borderColor='#c9a84c';this.style.color='#c9a84c'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='rgba(255,255,255,0.75)'">
+                      <i class="bi-patch-question" style="font-size:.9rem;"></i>Take the Quiz
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Image RIGHT -->
+                <div class="col-lg-4 col-12" style="position:relative;min-height:340px;overflow:hidden;order:2;">
+                  <img src="images/businesswoman-using-tablet-analysis.youth.jpg" alt="Youth Empowerment"
+                    style="width:100%;height:100%;object-fit:cover;opacity:0.4;transition:transform .6s;"
+                    onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"
+                    onerror="this.style.display='none'">
+                  <div style="position:absolute;inset:0;background:linear-gradient(to left,rgba(10,14,26,0),rgba(10,14,26,.65));"></div>
+                  <!-- Badge top right -->
+                  <div style="position:absolute;top:24px;right:24px;">
+                    <span style="font-family:'DM Sans',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;background:#c9a84c;color:#0a0e1a;padding:5px 14px;">✨ Empowerment</span>
+                  </div>
+                  <!-- Age range badge -->
+                  <div style="position:absolute;bottom:24px;right:24px;">
+                    <div style="background:#c9a84c;padding:16px 20px;text-align:center;">
+                      <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#0a0e1a;line-height:1;">18–35</div>
+                      <div style="font-family:'DM Sans',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0a0e1a;margin-top:3px;">Target Age</div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===================== REAL ESTATE RICHES ===================== -->
+    <section class="explore-section section-padding" id="section_2">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center reveal">
+            <h2 class="mb-4">🏆 Real Estate Riches</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-fluid">
+        <div class="row reveal">
+          <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="design-tab" data-bs-toggle="tab"
+                data-bs-target="#design-tab-pane" type="button" role="tab"
+                aria-controls="design-tab-pane" aria-selected="true">💼 Smart Investing</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="marketing-tab" data-bs-toggle="tab"
+                data-bs-target="#marketing-tab-pane" type="button" role="tab"
+                aria-controls="marketing-tab-pane" aria-selected="false">📚 Offshore Opportunities</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="finance-tab" data-bs-toggle="tab"
+                data-bs-target="#finance-tab-pane" type="button" role="tab"
+                aria-controls="finance-tab-pane" aria-selected="false">🌍 Diaspora Investment Guide</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="music-tab" data-bs-toggle="tab"
+                data-bs-target="#music-tab-pane" type="button" role="tab"
+                aria-controls="music-tab-pane" aria-selected="false">💡 Real Estate Literacy Quizzes</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="education-tab" data-bs-toggle="tab"
+                data-bs-target="#education-tab-pane" type="button" role="tab"
+                aria-controls="education-tab-pane" aria-selected="false">🧾 Real Estate Articles</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div class="tab-content" id="myTabContent">
+
+              <!-- Smart Investing — Single Gateway Block -->
+              <div class="tab-pane fade show active" id="design-tab-pane" role="tabpanel" aria-labelledby="design-tab" tabindex="0">
+                <div class="row justify-content-center">
+                  <div class="col-12 reveal">
+
+                    <div style="background:linear-gradient(135deg,#0a0e1a 0%,#111827 60%,#1a2035 100%);border:1px solid rgba(201,168,76,0.2);overflow:hidden;position:relative;margin-top:8px;">
+
+                      <!-- Subtle grid overlay -->
+                      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;"></div>
+
+                      <div class="row g-0">
+
+                        <!-- Left: image panel -->
+                        <div class="col-lg-5 col-12" style="position:relative;min-height:320px;overflow:hidden;">
+                          <img src="images/topics/zim1.png" alt="Smart Investing"
+                            style="width:100%;height:100%;object-fit:cover;opacity:0.5;transition:transform 0.6s ease;"
+                            onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"
+                            onerror="this.style.display='none'">
+                          <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(10,14,26,0.1),rgba(10,14,26,0.7));"></div>
+                          <!-- Category label -->
+                          <div style="position:absolute;top:24px;left:24px;">
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;background:#c9a84c;color:#0a0e1a;padding:5px 14px;">💼 Smart Investing</span>
+                          </div>
+                          <!-- Article count pill -->
+                          <div style="position:absolute;bottom:24px;left:24px;display:flex;gap:10px;">
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">3 Articles</span>
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">3 Quizzes</span>
+                          </div>
+                        </div>
+
+                        <!-- Right: content -->
+                        <div class="col-lg-7 col-12" style="padding:48px 48px 44px;position:relative;z-index:2;">
+
+                          <div style="font-family:'DM Sans',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:14px;">4Real-Estate · Real Estate Riches</div>
+
+                          <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.5vw,2.1rem);font-weight:600;color:#ffffff;line-height:1.25;margin-bottom:16px;">Master the Art of <em style="font-style:italic;color:#e8c97a;">Smart Investing</em></h3>
+
+                          <div style="width:36px;height:1px;background:#c9a84c;margin-bottom:22px;"></div>
+
+                          <p style="font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:300;color:rgba(255,255,255,0.58);line-height:1.78;margin-bottom:32px;">From back-to-back cluster homes to first-property strategies and common pitfalls to avoid — everything you need to invest with confidence in Zimbabwe's growing property market. Explore in-depth articles, or test your knowledge with our interactive quizzes.</p>
+
+                          <!-- Topic previews -->
+                          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:34px;">
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-arrow-right-circle" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">🔑 Why Back-to-Back Cluster Homes? — Efficient Land Use</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-arrow-right-circle" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">🛤️ How To Buy Your First Property In Zimbabwe</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-arrow-right-circle" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">🔍 Common Pitfalls And How To Avoid Them</span>
+                            </div>
+                          </div>
+
+                          <!-- CTAs -->
+                          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                            <a href="article-template.html" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:13px 28px;background:#c9a84c;color:#0a0e1a;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background 0.25s;" onmouseover="this.style.background='#e8c97a'" onmouseout="this.style.background='#c9a84c'">
+                              <i class="bi-journal-richtext" style="font-size:0.9rem;"></i>Read Articles
+                            </a>
+                            <a href="real-estate-quizzes.html" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:13px 28px;background:transparent;color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.2);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;" onmouseover="this.style.borderColor='#c9a84c';this.style.color='#c9a84c'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='rgba(255,255,255,0.75)'">
+                              <i class="bi-patch-question" style="font-size:0.9rem;"></i>Take the Quiz
+                            </a>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <!-- Offshore Opportunities — Single Gateway Block -->
+              <div class="tab-pane fade" id="marketing-tab-pane" role="tabpanel" aria-labelledby="marketing-tab" tabindex="0">
+                <div class="row justify-content-center">
+                  <div class="col-12 reveal">
+
+                    <div style="background:linear-gradient(135deg,#0a0e1a 0%,#0f1a2e 60%,#0a1628 100%);border:1px solid rgba(201,168,76,0.2);overflow:hidden;position:relative;margin-top:8px;">
+
+                      <!-- Subtle grid overlay -->
+                      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;"></div>
+
+                      <div class="row g-0">
+
+                        <!-- Right side on desktop: image panel (order flipped for visual variety) -->
+                        <div class="col-lg-7 col-12" style="padding:48px 48px 44px;position:relative;z-index:2;order:1;">
+
+                          <div style="font-family:'DM Sans',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:14px;">4Real-Estate · Global Markets</div>
+
+                          <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.5vw,2.1rem);font-weight:600;color:#ffffff;line-height:1.25;margin-bottom:16px;">Unlock <em style="font-style:italic;color:#e8c97a;">Offshore Opportunities</em><br>From Zimbabwe</h3>
+
+                          <div style="width:36px;height:1px;background:#c9a84c;margin-bottom:22px;"></div>
+
+                          <p style="font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:300;color:rgba(255,255,255,0.58);line-height:1.78;margin-bottom:32px;">The world is your portfolio — Zimbabwe is your foundation. From global markets and ETFs to the Victoria Falls Stock Exchange and Mauritius investment structures, discover how African investors are building wealth that transcends borders.</p>
+
+                          <!-- Topic previews -->
+                          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:34px;">
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-globe2" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">💼 How to Invest in Global Markets from Africa</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-bank" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">🌐 The Victoria Falls Stock Exchange — Zimbabwe's Offshore Gateway</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-building" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">🔑 Spotlight on Mauritius — The Gateway for Africa-Focused Investment</span>
+                            </div>
+                          </div>
+
+                          <!-- CTAs -->
+                          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                            <a href="offshore-opportunities.html" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:13px 28px;background:#c9a84c;color:#0a0e1a;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background 0.25s;" onmouseover="this.style.background='#e8c97a'" onmouseout="this.style.background='#c9a84c'">
+                              <i class="bi-journal-richtext" style="font-size:0.9rem;"></i>Explore Articles
+                            </a>
+                            <a href="real-estate-quizzes.html" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:13px 28px;background:transparent;color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.2);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;" onmouseover="this.style.borderColor='#c9a84c';this.style.color='#c9a84c'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='rgba(255,255,255,0.75)'">
+                              <i class="bi-patch-question" style="font-size:0.9rem;"></i>Take the Quiz
+                            </a>
+                          </div>
+
+                        </div>
+
+                        <!-- Image panel -->
+                        <div class="col-lg-5 col-12" style="position:relative;min-height:320px;overflow:hidden;order:2;">
+                          <img src="images/topics/citycentre1.png" alt="Offshore Opportunities"
+                            style="width:100%;height:100%;object-fit:cover;opacity:0.45;transition:transform 0.6s ease;"
+                            onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"
+                            onerror="this.style.display='none'">
+                          <div style="position:absolute;inset:0;background:linear-gradient(to left,rgba(10,14,26,0.1),rgba(10,14,26,0.6));"></div>
+                          <!-- Category label -->
+                          <div style="position:absolute;top:24px;right:24px;">
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;background:#c9a84c;color:#0a0e1a;padding:5px 14px;">📚 Offshore</span>
+                          </div>
+                          <!-- Stats -->
+                          <div style="position:absolute;bottom:24px;right:24px;display:flex;flex-direction:column;gap:6px;text-align:right;">
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">3 Markets</span>
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">USD Returns</span>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <!-- Diaspora Investment Guide — Single Gateway Block -->
+              <div class="tab-pane fade" id="finance-tab-pane" role="tabpanel" aria-labelledby="finance-tab" tabindex="0">
+                <div class="row justify-content-center">
+                  <div class="col-12 reveal">
+
+                    <div style="background:linear-gradient(135deg,#0a0e1a 0%,#111827 60%,#1a2035 100%);border:1px solid rgba(201,168,76,0.2);overflow:hidden;position:relative;margin-top:8px;">
+                      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;"></div>
+
+                      <div class="row g-0">
+
+                        <!-- Left: image -->
+                        <div class="col-lg-5 col-12" style="position:relative;min-height:340px;overflow:hidden;">
+                          <img src="images/investor22.jpg" alt="Diaspora Investment"
+                            style="width:100%;height:100%;object-fit:cover;opacity:0.5;transition:transform 0.6s ease;"
+                            onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"
+                            onerror="this.style.display='none'">
+                          <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(10,14,26,0.1),rgba(10,14,26,0.65));"></div>
+                          <div style="position:absolute;top:24px;left:24px;">
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;background:#c9a84c;color:#0a0e1a;padding:5px 14px;">🌍 Diaspora</span>
+                          </div>
+                          <!-- Floating country tags -->
+                          <div style="position:absolute;bottom:24px;left:24px;display:flex;flex-direction:column;gap:6px;">
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">🇬🇧 UK</span>
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">🇿🇦 South Africa</span>
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">🇦🇺 Australia</span>
+                          </div>
+                        </div>
+
+                        <!-- Right: content -->
+                        <div class="col-lg-7 col-12" style="padding:48px 48px 44px;position:relative;z-index:2;">
+
+                          <div style="font-family:'DM Sans',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:14px;">4Real-Estate · Remote Investing</div>
+
+                          <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.5vw,2.1rem);font-weight:600;color:#ffffff;line-height:1.25;margin-bottom:16px;">Invest in Zimbabwe<br><em style="font-style:italic;color:#e8c97a;">From Anywhere in the World</em></h3>
+
+                          <div style="width:36px;height:1px;background:#c9a84c;margin-bottom:22px;"></div>
+
+                          <p style="font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:300;color:rgba(255,255,255,0.58);line-height:1.78;margin-bottom:32px;">Whether you are planning to sell, buy, or invest in a property, having a professional valuation is essential to make informed decisions. At 4Real-Estate, we are committed to providing you with the best property valuation services in the industry — and distance is never a barrier.</p>
+
+                          <!-- Topic rows -->
+                          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:34px;">
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-globe2" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">🌍 How To Invest Safely From Overseas</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-shield-check" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">🧾 Trusted Partners And Due Diligence Tips</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-person-check" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">👑 At 4Real-Estate — We Handle Every Detail On Your Behalf</span>
+                            </div>
+                          </div>
+
+                          <!-- CTAs -->
+                          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                            <a href="diaspora-investment-guide.html" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:13px 28px;background:#c9a84c;color:#0a0e1a;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background 0.25s;" onmouseover="this.style.background='#e8c97a'" onmouseout="this.style.background='#c9a84c'">
+                              <i class="bi-journal-richtext" style="font-size:0.9rem;"></i>Read the Guide
+                            </a>
+                            <a href="letting-sales.html" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:13px 28px;background:transparent;color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.2);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;" onmouseover="this.style.borderColor='#c9a84c';this.style.color='#c9a84c'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='rgba(255,255,255,0.75)'">
+                              <i class="bi-house-door" style="font-size:0.9rem;"></i>Browse Properties
+                            </a>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real Estate Literacy Quizzes — Single Gateway Block -->
+              <div class="tab-pane fade" id="music-tab-pane" role="tabpanel" aria-labelledby="music-tab" tabindex="0">
+                <div class="row justify-content-center">
+                  <div class="col-12 reveal">
+
+                    <div style="background:linear-gradient(135deg,#0a0e1a 0%,#0f1a2e 60%,#0a1628 100%);border:1px solid rgba(201,168,76,0.2);overflow:hidden;position:relative;margin-top:8px;">
+                      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;"></div>
+
+                      <div class="row g-0">
+
+                        <!-- Content left -->
+                        <div class="col-lg-7 col-12" style="padding:48px 48px 44px;position:relative;z-index:2;">
+
+                          <div style="font-family:'DM Sans',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:14px;">4Real-Estate · Financial Literacy</div>
+
+                          <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.5vw,2.1rem);font-weight:600;color:#ffffff;line-height:1.25;margin-bottom:16px;">Test Your <em style="font-style:italic;color:#e8c97a;">Real Estate Knowledge</em><br>— Then Invest With Confidence</h3>
+
+                          <div style="width:36px;height:1px;background:#c9a84c;margin-bottom:22px;"></div>
+
+                          <p style="font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:300;color:rgba(255,255,255,0.58);line-height:1.78;margin-bottom:32px;">Every great investor starts with knowledge. Our three interactive quizzes test your understanding of real estate fundamentals, land ownership, and due diligence — building the literacy that turns aspiration into smart action.</p>
+
+                          <!-- Quiz rows with difficulty badges -->
+                          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:34px;">
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-patch-question" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);flex:1;">🏠 Foundations of Real Estate</span>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#0a0e1a;background:#c9a84c;padding:3px 10px;white-space:nowrap;">Beginner</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-patch-question" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);flex:1;">📜 Land Ownership &amp; Title Deeds</span>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#fff;background:rgba(201,168,76,0.25);border:1px solid rgba(201,168,76,0.4);padding:3px 10px;white-space:nowrap;">Intermediate</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-patch-question" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);flex:1;">🧾 Due Diligence &amp; Trusted Partners</span>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:3px 10px;white-space:nowrap;">Advanced</span>
+                            </div>
+                          </div>
+
+                          <!-- CTAs -->
+                          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                            <a href="real-estate-quizzes.html" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:13px 28px;background:#c9a84c;color:#0a0e1a;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background 0.25s;" onmouseover="this.style.background='#e8c97a'" onmouseout="this.style.background='#c9a84c'">
+                              <i class="bi-play-circle" style="font-size:0.9rem;"></i>Start the Quizzes
+                            </a>
+                            <a href="youth-empowerment.html" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:13px 28px;background:transparent;color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.2);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;" onmouseover="this.style.borderColor='#c9a84c';this.style.color='#c9a84c'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='rgba(255,255,255,0.75)'">
+                              <i class="bi-mortarboard" style="font-size:0.9rem;"></i>Youth Resources
+                            </a>
+                          </div>
+
+                        </div>
+
+                        <!-- Image right -->
+                        <div class="col-lg-5 col-12" style="position:relative;min-height:340px;overflow:hidden;">
+                          <img src="images/topics/house.png" alt="Real Estate Quizzes"
+                            style="width:100%;height:100%;object-fit:cover;opacity:0.45;transition:transform 0.6s ease;"
+                            onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"
+                            onerror="this.style.display='none'">
+                          <div style="position:absolute;inset:0;background:linear-gradient(to left,rgba(10,14,26,0.1),rgba(10,14,26,0.6));"></div>
+                          <div style="position:absolute;top:24px;right:24px;">
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;background:#c9a84c;color:#0a0e1a;padding:5px 14px;">💡 Quizzes</span>
+                          </div>
+                          <!-- Stats bottom right -->
+                          <div style="position:absolute;bottom:24px;right:24px;display:flex;flex-direction:column;gap:6px;text-align:right;">
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">3 Quizzes</span>
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">15 Questions</span>
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">Free Always</span>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real Estate Articles — Single Gateway Block -->
+              <div class="tab-pane fade" id="education-tab-pane" role="tabpanel" aria-labelledby="education-tab" tabindex="0">
+                <div class="row justify-content-center">
+                  <div class="col-12 reveal">
+
+                    <div style="background:linear-gradient(135deg,#0a0e1a 0%,#111827 60%,#1a2035 100%);border:1px solid rgba(201,168,76,0.2);overflow:hidden;position:relative;margin-top:8px;">
+                      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;"></div>
+
+                      <div class="row g-0">
+
+                        <!-- Image left -->
+                        <div class="col-lg-5 col-12" style="position:relative;min-height:340px;overflow:hidden;">
+                          <img src="images/topics/harare good.png" alt="Real Estate Articles"
+                            style="width:100%;height:100%;object-fit:cover;opacity:0.5;transition:transform 0.6s ease;"
+                            onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"
+                            onerror="this.style.display='none'">
+                          <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(10,14,26,0.1),rgba(10,14,26,0.65));"></div>
+                          <div style="position:absolute;top:24px;left:24px;">
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;background:#c9a84c;color:#0a0e1a;padding:5px 14px;">🧾 Articles</span>
+                          </div>
+                          <div style="position:absolute;bottom:24px;left:24px;display:flex;flex-direction:column;gap:6px;">
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">6 Articles</span>
+                            <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;color:rgba(255,255,255,0.5);background:rgba(10,14,26,0.6);border:1px solid rgba(255,255,255,0.12);padding:4px 14px;">Zimbabwe Focus</span>
+                          </div>
+                        </div>
+
+                        <!-- Content right -->
+                        <div class="col-lg-7 col-12" style="padding:48px 48px 44px;position:relative;z-index:2;">
+
+                          <div style="font-family:'DM Sans',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:14px;">4Real-Estate · Editorial</div>
+
+                          <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.5vw,2.1rem);font-weight:600;color:#ffffff;line-height:1.25;margin-bottom:16px;">Real Estate Articles<br><em style="font-style:italic;color:#e8c97a;">That Build Legacy Thinking</em></h3>
+
+                          <div style="width:36px;height:1px;background:#c9a84c;margin-bottom:22px;"></div>
+
+                          <p style="font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:300;color:rgba(255,255,255,0.58);line-height:1.78;margin-bottom:32px;">Deep dives into Zimbabwe's property market, investment strategy, buyer and seller tips, and the mindset required to build generational wealth. Written by practitioners, not theorists.</p>
+
+                          <!-- Article previews -->
+                          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:34px;">
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-newspaper" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">📈 Why Time in the Market Beats Timing the Market</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-newspaper" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">🧠 Quick Tips for Buyers &amp; Sellers: Real Estate Moves That Build Legacy</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+                              <i class="bi-newspaper" style="color:#c9a84c;font-size:1rem;flex-shrink:0;"></i>
+                              <span style="font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.7);">📊 Zimbabwe Market Trends — What Smart Money Is Doing in 2026</span>
+                            </div>
+                          </div>
+
+                          <!-- CTAs -->
+                          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                            <a href="article-template.html" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:13px 28px;background:#c9a84c;color:#0a0e1a;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background 0.25s;" onmouseover="this.style.background='#e8c97a'" onmouseout="this.style.background='#c9a84c'">
+                              <i class="bi-journal-richtext" style="font-size:0.9rem;"></i>Read All Articles
+                            </a>
+                            <a href="youth-empowerment.html" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:13px 28px;background:transparent;color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.2);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;" onmouseover="this.style.borderColor='#c9a84c';this.style.color='#c9a84c'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='rgba(255,255,255,0.75)'">
+                              <i class="bi-lightbulb" style="font-size:0.9rem;"></i>Youth Resources
+                            </a>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================== COMPASS ===================== -->
+    <section id="section_3" style="background:#0a0e1a;padding:96px 0;position:relative;overflow:hidden;">
+
+      <!-- Radial glow behind compass -->
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(ellipse,rgba(201,168,76,0.07) 0%,transparent 65%);pointer-events:none;z-index:0;"></div>
+      <!-- Grid texture -->
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;"></div>
+
+      <div class="container" style="position:relative;z-index:2;">
+
+        <!-- Section header -->
+        <div class="row mb-5 reveal">
+          <div class="col-12 text-center">
+            <span style="display:block;font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:#c9a84c;margin-bottom:10px;">Our Services</span>
+            <h2 style="font-family:'Playfair Display',serif;color:#ffffff;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:600;letter-spacing:-.01em;margin-bottom:12px;">🧭 4Real-Estate Compass</h2>
+            <div style="width:40px;height:1px;background:#c9a84c;margin:0 auto 18px;box-shadow:0 0 10px rgba(201,168,76,.5);"></div>
+            <p style="font-family:'DM Sans',sans-serif;font-size:.98rem;font-weight:300;color:rgba(255,255,255,.5);max-width:520px;margin:0 auto;line-height:1.78;">Four cardinal directions. One guiding purpose — to unlock generational potential through every service we offer.</p>
+          </div>
+        </div>
+
+        <!-- COMPASS LAYOUT: 3-col grid with compass centre -->
+        <div class="row align-items-center g-0">
+
+          <!-- LEFT SERVICE BLOCKS -->
+          <div class="col-lg-4 col-12">
+
+            <!-- Block 1: Commercial / Residential -->
+            <div class="compass-service-block reveal" style="margin-bottom:20px;padding:28px 28px 28px 32px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-right:3px solid #c9a84c;text-align:right;transition:background .3s,border-right-color .3s;" onmouseover="this.style.background='rgba(201,168,76,.06)'" onmouseout="this.style.background='rgba(255,255,255,.03)'">
+              <div style="font-size:1.6rem;margin-bottom:10px;">🏠</div>
+              <h5 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:#ffffff;margin-bottom:8px;">Commercial / Residential<br>Sales &amp; Letting</h5>
+              <p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.65;margin:0;">At 4Real-Estate, we don't just sell properties — we unlock possibilities. Rooted in Zimbabwean soil and driven by a legacy mindset, with a hands-on, heart-led approach.</p>
+              <a href="letting-sales.html" style="display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c9a84c;text-decoration:none;margin-top:14px;">Explore <i class="bi-arrow-right" style="font-size:.8rem;"></i></a>
+            </div>
+
+            <!-- Block 2: Market Research -->
+            <div class="compass-service-block reveal" style="padding:28px 28px 28px 32px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-right:3px solid rgba(201,168,76,.3);text-align:right;transition:background .3s;" onmouseover="this.style.background='rgba(201,168,76,.06)'" onmouseout="this.style.background='rgba(255,255,255,.03)'">
+              <div style="font-size:1.6rem;margin-bottom:10px;">📊</div>
+              <h5 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:#ffffff;margin-bottom:8px;">Market Research &amp;<br>Investment Analysis</h5>
+              <p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.65;margin:0;">Insight is our currency. Our division empowers clients with data-driven clarity and legacy-minded strategy — because every great investment begins with understanding.</p>
+              <a href="smart-investing.html" style="display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c9a84c;text-decoration:none;margin-top:14px;">Explore <i class="bi-arrow-right" style="font-size:.8rem;"></i></a>
+            </div>
+
+          </div>
+
+          <!-- CENTRE: COMPASS GRAPHIC -->
+          <div class="col-lg-4 col-12 text-center" style="padding:40px 20px;">
+            <div style="position:relative;display:inline-block;width:260px;height:260px;margin:0 auto;">
+
+              <!-- Outer glow ring -->
+              <div style="position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(201,168,76,.15);animation:compassPulse 3s ease-in-out infinite;"></div>
+              <!-- Mid ring -->
+              <div style="position:absolute;inset:0;border-radius:50%;border:1px solid rgba(201,168,76,.25);"></div>
+              <!-- Inner ring -->
+              <div style="position:absolute;inset:20px;border-radius:50%;border:1px solid rgba(201,168,76,.12);"></div>
+
+              <!-- SVG Compass -->
+              <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg"
+                style="width:260px;height:260px;animation:compassSpin 30s linear infinite;filter:drop-shadow(0 0 18px rgba(201,168,76,0.35));">
+
+                <!-- Compass face -->
+                <circle cx="130" cy="130" r="118" fill="rgba(10,14,26,0.9)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+                <circle cx="130" cy="130" r="98"  fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="0.8"/>
+
+                <!-- Degree marks -->
+                <g stroke="rgba(201,168,76,0.3)" stroke-width="0.8">
+                  <line x1="130" y1="18" x2="130" y2="30"/>
+                  <line x1="130" y1="230" x2="130" y2="242"/>
+                  <line x1="18" y1="130" x2="30" y2="130"/>
+                  <line x1="230" y1="130" x2="242" y2="130"/>
+                  <!-- 45-degree ticks -->
+                  <line x1="193" y1="37" x2="185" y2="45" stroke-width="0.5"/>
+                  <line x1="67" y1="37" x2="75" y2="45" stroke-width="0.5"/>
+                  <line x1="193" y1="223" x2="185" y2="215" stroke-width="0.5"/>
+                  <line x1="67" y1="223" x2="75" y2="215" stroke-width="0.5"/>
+                </g>
+
+                <!-- Cardinal letters -->
+                <text x="130" y="52" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="700" fill="#c9a84c">N</text>
+                <text x="130" y="220" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="700" fill="#c9a84c">S</text>
+                <text x="52"  y="135" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.6)">W</text>
+                <text x="210" y="135" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.6)">E</text>
+
+                <!-- North needle (gold) -->
+                <polygon points="130,70 124,130 130,140 136,130"
+                  fill="#c9a84c" opacity="0.95"/>
+                <!-- South needle (dim) -->
+                <polygon points="130,190 124,130 130,120 136,130"
+                  fill="rgba(255,255,255,0.2)"/>
+
+                <!-- Centre jewel -->
+                <circle cx="130" cy="130" r="8" fill="#0a0e1a" stroke="#c9a84c" stroke-width="1.5"/>
+                <circle cx="130" cy="130" r="3.5" fill="#c9a84c"/>
+
+              </svg>
+
+              <!-- Brand text below compass -->
+              <div style="margin-top:18px;">
+                <div style="font-family:'Playfair Display',serif;font-size:.82rem;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.5);">4Real-Estate</div>
+                <div style="font-family:'DM Sans',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:rgba(201,168,76,.6);margin-top:2px;">Always Guided</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT SERVICE BLOCKS -->
+          <div class="col-lg-4 col-12">
+
+            <!-- Block 3: Development Strategy -->
+            <div class="compass-service-block reveal" style="margin-bottom:20px;padding:28px 32px 28px 28px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-left:3px solid rgba(201,168,76,.3);text-align:left;transition:background .3s;" onmouseover="this.style.background='rgba(201,168,76,.06)'" onmouseout="this.style.background='rgba(255,255,255,.03)'">
+              <div style="font-size:1.6rem;margin-bottom:10px;">📐</div>
+              <h5 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:#ffffff;margin-bottom:8px;">Development Strategy &amp;<br>Land Use Planning</h5>
+              <p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.65;margin:0;">Whether you're transforming raw land into a residential haven or reimagining commercial corridors, we walk with you from concept to compliance — with clarity, creativity, and care.</p>
+              <a href="smart-investing.html" style="display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c9a84c;text-decoration:none;margin-top:14px;"><i class="bi-arrow-left" style="font-size:.8rem;"></i> Explore</a>
+            </div>
+
+            <!-- Block 4: Student Accommodation -->
+            <div class="compass-service-block reveal" style="padding:28px 32px 28px 28px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-left:3px solid #c9a84c;text-align:left;transition:background .3s;" onmouseover="this.style.background='rgba(201,168,76,.06)'" onmouseout="this.style.background='rgba(255,255,255,.03)'">
+              <div style="font-size:1.6rem;margin-bottom:10px;">🎓</div>
+              <h5 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:#ffffff;margin-bottom:8px;">Student<br>Accommodation</h5>
+              <p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.65;margin:0;">Safe, affordable, well-managed student units near Harare's major universities — built for high occupancy and reliable USD yield for landlords and peace of mind for families.</p>
+              <a href="letting-sales.html" style="display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c9a84c;text-decoration:none;margin-top:14px;"><i class="bi-arrow-left" style="font-size:.8rem;"></i> Explore</a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="row mt-5 reveal">
+          <div class="col-12 text-center">
+            <div style="width:40px;height:1px;background:rgba(201,168,76,.3);margin:0 auto 24px;"></div>
+            <p style="font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:300;color:rgba(255,255,255,.4);margin-bottom:20px;">Want to learn more about how we can serve you?</p>
+            <a href="about-us.html" style="font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:13px 32px;background:#c9a84c;color:#0a0e1a;text-decoration:none;display:inline-flex;align-items:center;gap:8px;" onmouseover="this.style.background='#e8c97a'" onmouseout="this.style.background='#c9a84c'">
+              <i class="bi-people"></i>Meet Our Team
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <style>
+        @keyframes compassSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes compassPulse {
+          0%,100% { opacity:.4; transform:scale(1); }
+          50%      { opacity:.9; transform:scale(1.03); }
+        }
+        @media (max-width:991px) {
+          .compass-service-block { text-align:left !important; border-left:3px solid #c9a84c !important; border-right:none !important; border-right-width:0 !important; }
+        }
+      </style>
+
+    </section>
+
+
+    <!-- ===================== PODCAST ===================== -->
+    <section id="section_4" style="background:#0a0e1a;padding:88px 0;">
+      <div class="container">
+
+        <!-- Header -->
+        <div class="row mb-5 reveal">
+          <div class="col-12 text-center">
+            <span style="display:block;font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:0.35em;text-transform:uppercase;color:#c9a84c;margin-bottom:10px;">Now Playing</span>
+            <h2 style="font-family:'Playfair Display',serif;color:#ffffff;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:600;margin-bottom:12px;">🎤 Real Estate Podcast</h2>
+            <div style="width:40px;height:1px;background:#c9a84c;margin:0 auto 20px;"></div>
+            <p style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:300;color:rgba(255,255,255,0.55);max-width:560px;margin:0 auto;line-height:1.75;">Are you interested in learning more about the Zimbabwe real estate market? Do you want to know the best tips and strategies for investing in real estate?</p>
+          </div>
+        </div>
+
+        <!-- Featured Episode Panel -->
+        <div class="row mb-4 reveal">
+          <div class="col-12">
+            <div style="background:linear-gradient(135deg,#111827 0%,#1a2035 100%);border:1px solid rgba(201,168,76,0.2);overflow:hidden;">
+              <div class="row g-0">
+                <div class="col-lg-4 col-12" style="position:relative;min-height:280px;background:#0a0e1a;">
+                  <img src="images/faq_graphic2.jpg" alt="Podcast Cover" style="width:100%;height:100%;object-fit:cover;opacity:0.65;" onerror="this.style.display='none'">
+                  <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(10,14,26,0),rgba(10,14,26,0.5));"></div>
+                  <div style="position:absolute;top:20px;left:20px;font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#0a0e1a;background:#c9a84c;padding:4px 12px;">FEATURED</div>
+                  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+                    <div style="width:64px;height:64px;border-radius:50%;background:rgba(201,168,76,0.15);border:2px solid #c9a84c;display:flex;align-items:center;justify-content:center;">
+                      <i class="bi-play-fill" style="font-size:1.5rem;color:#c9a84c;margin-left:4px;"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-8 col-12" style="padding:36px 40px;">
+                  <div style="font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#c9a84c;margin-bottom:10px;">Episode 01 &middot; The Maxwell Ronald Real Estate Podcast</div>
+                  <h3 style="font-family:'Playfair Display',serif;color:#ffffff;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:600;line-height:1.3;margin-bottom:14px;">The Maxwell Ronald Real Estate Podcast</h3>
+                  <p style="font-family:'DM Sans',sans-serif;font-size:0.93rem;font-weight:300;color:rgba(255,255,255,0.58);line-height:1.75;margin-bottom:22px;">💬 Are you interested in learning more about the Zimbabwe real estate market? Do you want to know the best tips and strategies for investing in real estate? Do you want to stay updated on the latest trends and innovations in real estate blockchain? If you answered yes to any of these questions, then you are in luck! We have some great news for you: we are launching a new podcast called The Maxwell Ronald Real Estate Podcast!</p>
+                  <!-- Waveform / player bar -->
+                  <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:16px 20px;margin-bottom:20px;">
+                    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                      <div style="width:38px;height:38px;border-radius:50%;background:#c9a84c;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <i class="bi-play-fill" style="color:#0a0e1a;font-size:0.95rem;margin-left:2px;"></i>
+                      </div>
+                      <div style="flex:1;min-width:100px;">
+                        <div style="height:3px;background:rgba(255,255,255,0.1);border-radius:2px;position:relative;">
+                          <div style="height:100%;width:0%;background:#c9a84c;border-radius:2px;"></div>
+                          <div style="position:absolute;top:-4px;left:0;width:11px;height:11px;border-radius:50%;background:#c9a84c;transform:translateX(-50%);"></div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;margin-top:5px;">
+                          <span style="font-family:'DM Sans',sans-serif;font-size:0.68rem;color:rgba(255,255,255,0.35);">0:00</span>
+                          <span style="font-family:'DM Sans',sans-serif;font-size:0.68rem;color:rgba(255,255,255,0.35);">Upload episode to set duration</span>
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:8px;">
+                        <i class="bi-skip-backward" style="color:rgba(255,255,255,0.4);font-size:1rem;cursor:pointer;"></i>
+                        <i class="bi-skip-forward" style="color:rgba(255,255,255,0.4);font-size:1rem;cursor:pointer;"></i>
+                        <i class="bi-volume-up" style="color:rgba(255,255,255,0.4);font-size:1rem;cursor:pointer;"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Platforms -->
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <span style="font-family:'DM Sans',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.3);">Listen on:</span>
+                    <a href="#" style="font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:500;color:rgba(255,255,255,0.55);text-decoration:none;border:1px solid rgba(255,255,255,0.15);padding:4px 14px;">Spotify</a>
+                    <a href="#" style="font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:500;color:rgba(255,255,255,0.55);text-decoration:none;border:1px solid rgba(255,255,255,0.15);padding:4px 14px;">Apple Podcasts</a>
+                    <a href="#" style="font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:500;color:rgba(255,255,255,0.55);text-decoration:none;border:1px solid rgba(255,255,255,0.15);padding:4px 14px;">YouTube</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Episode List -->
+        <div class="row reveal">
+          <div class="col-12">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+              <h4 style="font-family:'Playfair Display',serif;color:#ffffff;font-size:1.25rem;font-weight:600;margin:0;">All Episodes</h4>
+              <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.3);">3 Episodes Available</span>
+            </div>
+
+            <!-- Ep 1 -->
+            <div style="background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);padding:20px 24px;margin-bottom:8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+              <div style="width:42px;height:42px;border-radius:50%;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi-play-fill" style="color:#c9a84c;font-size:0.88rem;margin-left:2px;"></i></div>
+              <div style="flex:1;min-width:160px;">
+                <div style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#c9a84c;margin-bottom:3px;">Episode 01</div>
+                <div style="font-family:'Playfair Display',serif;font-size:0.98rem;font-weight:600;color:#ffffff;margin-bottom:3px;">The Maxwell Ronald Real Estate Podcast</div>
+                <div style="font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:300;color:rgba(255,255,255,0.42);">Are you interested in learning more about the Zimbabwe real estate market? Do you want to know the best tips and strategies for investing in real estate?</div>
+              </div>
+              <span style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border:1px solid rgba(201,168,76,0.35);color:#c9a84c;flex-shrink:0;">New</span>
+            </div>
+
+            <!-- Ep 2 -->
+            <div style="background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);padding:20px 24px;margin-bottom:8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+              <div style="width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi-play-fill" style="color:rgba(255,255,255,0.35);font-size:0.88rem;margin-left:2px;"></i></div>
+              <div style="flex:1;min-width:160px;">
+                <div style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#c9a84c;margin-bottom:3px;">Episode 02</div>
+                <div style="font-family:'Playfair Display',serif;font-size:0.98rem;font-weight:600;color:#ffffff;margin-bottom:3px;">Zimbabwe Market Trends</div>
+                <div style="font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:300;color:rgba(255,255,255,0.42);">📈 Maxwell will analyze the current and future state of the Zimbabwe real estate market, including the supply and demand, the prices, the opportunities, and the challenges.</div>
+              </div>
+              <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;color:rgba(255,255,255,0.28);flex-shrink:0;">Coming Soon</span>
+            </div>
+
+            <!-- Ep 3 -->
+            <div style="background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);padding:20px 24px;margin-bottom:8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+              <div style="width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi-play-fill" style="color:rgba(255,255,255,0.35);font-size:0.88rem;margin-left:2px;"></i></div>
+              <div style="flex:1;min-width:160px;">
+                <div style="font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#c9a84c;margin-bottom:3px;">Episode 03</div>
+                <div style="font-family:'Playfair Display',serif;font-size:0.98rem;font-weight:600;color:#ffffff;margin-bottom:3px;">Real Estate Investment Tips</div>
+                <div style="font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:300;color:rgba(255,255,255,0.42);">🏠 Maxwell will share his proven tips and tricks for successful real estate investing, such as how to find and evaluate properties, how to negotiate and close deals, how to manage and maintain properties, how to generate passive income, and how to avoid common pitfalls and risks.</div>
+              </div>
+              <span style="font-family:'DM Sans',sans-serif;font-size:0.7rem;color:rgba(255,255,255,0.28);flex-shrink:0;">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subscribe strip -->
+        <div class="row mt-5 reveal">
+          <div class="col-12">
+            <div style="border-top:1px solid rgba(201,168,76,0.15);padding-top:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:#ffffff;margin-bottom:3px;">Never miss an episode</div>
+                <div style="font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:300;color:rgba(255,255,255,0.4);">Subscribe to The Maxwell Ronald Real Estate Podcast on your favourite platform.</div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="#" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:11px 24px;background:#c9a84c;color:#0a0e1a;text-decoration:none;">Subscribe Now</a>
+                <a href="#" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:11px 24px;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.65);text-decoration:none;">All Episodes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact-section section-padding section-bg" id="section_5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-12 text-center reveal">
+            <h2 class="mb-5">📬 Get in touch</h2>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-12 mb-4 mb-md-0 ms-auto reveal">
+            <h4 class="mb-3">🏢 Head office</h4>
+            <p>27 Downie Avenue, Belgravia, Harare, Zimbabwe</p>
+            <hr>
+            <p class="d-flex align-items-center mb-1">
+              <span class="me-2">📞 Phone</span>
+              <a href="tel:+263772818396" class="site-footer-link">+263 772 818 396</a>
+            </p>
+            <p class="d-flex align-items-center">
+              <span class="me-2">Email</span>
+              <a href="mailto:info@4real-estate.co.zw" class="site-footer-link">info@4real-estate.co.zw</a>
+            </p>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-12 mx-auto reveal">
+            <h4 class="mb-3">💬 Ask The Property Experts</h4>
+            <p>Got Questions? We've got the answers!</p>
+            <hr>
+            <p class="d-flex align-items-center">
+              <span class="me-2">📩 Email</span>
+              <a href="mailto:info@4real-estate.co.zw" class="site-footer-link">info@4real-estate.co.zw</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ===================== FOOTER ===================== -->
+  <!-- ===================== FOOTER ===================== -->
+  <footer style="background:var(--midnight, #0a0e1a);padding:0;position:relative;overflow:hidden;">
+
+    <!-- Top gold accent line -->
+    <div style="height:1px;background:linear-gradient(to right,transparent,#c9a84c 30%,#e8c97a 50%,#c9a84c 70%,transparent);"></div>
+
+    <!-- Subtle radial glow -->
+    <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(201,168,76,.06) 0%,transparent 70%);pointer-events:none;"></div>
+
+    <!-- Main footer body -->
+    <div style="padding:60px 0 0;position:relative;z-index:2;">
+      <div class="container">
+        <div class="row g-4">
+
+          <!-- Brand column -->
+          <div class="col-lg-4 col-12 mb-2">
+            <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;margin-bottom:14px;">
+              <i class="bi-house-door-fill" style="color:#c9a84c;font-size:1.6rem;"></i>
+              <span style="font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:#ffffff;letter-spacing:.02em;">4Real-Estate</span>
+            </a>
+            <p style="font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:20px;">Unlocking Generational Potential</p>
+            <p style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.75;max-width:280px;margin-bottom:24px;">Building wealth through investment property — one family, one portfolio, one generation at a time.</p>
+
+            <!-- Social icons -->
+            <div style="display:flex;gap:10px;align-items:center;">
+              <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"
+                style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s,border-color .25s;"
+                onmouseover="this.style.background='rgba(201,168,76,.2)';this.style.borderColor='#c9a84c';"
+                onmouseout="this.style.background='rgba(255,255,255,.07)';this.style.borderColor='rgba(255,255,255,.12)';">
+                <i class="bi-facebook" style="color:rgba(255,255,255,.7);font-size:.9rem;"></i>
+              </a>
+              <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"
+                style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s,border-color .25s;"
+                onmouseover="this.style.background='rgba(201,168,76,.2)';this.style.borderColor='#c9a84c';"
+                onmouseout="this.style.background='rgba(255,255,255,.07)';this.style.borderColor='rgba(255,255,255,.12)';">
+                <i class="bi-instagram" style="color:rgba(255,255,255,.7);font-size:.9rem;"></i>
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn"
+                style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s,border-color .25s;"
+                onmouseover="this.style.background='rgba(201,168,76,.2)';this.style.borderColor='#c9a84c';"
+                onmouseout="this.style.background='rgba(255,255,255,.07)';this.style.borderColor='rgba(255,255,255,.12)';">
+                <i class="bi-linkedin" style="color:rgba(255,255,255,.7);font-size:.9rem;"></i>
+              </a>
+              <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"
+                style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s,border-color .25s;"
+                onmouseover="this.style.background='rgba(201,168,76,.2)';this.style.borderColor='#c9a84c';"
+                onmouseout="this.style.background='rgba(255,255,255,.07)';this.style.borderColor='rgba(255,255,255,.12)';">
+                <i class="bi-youtube" style="color:rgba(255,255,255,.7);font-size:.9rem;"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Resources column -->
+          <div class="col-lg-2 col-md-4 col-6">
+            <h6 style="font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#c9a84c;margin-bottom:18px;">Navigate</h6>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
+              <li><a href="#section_1" class="click-scroll" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Home</a></li>
+              <li><a href="#section_2" class="click-scroll" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Real Estate Riches</a></li>
+              <li><a href="#section_3" class="click-scroll" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Compass</a></li>
+              <li><a href="#section_4" class="click-scroll" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Podcast</a></li>
+              <li><a href="#section_5" class="click-scroll" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Contact</a></li>
+              <li><a href="about-us.html" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">About Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Property column -->
+          <div class="col-lg-2 col-md-4 col-6">
+            <h6 style="font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#c9a84c;margin-bottom:18px;">Property</h6>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
+              <li><a href="letting-sales.html" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Letting &amp; Sales</a></li>
+              <li><a href="smart-investing.html" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Smart Investing</a></li>
+              <li><a href="diaspora-investment-guide.html" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Diaspora Guide</a></li>
+              <li><a href="offshore-opportunities.html" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Offshore</a></li>
+              <li><a href="youth-empowerment.html" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Youth Hub</a></li>
+              <li><a href="real-estate-quizzes.html" style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Quizzes</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact + Language column -->
+          <div class="col-lg-4 col-md-4 col-12">
+            <h6 style="font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#c9a84c;margin-bottom:18px;">Get in Touch</h6>
+
+            <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
+              <a href="tel:+263772818396" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+                <div style="width:32px;height:32px;background:rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <i class="bi-telephone" style="color:#c9a84c;font-size:.85rem;"></i>
+                </div>
+                <span style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.55);transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.55)'">+263 772 818 396</span>
+              </a>
+              <a href="mailto:info@4real-estate.co.zw" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+                <div style="width:32px;height:32px;background:rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <i class="bi-envelope" style="color:#c9a84c;font-size:.85rem;"></i>
+                </div>
+                <span style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.55);transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='rgba(255,255,255,.55)'">info@4real-estate.co.zw</span>
+              </a>
+              <div style="display:flex;align-items:flex-start;gap:10px;">
+                <div style="width:32px;height:32px;background:rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                  <i class="bi-geo-alt" style="color:#c9a84c;font-size:.85rem;"></i>
+                </div>
+                <span style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:rgba(255,255,255,.4);line-height:1.65;">27 Downie Avenue<br>Belgravia, Harare, Zimbabwe</span>
+              </div>
+            </div>
+
+            <!-- Language selector -->
+            <div class="dropdown">
+              <button class="btn btn-secondary btn-sm dropdown-toggle"
+                style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);font-family:'DM Sans',sans-serif;font-size:.75rem;border-radius:0;color:rgba(255,255,255,.6);letter-spacing:.05em;"
+                type="button" data-bs-toggle="dropdown">
+                🌐 English
+              </button>
+              <ul class="dropdown-menu" style="background:#111827;border:1px solid rgba(201,168,76,.2);border-radius:0;">
+                <li><button class="dropdown-item" type="button" style="font-family:'DM Sans',sans-serif;font-size:.82rem;color:rgba(255,255,255,.7);">Shona</button></li>
+                <li><button class="dropdown-item" type="button" style="font-family:'DM Sans',sans-serif;font-size:.82rem;color:rgba(255,255,255,.7);">Ndebele</button></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider with gold gradient -->
+    <div style="margin-top:48px;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.25) 30%,rgba(201,168,76,.25) 70%,transparent);"></div>
+
+    <!-- Copyright bar -->
+    <div style="padding:18px 0;background:rgba(0,0,0,.25);">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <p style="font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:300;color:rgba(255,255,255,.28);margin:0;">
+            Copyright &copy; 2026 <span style="color:rgba(255,255,255,.45);">4Real-Estate (Pvt) Ltd</span>. All rights reserved.
+          </p>
+          <p style="font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:300;color:rgba(255,255,255,.28);margin:0;">
+            Design: <a href="https://4sightbranding.co.zw" target="_blank" rel="nofollow" style="color:#c9a84c;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#e8c97a'" onmouseout="this.style.color='#c9a84c'">4Sight Branding</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT FILES -->
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/jquery.sticky.js"></script>
+  <script src="js/click-scroll.js"></script>
+  <script src="js/custom.js"></script>
+
+  <script>
+    // ── SPLASH SCREEN ──
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        document.getElementById('splash').classList.add('hide');
+      }, 2500);
+    });
+
+    // ── BACK TO TOP ──
+    var backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', function () {
+      backBtn.classList.toggle('show', window.scrollY > 400);
+    });
+    backBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ── SCROLL REVEAL ──
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      observer.observe(el);
+    });
+  </script>
+
+  <script src="4re-animations.js"></script>
+</body>
+</html>

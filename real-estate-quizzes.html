@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4Real-Estate Real Estate Literacy Quizzes — test your knowledge and build your investment IQ.">
+  <title>Real Estate Literacy Quizzes | 4Real-Estate (Pvt) Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/templatemo-topic-listing.css" rel="stylesheet">
+  <link rel="stylesheet" href="4re-animations.css">
+  <link rel="stylesheet" href="4re-mobile.css">
+
+  <style>
+    :root {
+      --midnight:#0a0e1a; --navy:#111827; --gold:#c9a84c; --gold-lt:#e8c97a;
+      --cream:#f8f5ef; --mist:#e5e0d8; --slate:#4b5563; --white:#ffffff;
+      --font-h:'Playfair Display',Georgia,serif; --font-b:'DM Sans',system-ui,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{font-family:var(--font-b);background:var(--white);margin:0;color:var(--slate);}
+    h1,h2,h3,h4,h5{font-family:var(--font-h);color:var(--midnight);line-height:1.2;}
+    p{font-family:var(--font-b);font-weight:300;line-height:1.75;color:var(--slate);}
+
+    /* NAV */
+    .navbar{background:var(--midnight)!important;padding:16px 0;border-bottom:1px solid rgba(201,168,76,0.15);}
+    .navbar-brand{display:flex!important;align-items:center;gap:8px;text-decoration:none;}
+    .navbar-brand i{color:var(--gold)!important;font-size:1.5rem;}
+    .navbar-brand span{font-family:var(--font-h)!important;font-size:1.75rem!important;font-weight:700!important;color:#fff!important;letter-spacing:0.03em;}
+    .nav-link{font-family:var(--font-b);font-size:.8rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)!important;padding:6px 14px!important;transition:color .2s;}
+    .nav-link:hover,.nav-link.active{color:var(--gold)!important;}
+    .dropdown-menu{background:var(--midnight);border:1px solid rgba(201,168,76,.2);border-radius:0;}
+    .dropdown-item{font-family:var(--font-b);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)!important;padding:10px 20px;}
+    .dropdown-item:hover{background:rgba(201,168,76,.1);color:var(--gold)!important;}
+    .navbar-toggler{border-color:rgba(201,168,76,.4);} .navbar-toggler-icon{filter:invert(1);}
+
+    /* BACK TO TOP */
+    #back-to-top{position:fixed;bottom:24px;right:24px;z-index:997;width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--midnight);display:flex;align-items:center;justify-content:center;font-size:1.1rem;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .4s,transform .3s;}
+    #back-to-top.show{opacity:1;pointer-events:auto;} #back-to-top:hover{transform:translateY(-3px);color:var(--midnight);}
+
+    /* HERO */
+    .quiz-hero{background:var(--midnight);padding:88px 0 72px;position:relative;overflow:hidden;}
+    .quiz-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:64px 64px;animation:gridDrift 24s linear infinite;}
+    @keyframes gridDrift{to{transform:translateY(64px)}}
+    .quiz-hero .container{position:relative;z-index:2;}
+
+    /* EYEBROW / RULE helpers */
+    .eyebrow{display:block;font-family:var(--font-b);font-size:.7rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+    .gold-rule{width:40px;height:1px;background:var(--gold);margin:16px 0 24px;}
+    .gold-rule-c{width:40px;height:1px;background:var(--gold);margin:16px auto 24px;}
+
+    /* SCORE BADGE strip */
+    .score-strip{background:var(--cream);border-bottom:1px solid var(--mist);padding:20px 0;}
+    .score-chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-b);font-size:.78rem;font-weight:500;color:var(--midnight);background:var(--white);border:1px solid var(--mist);padding:8px 18px;margin:4px;}
+    .score-chip i{color:var(--gold);}
+
+    /* QUIZ CARD */
+    .quiz-section{padding:80px 0;background:var(--white);}
+    .quiz-card{border:1px solid var(--mist);background:var(--white);margin-bottom:40px;transition:box-shadow .3s;}
+    .quiz-card:hover{box-shadow:0 12px 40px rgba(10,14,26,.08);}
+    .quiz-card-header{background:var(--midnight);padding:24px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+    .quiz-card-number{font-family:var(--font-h);font-size:1.8rem;font-weight:700;color:var(--gold);opacity:.5;line-height:1;}
+    .quiz-card-title{font-family:var(--font-h);font-size:1.1rem;font-weight:600;color:#fff;line-height:1.25;flex:1;padding:0 16px;}
+    .quiz-card-badge{font-family:var(--font-b);font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:5px 14px;border:1px solid rgba(201,168,76,.4);color:var(--gold);white-space:nowrap;}
+    .quiz-card-body{padding:32px;}
+
+    /* QUESTION */
+    .question-block{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--mist);}
+    .question-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+    .question-text{font-family:var(--font-h);font-size:1rem;font-weight:600;color:var(--midnight);margin-bottom:16px;line-height:1.4;}
+    .question-num{font-family:var(--font-b);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+
+    /* OPTIONS */
+    .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    @media(max-width:576px){.options-grid{grid-template-columns:1fr;}}
+    .option-btn{font-family:var(--font-b);font-size:.88rem;font-weight:400;color:var(--midnight);background:var(--cream);border:1px solid var(--mist);padding:11px 16px;text-align:left;cursor:pointer;transition:all .2s;border-radius:0;width:100%;display:flex;align-items:center;gap:10px;}
+    .option-btn:hover{background:rgba(201,168,76,.1);border-color:var(--gold);}
+    .option-btn.selected{background:var(--midnight);color:#fff;border-color:var(--midnight);}
+    .option-btn.correct{background:#d1fae5;border-color:#10b981;color:#065f46;}
+    .option-btn.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+    .option-letter{font-family:var(--font-b);font-size:.72rem;font-weight:700;width:24px;height:24px;border-radius:50%;background:rgba(201,168,76,.15);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .option-btn.selected .option-letter{background:rgba(255,255,255,.15);color:#fff;}
+    .option-btn.correct .option-letter{background:#10b981;color:#fff;}
+    .option-btn.wrong .option-letter{background:#ef4444;color:#fff;}
+
+    /* FEEDBACK */
+    .feedback-msg{font-family:var(--font-b);font-size:.85rem;font-weight:400;padding:10px 16px;margin-top:12px;display:none;}
+    .feedback-msg.correct-fb{background:#d1fae5;color:#065f46;border-left:3px solid #10b981;}
+    .feedback-msg.wrong-fb{background:#fee2e2;color:#991b1b;border-left:3px solid #ef4444;}
+    .feedback-msg.show{display:block;}
+
+    /* SUBMIT / RESULT */
+    .quiz-footer{background:var(--cream);padding:20px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--mist);}
+    .btn-submit{font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:12px 28px;background:var(--midnight);color:#fff;border:none;cursor:pointer;transition:background .25s;}
+    .btn-submit:hover{background:var(--gold);color:var(--midnight);}
+    .btn-reset{font-family:var(--font-b);font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:12px 24px;background:transparent;color:var(--slate);border:1px solid var(--mist);cursor:pointer;transition:all .2s;}
+    .btn-reset:hover{border-color:var(--midnight);color:var(--midnight);}
+    .quiz-score-display{font-family:var(--font-h);font-size:1rem;font-weight:600;color:var(--midnight);display:none;}
+    .quiz-score-display.show{display:block;}
+    .quiz-score-display span{color:var(--gold);}
+
+    /* PROGRESS BAR */
+    .quiz-progress{height:3px;background:var(--mist);}
+    .quiz-progress-fill{height:100%;background:var(--gold);width:0%;transition:width .5s ease;}
+
+    /* CTA BANNER */
+    .quiz-cta{background:var(--midnight);padding:72px 0;text-align:center;border-top:1px solid rgba(201,168,76,.15);}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+
+    /* FOOTER */
+    .site-footer-q{background:var(--midnight);padding:56px 0 28px;border-top:1px solid rgba(201,168,76,.15);}
+    .f-brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-h);font-size:1.5rem;font-weight:700;color:#fff;text-decoration:none;margin-bottom:10px;}
+    .f-brand i{color:var(--gold);}
+    .f-tag{font-family:var(--font-b);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+    .f-col-title{font-family:var(--font-b);font-size:.68rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+    .f-links{list-style:none;padding:0;margin:0;}
+    .f-links li{margin-bottom:8px;}
+    .f-links a{font-family:var(--font-b);font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;}
+    .f-links a:hover{color:var(--gold);}
+    .f-rule{border:none;border-top:1px solid rgba(255,255,255,.07);margin:36px 0 20px;}
+    .f-copy{font-family:var(--font-b);font-size:.72rem;color:rgba(255,255,255,.28);}
+    .f-copy a{color:var(--gold);text-decoration:none;}
+  </style>
+</head>
+<body id="top">
+
+  <a id="back-to-top" href="#top" aria-label="Back to top"><i class="bi-arrow-up"></i></a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi-house-door-fill"></i><span>4Real-Estate</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navQ">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navQ">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#section_2">Real Estate Riches</a></li>
+          <li class="nav-item"><a class="nav-link active" href="real-estate-quizzes.html">Quizzes</a></li>
+          <li class="nav-item"><a class="nav-link" href="youth-empowerment.html">Youth</a></li>
+          <li class="nav-item"><a class="nav-link" href="about-us.html">About Us</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Property</a>
+          <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="letting-sales.html">Letting &amp; Sales</a></li>
+          
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="quiz-hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8 col-12">
+          <div style="font-family:var(--font-b);font-size:.72rem;color:rgba(255,255,255,.35);margin-bottom:22px;">
+            <a href="index.html" style="color:rgba(255,255,255,.35);text-decoration:none;">Home</a>
+            <span style="margin:0 8px;">/</span>
+            Real Estate Literacy Quizzes
+          </div>
+          <span class="eyebrow">Test Your Knowledge</span>
+          <h1 style="font-family:var(--font-h);color:#fff;font-size:clamp(2rem,5vw,3.4rem);font-weight:600;letter-spacing:-.01em;margin-bottom:18px;">🧾 Real Estate<br><em style="font-style:italic;color:var(--gold-lt);">Literacy Quizzes</em></h1>
+          <div class="gold-rule"></div>
+          <p style="font-family:var(--font-b);font-size:1rem;font-weight:300;color:rgba(255,255,255,.6);max-width:520px;line-height:1.8;">Test your understanding of real estate fundamentals, land ownership, due diligence, and investment strategy. Every great investor starts with knowledge.</p>
+        </div>
+        <div class="col-lg-3 col-12 ms-lg-auto mt-4 mt-lg-0">
+          <div style="border-left:1px solid rgba(201,168,76,.2);padding-left:28px;">
+            <div style="margin-bottom:24px;">
+              <span style="font-family:var(--font-h);font-size:2.4rem;font-weight:700;color:var(--gold);display:block;line-height:1;">3</span>
+              <span style="font-family:var(--font-b);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);">Quizzes Available</span>
+            </div>
+            <div style="margin-bottom:24px;">
+              <span style="font-family:var(--font-h);font-size:2.4rem;font-weight:700;color:var(--gold);display:block;line-height:1;">15</span>
+              <span style="font-family:var(--font-b);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);">Total Questions</span>
+            </div>
+            <div>
+              <span style="font-family:var(--font-h);font-size:2.4rem;font-weight:700;color:var(--gold);display:block;line-height:1;">Free</span>
+              <span style="font-family:var(--font-b);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);">Always</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCORE BADGES -->
+  <div class="score-strip">
+    <div class="container">
+      <div class="text-center">
+        <span style="font-family:var(--font-b);font-size:.72rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--slate);margin-right:12px;">Earn badges:</span>
+        <span class="score-chip"><i class="bi-star-fill"></i> Beginner Investor</span>
+        <span class="score-chip"><i class="bi-award-fill"></i> Property Scholar</span>
+        <span class="score-chip"><i class="bi-trophy-fill"></i> Real Estate Master</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZZES -->
+  <section class="quiz-section">
+    <div class="container">
+
+      <!-- ── QUIZ 1: FOUNDATIONS ── -->
+      <div class="quiz-card reveal" id="quiz1">
+        <div class="quiz-card-header">
+          <div class="quiz-card-number">01</div>
+          <div class="quiz-card-title">🏠 Foundations of Real Estate</div>
+          <div class="quiz-card-badge">5 Questions · Beginner</div>
+        </div>
+        <div class="quiz-progress"><div class="quiz-progress-fill" id="q1-progress"></div></div>
+        <div class="quiz-card-body">
+
+          <p style="font-size:.92rem;margin-bottom:28px;color:var(--slate);">Purpose: Test basic understanding of what real estate is and why it matters. A strong foundation is the bedrock of every great investment.</p>
+
+          <!-- Q1 -->
+          <div class="question-block">
+            <div class="question-num">Question 1 of 5</div>
+            <div class="question-text">What does the term "real estate" refer to?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q1','q1a','A','B')"><span class="option-letter">A</span>Stocks and shares on an exchange</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1a','B','B')"><span class="option-letter">B</span>Land and anything permanently attached to it</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1a','C','B')"><span class="option-letter">C</span>A type of bank savings account</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1a','D','B')"><span class="option-letter">D</span>Government bonds and treasury bills</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q1a-fb-c">✅ Correct! Real estate includes land and all permanent structures attached to it — buildings, homes, commercial spaces, and natural resources.</div>
+            <div class="feedback-msg wrong-fb" id="q1a-fb-w">❌ Not quite. Real estate refers to land and anything permanently attached to it, such as buildings and structures.</div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="question-block">
+            <div class="question-num">Question 2 of 5</div>
+            <div class="question-text">Which of the following is a key reason real estate is considered a good long-term investment?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q1','q1b','A','C')"><span class="option-letter">A</span>It can be traded instantly on the stock market</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1b','B','C')"><span class="option-letter">B</span>It always loses value over time</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1b','C','C')"><span class="option-letter">C</span>It tends to appreciate in value and generate rental income</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1b','D','C')"><span class="option-letter">D</span>It requires no maintenance or management</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q1b-fb-c">✅ Correct! Property tends to appreciate over time and generates passive rental income — two powerful wealth-building forces.</div>
+            <div class="feedback-msg wrong-fb" id="q1b-fb-w">❌ Not quite. Real estate is valued for its long-term appreciation and ability to generate rental income.</div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="question-block">
+            <div class="question-num">Question 3 of 5</div>
+            <div class="question-text">What does "rental yield" mean in real estate?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q1','q1c','A','B')"><span class="option-letter">A</span>The cost of building a new property</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1c','B','B')"><span class="option-letter">B</span>Annual rental income as a percentage of property value</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1c','C','B')"><span class="option-letter">C</span>The number of tenants in a property</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1c','D','B')"><span class="option-letter">D</span>The tax paid on property purchases</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q1c-fb-c">✅ Correct! Rental yield = (Annual rent ÷ Property value) × 100. In Zimbabwe, good residential yields are 6–8% USD.</div>
+            <div class="feedback-msg wrong-fb" id="q1c-fb-w">❌ Rental yield is the annual rental income expressed as a percentage of the property's purchase price or value.</div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="question-block">
+            <div class="question-num">Question 4 of 5</div>
+            <div class="question-text">In Zimbabwe, which city has the most active premium real estate market?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q1','q1d','A','A')"><span class="option-letter">A</span>Harare</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1d','B','A')"><span class="option-letter">B</span>Victoria Falls</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1d','C','A')"><span class="option-letter">C</span>Mutare</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1d','D','A')"><span class="option-letter">D</span>Gweru</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q1d-fb-c">✅ Correct! Harare — particularly suburbs like Borrowdale, Emerald Hill, and Belgravia — drives Zimbabwe's premium property market.</div>
+            <div class="feedback-msg wrong-fb" id="q1d-fb-w">❌ Harare is Zimbabwe's economic and real estate capital, especially in northern suburbs like Borrowdale and Emerald Hill.</div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="question-block">
+            <div class="question-num">Question 5 of 5</div>
+            <div class="question-text">What is the difference between residential and commercial real estate?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q1','q1e','A','D')"><span class="option-letter">A</span>There is no difference — all property is the same</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1e','B','D')"><span class="option-letter">B</span>Commercial is always cheaper than residential</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1e','C','D')"><span class="option-letter">C</span>Residential can only be owned by the government</button>
+              <button class="option-btn" onclick="selectOption(this,'q1','q1e','D','D')"><span class="option-letter">D</span>Residential is for living; commercial is for business use</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q1e-fb-c">✅ Correct! Residential properties are homes and flats; commercial includes offices, warehouses, and retail spaces.</div>
+            <div class="feedback-msg wrong-fb" id="q1e-fb-w">❌ Residential property is designed for people to live in; commercial property is used for business activities.</div>
+          </div>
+
+        </div>
+        <div class="quiz-footer">
+          <div class="quiz-score-display" id="q1-score">Your score: <span id="q1-score-val"></span> / 5</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-reset" onclick="resetQuiz('q1',5)">Reset Quiz</button>
+            <button class="btn-submit" onclick="submitQuiz('q1',5,['q1a','q1b','q1c','q1d','q1e'],['B','C','B','A','D'])">Submit Answers</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ── QUIZ 2: LAND OWNERSHIP ── -->
+      <div class="quiz-card reveal" id="quiz2">
+        <div class="quiz-card-header">
+          <div class="quiz-card-number">02</div>
+          <div class="quiz-card-title">📜 Land Ownership &amp; Title Deeds</div>
+          <div class="quiz-card-badge">5 Questions · Intermediate</div>
+        </div>
+        <div class="quiz-progress"><div class="quiz-progress-fill" id="q2-progress"></div></div>
+        <div class="quiz-card-body">
+
+          <p style="font-size:.92rem;margin-bottom:28px;color:var(--slate);">Purpose: Teach the importance of legal ownership and documentation. Knowing your title deed is knowing your rights.</p>
+
+          <!-- Q1 -->
+          <div class="question-block">
+            <div class="question-num">Question 1 of 5</div>
+            <div class="question-text">What is a title deed?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q2','q2a','A','C')"><span class="option-letter">A</span>A rental agreement between landlord and tenant</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2a','B','C')"><span class="option-letter">B</span>A bank statement showing mortgage payments</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2a','C','C')"><span class="option-letter">C</span>A legal document proving ownership of property</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2a','D','C')"><span class="option-letter">D</span>A building plan approved by council</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q2a-fb-c">✅ Correct! A title deed is the legal document that proves you own a property. Always verify it before purchasing.</div>
+            <div class="feedback-msg wrong-fb" id="q2a-fb-w">❌ A title deed is the official legal document that proves ownership of land or property.</div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="question-block">
+            <div class="question-num">Question 2 of 5</div>
+            <div class="question-text">Before purchasing a property in Zimbabwe, what is a critical step regarding the title deed?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q2','q2b','A','B')"><span class="option-letter">A</span>Ignore it and trust the seller's word</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2b','B','B')"><span class="option-letter">B</span>Verify it through the Deeds Registry Office</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2b','C','B')"><span class="option-letter">C</span>Only check if the property has a swimming pool</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2b','D','B')"><span class="option-letter">D</span>Purchase without any verification</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q2b-fb-c">✅ Correct! Zimbabwe's Deeds Registry Office holds official records of all registered property. Always verify before transacting.</div>
+            <div class="feedback-msg wrong-fb" id="q2b-fb-w">❌ Always verify ownership through Zimbabwe's Deeds Registry Office before committing to a purchase.</div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="question-block">
+            <div class="question-num">Question 3 of 5</div>
+            <div class="question-text">What does it mean if a property has an "encumbrance" on its title?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q2','q2c','A','A')"><span class="option-letter">A</span>There is a claim, mortgage, or lien against the property</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2c','B','A')"><span class="option-letter">B</span>The property has been recently renovated</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2c','C','A')"><span class="option-letter">C</span>The property is certified free of defects</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2c','D','A')"><span class="option-letter">D</span>The property is listed for sale at a premium price</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q2c-fb-c">✅ Correct! An encumbrance is a legal claim against a property — such as a mortgage, lien, or right of way — that can affect transfer.</div>
+            <div class="feedback-msg wrong-fb" id="q2c-fb-w">❌ An encumbrance is a legal claim, charge, or liability attached to a property that can restrict its transfer.</div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="question-block">
+            <div class="question-num">Question 4 of 5</div>
+            <div class="question-text">What professional manages the legal transfer of property ownership in Zimbabwe?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q2','q2d','A','C')"><span class="option-letter">A</span>A real estate agent</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2d','B','C')"><span class="option-letter">B</span>A quantity surveyor</span></button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2d','C','C')"><span class="option-letter">C</span>A conveyancer (transfer attorney)</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2d','D','C')"><span class="option-letter">D</span>An estate valuer</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q2d-fb-c">✅ Correct! A conveyancer is the specialist attorney responsible for managing the legal transfer of property ownership.</div>
+            <div class="feedback-msg wrong-fb" id="q2d-fb-w">❌ A conveyancer (transfer attorney) handles the legal process of transferring property ownership in Zimbabwe.</div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="question-block">
+            <div class="question-num">Question 5 of 5</div>
+            <div class="question-text">What does "clear title" mean when purchasing property?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q2','q2e','A','D')"><span class="option-letter">A</span>The property was recently painted</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2e','B','D')"><span class="option-letter">B</span>The property has no windows or walls</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2e','C','D')"><span class="option-letter">C</span>The property is still under construction</button>
+              <button class="option-btn" onclick="selectOption(this,'q2','q2e','D','D')"><span class="option-letter">D</span>The property has no legal disputes, liens, or encumbrances</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q2e-fb-c">✅ Correct! A clear title means no outstanding claims, mortgages, or legal disputes — it is yours to own freely.</div>
+            <div class="feedback-msg wrong-fb" id="q2e-fb-w">❌ Clear title means the property is free from any legal claims, mortgages, disputes, or encumbrances.</div>
+          </div>
+
+        </div>
+        <div class="quiz-footer">
+          <div class="quiz-score-display" id="q2-score">Your score: <span id="q2-score-val"></span> / 5</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-reset" onclick="resetQuiz('q2',5)">Reset Quiz</button>
+            <button class="btn-submit" onclick="submitQuiz('q2',5,['q2a','q2b','q2c','q2d','q2e'],['C','B','A','C','D'])">Submit Answers</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ── QUIZ 3: DUE DILIGENCE ── -->
+      <div class="quiz-card reveal" id="quiz3">
+        <div class="quiz-card-header">
+          <div class="quiz-card-number">03</div>
+          <div class="quiz-card-title">🧾 Due Diligence &amp; Trusted Partners</div>
+          <div class="quiz-card-badge">5 Questions · Advanced</div>
+        </div>
+        <div class="quiz-progress"><div class="quiz-progress-fill" id="q3-progress"></div></div>
+        <div class="quiz-card-body">
+
+          <p style="font-size:.92rem;margin-bottom:28px;color:var(--slate);">Purpose: Reinforce safe investing practices. Great returns start with rigorous research and the right partners.</p>
+
+          <!-- Q1 -->
+          <div class="question-block">
+            <div class="question-num">Question 1 of 5</div>
+            <div class="question-text">What is "due diligence" in real estate?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q3','q3a','A','B')"><span class="option-letter">A</span>Choosing the most expensive property available</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3a','B','B')"><span class="option-letter">B</span>Thorough investigation of a property before committing to purchase</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3a','C','B')"><span class="option-letter">C</span>Signing a lease agreement quickly</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3a','D','B')"><span class="option-letter">D</span>Paying a deposit without any checks</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q3a-fb-c">✅ Correct! Due diligence means investigating every aspect of a property — legal, structural, financial — before committing.</div>
+            <div class="feedback-msg wrong-fb" id="q3a-fb-w">❌ Due diligence is the process of thoroughly researching and verifying a property before you commit to purchasing it.</div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="question-block">
+            <div class="question-num">Question 2 of 5</div>
+            <div class="question-text">Why is a property valuation important before buying?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q3','q3b','A','C')"><span class="option-letter">A</span>To choose the colour of the walls</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3b','B','C')"><span class="option-letter">B</span>It is not important at all</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3b','C','C')"><span class="option-letter">C</span>To ensure you pay a fair price based on market value</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3b','D','C')"><span class="option-letter">D</span>To count the number of rooms</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q3b-fb-c">✅ Correct! A professional valuation ensures you don't overpay and confirms the property's true market value.</div>
+            <div class="feedback-msg wrong-fb" id="q3b-fb-w">❌ A valuation is critical to confirm you are paying a fair price aligned with actual market value.</div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="question-block">
+            <div class="question-num">Question 3 of 5</div>
+            <div class="question-text">Which of the following is a red flag when investing in property?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q3','q3c','A','A')"><span class="option-letter">A</span>A seller who refuses to provide title deed documentation</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3c','B','A')"><span class="option-letter">B</span>A property with a borehole and generator</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3c','C','A')"><span class="option-letter">C</span>A property managed by a registered estate agent</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3c','D','A')"><span class="option-letter">D</span>A property with a valid lease agreement in place</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q3c-fb-c">✅ Correct! Any seller unwilling to share documentation is a serious red flag. Always walk away from deals lacking transparency.</div>
+            <div class="feedback-msg wrong-fb" id="q3c-fb-w">❌ A seller refusing to provide title deed documents is a major red flag. Never proceed without full documentation.</div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="question-block">
+            <div class="question-num">Question 4 of 5</div>
+            <div class="question-text">At 4Real-Estate, we are committed to providing you with the best property valuation services in the industry. What does this commitment mean for diaspora investors?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q3','q3d','A','B')"><span class="option-letter">A</span>Investors must travel to Zimbabwe for every step</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3d','B','B')"><span class="option-letter">B</span>Ground-level due diligence is handled remotely on your behalf</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3d','C','B')"><span class="option-letter">C</span>Only Zimbabwean residents can access valuation services</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3d','D','B')"><span class="option-letter">D</span>Valuations are only done once per decade</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q3d-fb-c">✅ Correct! 4Real-Estate handles all ground-level due diligence so distance is never a barrier for diaspora investors.</div>
+            <div class="feedback-msg wrong-fb" id="q3d-fb-w">❌ 4Real-Estate's diaspora service handles all on-the-ground due diligence remotely — so you can invest from anywhere.</div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="question-block">
+            <div class="question-num">Question 5 of 5</div>
+            <div class="question-text">What is the purpose of a rental inspection before signing a lease?</div>
+            <div class="options-grid">
+              <button class="option-btn" onclick="selectOption(this,'q3','q3e','A','D')"><span class="option-letter">A</span>To decorate the property before moving in</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3e','B','D')"><span class="option-letter">B</span>To meet the neighbours</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3e','C','D')"><span class="option-letter">C</span>To negotiate the colour scheme with the landlord</button>
+              <button class="option-btn" onclick="selectOption(this,'q3','q3e','D','D')"><span class="option-letter">D</span>To document the property's condition and protect the tenant's deposit</button>
+            </div>
+            <div class="feedback-msg correct-fb" id="q3e-fb-c">✅ Correct! A pre-lease inspection documents the property's condition, protecting both landlord and tenant regarding the security deposit.</div>
+            <div class="feedback-msg wrong-fb" id="q3e-fb-w">❌ A rental inspection documents the property's existing condition to protect both parties regarding the security deposit.</div>
+          </div>
+
+        </div>
+        <div class="quiz-footer">
+          <div class="quiz-score-display" id="q3-score">Your score: <span id="q3-score-val"></span> / 5</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-reset" onclick="resetQuiz('q3',5)">Reset Quiz</button>
+            <button class="btn-submit" onclick="submitQuiz('q3',5,['q3a','q3b','q3c','q3d','q3e'],['B','C','A','B','D'])">Submit Answers</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="quiz-cta">
+    <div class="container">
+      <div style="width:40px;height:1px;background:var(--gold);margin:0 auto 32px;"></div>
+      <span class="eyebrow" style="text-align:center;">Ready to Invest?</span>
+      <h2 style="font-family:var(--font-h);color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;margin-bottom:12px;">Put Your Knowledge to Work</h2>
+      <p style="font-family:var(--font-b);font-size:1rem;font-weight:300;color:rgba(255,255,255,.55);max-width:500px;margin:0 auto 32px;line-height:1.75;">Browse our current property listings and apply everything you've learned. Our agents are ready to guide you.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="letting-sales.html" style="font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:13px 30px;background:var(--gold);color:var(--midnight);text-decoration:none;">Browse Properties</a>
+        <a href="youth-empowerment.html" style="font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:13px 30px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);text-decoration:none;">Youth Resources</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer-q">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-12">
+          <a class="f-brand" href="index.html"><i class="bi-house-door-fill"></i>4Real-Estate</a>
+          <p class="f-tag">Unlocking Generational Potential</p>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <p class="f-col-title">Navigate</p>
+          <ul class="f-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="letting-sales.html">Properties</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <p class="f-col-title">Learn</p>
+          <ul class="f-links">
+            <li><a href="real-estate-quizzes.html">Quizzes</a></li>
+            <li><a href="youth-empowerment.html">Youth Hub</a></li>
+            <li><a href="index.html#section_4">Podcast</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+          <p class="f-col-title">Contact</p>
+          <ul class="f-links">
+            <li><a href="tel:+263772818396">+263 772 818 396</a></li>
+            <li><a href="mailto:info@4real-estate.co.zw">info@4real-estate.co.zw</a></li>
+            <li style="font-family:var(--font-b);font-size:.82rem;font-weight:300;color:rgba(255,255,255,.3);line-height:1.6;">27 Downie Avenue, Belgravia, Harare</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="f-rule">
+      <p class="f-copy mb-0">Copyright &copy; 2026 4Real-Estate (Pvt) Ltd &nbsp;|&nbsp; Design: <a href="https://4sightbranding.co.zw" target="_blank">4Sight Branding</a></p>
+    </div>
+  </footer>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/custom.js"></script>
+
+  <script>
+    var quizAnswers = {};
+    var quizSubmitted = {};
+
+    function selectOption(btn, quizId, qId, selected, correct) {
+      if (quizSubmitted[quizId]) return;
+      var grid = btn.closest('.options-grid');
+      grid.querySelectorAll('.option-btn').forEach(function(b){ b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      quizAnswers[qId] = selected;
+    }
+
+    function submitQuiz(quizId, total, qIds, correctAnswers) {
+      if (quizSubmitted[quizId]) return;
+      quizSubmitted[quizId] = true;
+      var score = 0;
+      qIds.forEach(function(qId, i) {
+        var userAns = quizAnswers[qId];
+        var correct = correctAnswers[i];
+        var grid = document.querySelector('#' + quizId + ' [onclick*="' + qId + '"]');
+        var allBtns = document.querySelectorAll('[onclick*="selectOption"][onclick*="\'' + qId + '\'"]');
+        allBtns.forEach(function(b) {
+          var onclick = b.getAttribute('onclick');
+          var match = onclick.match(/'([A-D])','[A-D]'\)/);
+          if (match) {
+            var btnLetter = match[1];
+            if (btnLetter === correct) b.classList.add('correct');
+            else if (btnLetter === userAns && userAns !== correct) b.classList.add('wrong');
+            b.classList.remove('selected');
+          }
+        });
+        var fbC = document.getElementById(qId + '-fb-c');
+        var fbW = document.getElementById(qId + '-fb-w');
+        if (userAns === correct) {
+          score++;
+          if(fbC) { fbC.classList.add('show'); }
+          if(fbW) fbW.classList.remove('show');
+        } else {
+          if(fbW) { fbW.classList.add('show'); }
+          if(fbC) fbC.classList.remove('show');
+        }
+      });
+      var pct = (score / total) * 100;
+      var prog = document.getElementById(quizId.replace('quiz','q') + '-progress');
+      // try both id formats
+      var progEl = document.getElementById('q' + quizId.replace('quiz','') + '-progress');
+      if(progEl) progEl.style.width = pct + '%';
+      var scoreEl = document.getElementById(quizId.replace('quiz','q') + '-score');
+      var scoreVal = document.getElementById(quizId.replace('quiz','q') + '-score-val');
+      if(scoreEl) scoreEl.classList.add('show');
+      if(scoreVal) scoreVal.textContent = score;
+    }
+
+    function resetQuiz(quizId, total) {
+      quizSubmitted[quizId] = false;
+      var card = document.getElementById(quizId);
+      card.querySelectorAll('.option-btn').forEach(function(b){
+        b.classList.remove('selected','correct','wrong');
+      });
+      card.querySelectorAll('.feedback-msg').forEach(function(f){ f.classList.remove('show'); });
+      var num = quizId.replace('quiz','');
+      var progEl = document.getElementById('q' + num + '-progress');
+      if(progEl) progEl.style.width = '0%';
+      var scoreEl = document.getElementById('q' + num + '-score');
+      if(scoreEl) scoreEl.classList.remove('show');
+      Object.keys(quizAnswers).forEach(function(k){ if(k.startsWith('q' + num)) delete quizAnswers[k]; });
+    }
+
+    // Back to top
+    var backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', function(){ backBtn.classList.toggle('show', window.scrollY > 400); });
+    backBtn.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
+
+    // Reveal
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); });
+    },{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+  </script>
+  <script src="4re-animations.js"></script>
+</body>
+</html>
